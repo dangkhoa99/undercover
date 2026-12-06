@@ -151,10 +151,16 @@ const assertPhase = (state: GameState, ...allowed: Phase[]): void => {
   }
 }
 
-/** Starts describing with a random alive player, then seat order. */
+/**
+ * Starts describing with a random alive player, then seat order. Mr. White never opens a round:
+ * with no clue to hear yet they could only bluff, which hands the infiltrators' win away.
+ */
 const startDescribe = (state: GameState, round: number, rng: Rng): GameState => {
   const alive = alivePlayers(state)
-  const start = Math.floor(rng() * alive.length)
+  const openers = alive.filter((p) => p.role !== ROLE.MR_WHITE)
+  const pool = openers.length > 0 ? openers : alive
+  const first = pool[Math.floor(rng() * pool.length)]
+  const start = alive.indexOf(first ?? alive[0])
   const ordered = [...alive.slice(start), ...alive.slice(0, start)]
   return { ...state, phase: PHASE.DESCRIBE, round, speakingOrder: ordered.map((p) => p.id) }
 }

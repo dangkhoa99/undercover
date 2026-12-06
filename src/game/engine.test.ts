@@ -104,6 +104,28 @@ describe('card reveal', () => {
     expect(state.speakingOrder).toEqual(['p2', 'p3', 'p0', 'p1'])
   })
 
+  it('never lets Mr. White open the round, whatever the random pick', () => {
+    const roles = [ROLE.MR_WHITE, ROLE.CIVILIAN, ROLE.UNDERCOVER, ROLE.CIVILIAN]
+    for (const r of [0, 0.24, 0.25, 0.5, 0.74, 0.99]) {
+      let state = describeState(roles)
+      state = {
+        ...state,
+        phase: PHASE.REVEAL,
+        players: state.players.map((p) => ({ ...p, revealed: false })),
+      }
+      for (let i = 0; i < roles.length; i++) {
+        state = reduce(
+          state,
+          { type: ACTION.CONFIRM_CARD, playerId: `p${i}`, name: `P${i}` },
+          () => r,
+        )
+      }
+      expect(state.phase).toBe(PHASE.DESCRIBE)
+      expect(state.speakingOrder[0]).not.toBe('p0')
+      expect([...state.speakingOrder].sort()).toEqual(['p0', 'p1', 'p2', 'p3'])
+    }
+  })
+
   it('trims names and rejects empty or duplicate ones', () => {
     let state = reduce(fresh(), { type: ACTION.CONFIRM_CARD, playerId: 'p0', name: '  Anna ' })
     expect(state.players[0].name).toBe('Anna')
