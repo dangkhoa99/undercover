@@ -16,7 +16,6 @@ ignorePatterns = [
   "src/helpers/**",
   "src/hooks/**",
   "src/i18n/index.ts",
-  "src/data/words/index.ts",
   "src/game/engine.ts",
   "src/game/groups.ts",
   "src/game/names.ts",
