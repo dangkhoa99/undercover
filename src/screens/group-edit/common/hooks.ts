@@ -13,8 +13,9 @@ export const useGroupDraft = (opts: { initial: IGroup }) => {
   const [draft, setDraft] = useState(initial);
   const [name, setName] = useState(GroupLabel.get({ group: initial, t }));
 
+  const isRenamed = name.trim() !== GroupLabel.get({ group: initial, t });
   const isDirty =
-    name.trim() !== GroupLabel.get({ group: initial, t }) ||
+    isRenamed ||
     draft.color !== initial.color ||
     draft.members.join('\n') !== initial.members.join('\n');
 
@@ -45,7 +46,8 @@ export const useGroupDraft = (opts: { initial: IGroup }) => {
   };
 
   return {
-    group: { ...draft, name: name.trim() || null },
+    // An untouched default name is not stored: it keeps following the language.
+    group: { ...draft, name: isRenamed ? name.trim() || null : initial.name },
     name,
     isDirty,
     setName,

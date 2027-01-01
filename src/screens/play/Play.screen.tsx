@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 
 import { AppRoutes, Phases, type TPhase } from '@/constants';
 import { type IGameState } from '@/game';
@@ -35,10 +35,13 @@ export const PlayScreen: React.FC = () => {
     return state.game;
   });
 
+  // Whoever ends the game shown here goes somewhere themselves: a redirect would override them.
+  const [hadGame] = useState(game !== null);
+
   useGameSounds();
 
   if (!game) {
-    return <Navigate to={AppRoutes.SETUP} replace />;
+    return hadGame ? null : <Navigate to={AppRoutes.SETUP} replace />;
   }
 
   return PHASE_VIEWS[game.phase](game);
