@@ -4,10 +4,10 @@ import { ScreenTransition } from '@/components/screen-transition';
 import { SkipLink } from '@/components/skip-link';
 import { AppRoutes } from '@/constants';
 import { useTheme } from '@/hooks';
-import { PlayPage } from '@/pages/PlayPage';
 import { GroupEditScreen } from '@/screens/group-edit';
 import { GroupsScreen } from '@/screens/groups';
 import { HomeScreen } from '@/screens/home';
+import { PlayScreen } from '@/screens/play';
 import { RulesScreen } from '@/screens/rules';
 import { SettingsScreen } from '@/screens/settings';
 import { SetupScreen } from '@/screens/setup';
@@ -28,7 +28,7 @@ const Screens: React.FC = () => {
 
           <Route path={AppRoutes.SETUP} element={<SetupScreen />} />
 
-          <Route path={AppRoutes.PLAY} element={<PlayPage />} />
+          <Route path={AppRoutes.PLAY} element={<PlayScreen />} />
 
           <Route path={AppRoutes.GROUPS} element={<GroupsScreen />} />
 

@@ -7,18 +7,10 @@ import { type IPlayer } from '@/game';
 import { cn } from '@/helpers/class-name';
 import { motion } from 'motion/react';
 import { useTranslation } from 'react-i18next';
+import { ScoreRowMotion } from '../common/constants';
+import { ResultClasses } from '../common/result-classes';
 
-class ScoreRowMotion {
-  static readonly HIDDEN_Y = 12;
-  static readonly STAGGER = 0.05;
-  static readonly DURATION = 0.25;
-  static readonly BAR_DURATION = 0.6;
-  static readonly BAR_DELAY = 0.2;
-  static readonly BAR_EASE = 'easeOut';
-  static readonly BAR_FULL_PERCENT = 100;
-}
-
-interface ScoreRowProps {
+interface IProps {
   player: IPlayer;
   /** Seat index, used for the avatar colour. */
   index: number;
@@ -32,51 +24,37 @@ interface ScoreRowProps {
   outRound?: number;
   /** While true the row stays hidden (splash still showing). */
   hidden: boolean;
-  className?: string;
 }
 
-const ScoreRowView: React.FC<ScoreRowProps> = ({
-  player,
-  index,
-  rank,
-  total,
-  gain,
-  best,
-  outRound,
-  hidden,
-  className,
-}) => {
+export const ScoreRow: React.FC<IProps> = (props) => {
+  const { player, rank, hidden, gain, outRound } = props;
   const { t } = useTranslation();
-
   const hiddenState = { opacity: 0, y: ScoreRowMotion.HIDDEN_Y };
+  const delay = rank * ScoreRowMotion.STAGGER;
 
   return (
     // Rows rise in one after another once the splash is dismissed.
     <motion.li
       initial={hiddenState}
       animate={hidden ? hiddenState : { opacity: 1, y: 0 }}
-      transition={{ delay: rank * ScoreRowMotion.STAGGER, duration: ScoreRowMotion.DURATION }}
-      className={cn(
-        'flex items-center gap-3 rounded-lg px-3 py-2',
-        player.alive ? 'bg-alive/25' : 'bg-sunken',
-        className,
-      )}
+      transition={{ ...ScoreRowMotion.TRANSITION, delay }}
+      className={ResultClasses.row({ isAlive: player.alive })}
     >
       <Avatar
         name={player.name}
-        index={index}
+        index={props.index}
         outRole={player.alive ? undefined : player.role}
         compact
         className="w-11 shrink-0 text-lg"
       />
 
       <div className="min-w-0 flex-1">
-        <div className="flex items-baseline justify-between gap-2">
+        <div className={ResultClasses.rowHead()}>
           <p className="min-w-0 truncate font-semibold">{player.name}</p>
 
           <p className={cn('shrink-0 text-xs', RoleClasses.TEXT[player.role])}>
             {t(RoleKeys.NAME[player.role])}
-            {outRound !== undefined && (
+            {outRound === undefined ? null : (
               <span className="text-muted-foreground">
                 {' · '}
                 {t('play.result.outRound', { n: outRound })}
@@ -85,28 +63,29 @@ const ScoreRowView: React.FC<ScoreRowProps> = ({
           </p>
         </div>
 
-        <div aria-hidden className="mt-1 h-2 overflow-hidden rounded-full bg-muted">
+        <div aria-hidden className={ResultClasses.bar()}>
           <motion.div
             className="h-full rounded-full bg-civilian"
             initial={{ width: 0 }}
             animate={{
-              width: hidden ? 0 : `${(total / best) * ScoreRowMotion.BAR_FULL_PERCENT}%`,
+              width: hidden
+                ? 0
+                : `${(props.total / props.best) * ScoreRowMotion.BAR_FULL_PERCENT}%`,
             }}
             transition={{
-              duration: ScoreRowMotion.BAR_DURATION,
-              delay: ScoreRowMotion.BAR_DELAY + rank * ScoreRowMotion.STAGGER,
-              ease: ScoreRowMotion.BAR_EASE,
+              ...ScoreRowMotion.BAR_TRANSITION,
+              delay: ScoreRowMotion.BAR_TRANSITION.delay + delay,
             }}
           />
         </div>
       </div>
 
-      <div className="flex w-16 shrink-0 flex-col items-end">
-        <span className="text-lg leading-none font-bold tabular-nums">{total}</span>
+      <div className={ResultClasses.total()}>
+        <span className="text-lg leading-none font-bold tabular-nums">{props.total}</span>
 
         <span className="text-xs text-muted-foreground">
           {gain > 0 ? (
-            <Badge className="h-4 bg-gain px-1.5 text-on-card tabular-nums">+{gain}</Badge>
+            <Badge className={ResultClasses.gain()}>+{gain}</Badge>
           ) : (
             t('play.result.pts')
           )}
@@ -115,5 +94,3 @@ const ScoreRowView: React.FC<ScoreRowProps> = ({
     </motion.li>
   );
 };
-
-export const ScoreRow = React.memo(ScoreRowView);

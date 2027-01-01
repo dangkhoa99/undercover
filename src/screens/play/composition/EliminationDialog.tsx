@@ -3,26 +3,29 @@ import React from 'react';
 import { PlayerDialog } from '@/components/player-dialog';
 import { Button } from '@/components/ui/button';
 import { ActionTypes, RoleClasses, RoleKeys } from '@/constants';
+import { type IGameState } from '@/game';
 import { cn } from '@/helpers/class-name';
 import { useGameStore } from '@/stores';
 import { useTranslation } from 'react-i18next';
 
+interface IProps {
+  game: IGameState;
+}
+
 /** Announces who was ousted and which role they held. */
-export const EliminationDialog: React.FC = () => {
+export const EliminationDialog: React.FC<IProps> = ({ game }) => {
   const { t } = useTranslation();
-  const game = useGameStore((s) => s.game);
-  const dispatch = useGameStore((s) => s.dispatch);
+  const dispatch = useGameStore((state) => {
+    return state.dispatch;
+  });
 
-  const last = game?.history.at(-1);
-
-  if (!game || !last) {
-    return null;
-  }
-
-  const seat = game.players.findIndex((p) => p.id === last.playerId);
+  const last = game.history.at(-1);
+  const seat = game.players.findIndex((player) => {
+    return player.id === last?.playerId;
+  });
   const ousted = game.players[seat];
 
-  if (!ousted) {
+  if (!last || !ousted) {
     return null;
   }
 
@@ -38,7 +41,9 @@ export const EliminationDialog: React.FC = () => {
       seat={seat}
       title={t(RoleKeys.ELIMINATED[last.role])}
       description={
-        last.guess !== null && t('play.elimination.wrongGuess', { guess: last.guess.trim() || '—' })
+        last.guess === null
+          ? null
+          : t('play.elimination.wrongGuess', { guess: last.guess.trim() || '—' })
       }
       body={
         <>

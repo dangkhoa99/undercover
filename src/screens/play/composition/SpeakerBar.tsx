@@ -3,16 +3,12 @@ import React, { useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Sounds } from '@/constants';
-import { cn } from '@/helpers/class-name';
 import { useCountdown, useSound } from '@/hooks';
 import { useTranslation } from 'react-i18next';
+import { PlayClasses } from '../common/classes';
+import { SpeakerTimer } from '../common/constants';
 
-class SpeakerTimer {
-  /** From here on the number turns red and each second ticks. */
-  static readonly WARNING_SECONDS = 5;
-}
-
-interface SpeakerBarProps {
+interface IProps {
   /** Name of the player whose turn it is. */
   name: string;
   /** Turn index; changing it restarts the countdown. */
@@ -22,8 +18,8 @@ interface SpeakerBarProps {
   onNext: () => void;
 }
 
-/** Shows whose turn it is, a countdown for that turn and a button to pass to the next speaker. */
-export const SpeakerBar: React.FC<SpeakerBarProps> = ({ name, turn, seconds, isLast, onNext }) => {
+/** Whose turn it is, a countdown for that turn and a button to pass to the next speaker. */
+export const SpeakerBar: React.FC<IProps> = ({ name, turn, seconds, isLast, onNext }) => {
   const { t } = useTranslation();
   const left = useCountdown({ seconds, resetKey: turn });
   const play = useSound();
@@ -31,7 +27,7 @@ export const SpeakerBar: React.FC<SpeakerBarProps> = ({ name, turn, seconds, isL
   useEffect(() => {
     if (left === 0) {
       play({ sound: Sounds.TIME_UP });
-    } else if (left <= SpeakerTimer.WARNING_SECONDS && left < seconds) {
+    } else if (left <= SpeakerTimer.WARNING_FROM && left < seconds) {
       play({ sound: Sounds.TICK });
     }
 
@@ -49,15 +45,14 @@ export const SpeakerBar: React.FC<SpeakerBarProps> = ({ name, turn, seconds, isL
 
         <span
           aria-live="off"
-          className={cn(
-            'w-14 text-center text-2xl font-extrabold tabular-nums',
-            left <= SpeakerTimer.WARNING_SECONDS && 'text-undercover',
-          )}
+          className={PlayClasses.timeLeft({ isWarning: left <= SpeakerTimer.WARNING_FROM })}
         >
           {left}
         </span>
 
-        <output className="sr-only">{left === 0 && t('play.describe.timeUp', { name })}</output>
+        <output className="sr-only">
+          {left === 0 ? t('play.describe.timeUp', { name }) : null}
+        </output>
 
         <Button disabled={isLast} onClick={onNext}>
           {t('play.describe.next')}

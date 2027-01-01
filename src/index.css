@@ -42,6 +42,10 @@
   --color-trophy: #b8863c;
   --color-scrim: #000;
 
+  /* Turn badge of a player who is waiting, and the text on the winner splash. */
+  --color-turn-waiting: oklch(37% 0.013 285.805);
+  --color-on-splash: oklch(21% 0.006 285.885);
+
   /* Winner splash gradients (top to bottom). */
   --color-splash-civilians-top: #c4ebdc;
   --color-splash-civilians-bottom: #8fd9c4;

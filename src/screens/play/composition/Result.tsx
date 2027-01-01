@@ -1,37 +1,44 @@
 import React, { useState } from 'react';
 
-import { ScoreBoard } from '@/components/game/result/ScoreBoard';
-import { WinnerSplash } from '@/components/game/result/WinnerSplash';
-import { Screen } from '@/components/game/Screen';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
-import { AppRoutes, TeamKeys, type TTeam } from '@/constants';
+import { AppRoutes, RoleClasses, Roles, TeamKeys, type TTeam } from '@/constants';
 import { type IGameState } from '@/game';
-import { useLanguage } from '@/hooks';
+import { useGo, useLanguage } from '@/hooks';
 import { useGameStore } from '@/stores';
 import { ArrowRight, House } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import { useNavigate } from 'react-router-dom';
+import { ResultClasses } from '../common/result-classes';
+import { PhaseFrame } from './PhaseFrame';
+import { ScoreBoard } from './ScoreBoard';
+import { WinnerSplash } from './WinnerSplash';
 
-interface ResultScreenContentProps {
+interface IProps {
   game: IGameState;
   winner: TTeam;
 }
 
-const ResultScreenContent: React.FC<ResultScreenContentProps> = ({ game, winner }) => {
+export const Result: React.FC<IProps> = ({ game, winner }) => {
   const { t } = useTranslation();
   const language = useLanguage();
-  const navigate = useNavigate();
-  const group = useGameStore((s) => s.groups.find((g) => g.id === s.groupId));
-  const startGame = useGameStore((s) => s.startGame);
-  const endGame = useGameStore((s) => s.endGame);
-  const [splash, setSplash] = useState(true);
-
+  const go = useGo();
+  const group = useGameStore((state) => {
+    return state.groups.find((other) => {
+      return other.id === state.groupId;
+    });
+  });
+  const startGame = useGameStore((state) => {
+    return state.startGame;
+  });
+  const endGame = useGameStore((state) => {
+    return state.endGame;
+  });
+  const [isSplashing, setSplashing] = useState(true);
   const title = t(TeamKeys.WINS[winner]);
 
   const handleHome = () => {
     endGame();
-    void navigate(AppRoutes.HOME);
+    go({ to: AppRoutes.HOME });
   };
 
   const handlePlayAgain = () => {
@@ -39,9 +46,9 @@ const ResultScreenContent: React.FC<ResultScreenContentProps> = ({ game, winner 
   };
 
   return (
-    <Screen
+    <PhaseFrame
+      game={game}
       title={title}
-      hideStatus
       footer={
         <div className="grid grid-cols-2 gap-3">
           <Button size="lg" variant="outline" className="h-12 text-base" onClick={handleHome}>
@@ -57,34 +64,28 @@ const ResultScreenContent: React.FC<ResultScreenContentProps> = ({ game, winner 
       }
     >
       <Card size="sm">
-        <CardContent className="grid grid-cols-2 gap-4 text-center">
+        <CardContent className={ResultClasses.words()}>
           <div>
             <p className="text-sm text-muted-foreground">{t('play.result.civilianWord')}</p>
 
-            <p className="text-xl font-bold break-words text-civilian">{game.civilianWord}</p>
+            <p className={ResultClasses.word({ color: RoleClasses.TEXT[Roles.CIVILIAN] })}>
+              {game.civilianWord}
+            </p>
           </div>
 
           <div>
             <p className="text-sm text-muted-foreground">{t('play.result.undercoverWord')}</p>
 
-            <p className="text-xl font-bold break-words text-undercover">{game.undercoverWord}</p>
+            <p className={ResultClasses.word({ color: RoleClasses.TEXT[Roles.UNDERCOVER] })}>
+              {game.undercoverWord}
+            </p>
           </div>
         </CardContent>
       </Card>
 
-      <ScoreBoard game={game} group={group} hidden={splash} />
+      <ScoreBoard game={game} group={group} hidden={isSplashing} />
 
-      <WinnerSplash winner={winner} title={title} open={splash} onOpenChange={setSplash} />
-    </Screen>
+      <WinnerSplash winner={winner} title={title} open={isSplashing} onOpenChange={setSplashing} />
+    </PhaseFrame>
   );
-};
-
-export const ResultScreen: React.FC = () => {
-  const game = useGameStore((s) => s.game);
-
-  if (!game?.winner) {
-    return null;
-  }
-
-  return <ResultScreenContent game={game} winner={game.winner} />;
 };

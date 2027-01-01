@@ -1,7 +1,6 @@
 [lint]
 config = ".configs/linters/oxlint.config.ts"
-# components/ui is kept as `shadcn add` writes it. The last group is code from before the shared
-# rules: take a path out when it is migrated.
+# components/ui is kept as `shadcn add` writes it.
 ignorePatterns = [
   "**/*.d.ts",
   "dist/**",
@@ -9,7 +8,4 @@ ignorePatterns = [
   "public/**",
   "agent/local/**",
   "src/components/ui/**",
-
-  "src/pages/**",
-  "src/components/game/**",
 ]

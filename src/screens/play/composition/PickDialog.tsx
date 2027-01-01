@@ -5,46 +5,37 @@ import { PlayerDialog } from '@/components/player-dialog';
 import { Button } from '@/components/ui/button';
 import { type TNameProblem } from '@/constants';
 import { type IPlayer } from '@/game';
-import { cn } from '@/helpers/class-name';
 import { useTranslation } from 'react-i18next';
+import { PlayClasses } from '../common/classes';
+import { PickSteps } from '../common/constants';
+import { type IPicked } from '../common/types';
 
-export class PickSteps {
-  static readonly NAME = 'NAME';
-  static readonly WORD = 'WORD';
-}
-
-export interface Picked {
-  playerId: string;
-  step: typeof PickSteps.NAME | typeof PickSteps.WORD;
-  name: string;
-}
-
-interface PickDialogProps {
-  picked: Picked | null;
+interface IProps {
+  picked: IPicked | null;
   player: IPlayer | null;
   seat: number;
   nameError: TNameProblem | null;
-  onChange: (picked: Picked) => void;
+  onChange: (picked: IPicked) => void;
   onDismiss: () => void;
   onConfirm: () => void;
 }
 
 /** Two-step dialog: enter a name, then see the secret word. */
-export const PickDialog: React.FC<PickDialogProps> = ({
-  picked,
-  player,
-  seat,
-  nameError,
-  onChange,
-  onDismiss,
-  onConfirm,
-}) => {
+export const PickDialog: React.FC<IProps> = (props) => {
+  const { picked, player, nameError, onChange } = props;
   const { t } = useTranslation();
   const nameRef = useRef<HTMLInputElement>(null);
 
   const isNameStep = picked?.step === PickSteps.NAME;
+  const wordHint = player?.word ? t('play.cards.yourWord') : t('play.cards.noWord');
 
-  const submitName = () => {
+  const handleNameChange = (name: string) => {
+    if (picked) {
+      onChange({ ...picked, name });
+    }
+  };
+
+  const handleSubmitName = () => {
     if (!picked || nameError) {
       return;
     }
@@ -52,47 +43,40 @@ export const PickDialog: React.FC<PickDialogProps> = ({
     onChange({ ...picked, step: PickSteps.WORD });
   };
 
-  const description = (() => {
-    if (isNameStep) {
-      return t('play.cards.nameHint');
-    }
-
-    return player?.word ? t('play.cards.yourWord') : t('play.cards.noWord');
-  })();
-
   return (
     <PlayerDialog
       open={picked !== null}
-      onDismiss={onDismiss}
+      onDismiss={props.onDismiss}
       initialFocus={nameRef}
       name={picked?.name.trim() ?? ''}
-      seat={seat}
+      seat={props.seat}
       title={isNameStep ? t('play.cards.enterName') : picked?.name.trim()}
-      description={description}
+      description={isNameStep ? t('play.cards.nameHint') : wordHint}
       body={
         isNameStep ? (
           <NameInput
             inputRef={nameRef}
             value={picked?.name ?? ''}
             error={nameError}
-            onChange={(name) => picked && onChange({ ...picked, name })}
-            onSubmit={submitName}
+            onChange={handleNameChange}
+            onSubmit={handleSubmitName}
           />
         ) : (
-          <p
-            className={cn('rounded-2xl bg-subtle px-4 py-5', 'text-3xl font-extrabold break-words')}
-          >
-            {player?.word ?? t('play.cards.youAreMrWhite')}
-          </p>
+          <p className={PlayClasses.word()}>{player?.word ?? t('play.cards.youAreMrWhite')}</p>
         )
       }
       actions={
         isNameStep ? (
-          <Button size="lg" className="h-11" disabled={nameError !== null} onClick={submitName}>
+          <Button
+            size="lg"
+            className="h-11"
+            disabled={nameError !== null}
+            onClick={handleSubmitName}
+          >
             {t('play.cards.getWord')}
           </Button>
         ) : (
-          <Button size="lg" className="h-11" onClick={onConfirm}>
+          <Button size="lg" className="h-11" onClick={props.onConfirm}>
             OK
           </Button>
         )

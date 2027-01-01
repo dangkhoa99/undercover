@@ -2,22 +2,29 @@ import React, { useState } from 'react';
 
 import { ConfirmDialog } from '@/components/confirm-dialog';
 import { Button } from '@/components/ui/button';
-import { cn } from '@/helpers/class-name';
 import { RefreshCw } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import { PlayClasses } from '../common/classes';
 
-interface ChangeWordButtonProps {
+interface IProps {
   onConfirm: () => void;
-  className?: string;
 }
 
-/** Button that asks for confirmation before drawing a new word pair. */
-export const ChangeWordButton: React.FC<ChangeWordButtonProps> = ({ onConfirm, className }) => {
+/** Asks for confirmation before drawing a new word pair. */
+export const ChangeWordButton: React.FC<IProps> = ({ onConfirm }) => {
   const { t } = useTranslation();
-  const [open, setOpen] = useState(false);
+  const [isAsking, setAsking] = useState(false);
+
+  const handleAsk = () => {
+    setAsking(true);
+  };
+
+  const handleCancel = () => {
+    setAsking(false);
+  };
 
   const handleConfirm = () => {
-    setOpen(false);
+    setAsking(false);
     onConfirm();
   };
 
@@ -26,16 +33,16 @@ export const ChangeWordButton: React.FC<ChangeWordButtonProps> = ({ onConfirm, c
       <Button
         size="lg"
         variant="outline"
-        className={cn('h-12 w-full text-base', className)}
-        onClick={() => setOpen(true)}
+        className={PlayClasses.footerButton()}
+        onClick={handleAsk}
       >
         <RefreshCw aria-hidden data-icon="inline-start" />
         {t('play.cards.changeWord')}
       </Button>
 
       <ConfirmDialog
-        open={open}
-        onCancel={() => setOpen(false)}
+        open={isAsking}
+        onCancel={handleCancel}
         onConfirm={handleConfirm}
         title={t('play.cards.changeWordTitle')}
         description={t('play.cards.changeWordWarning')}
