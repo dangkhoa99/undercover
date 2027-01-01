@@ -2,44 +2,28 @@ import React from 'react';
 
 import { Avatar } from '@/components/avatar';
 import { Button } from '@/components/ui/button';
-import { cn } from '@/helpers/class-name';
 import { useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
 import { GripVertical, Trash2 } from 'lucide-react';
 import { motion } from 'motion/react';
 import { useTranslation } from 'react-i18next';
+import { GroupEditClasses } from '../common/classes';
+import { MemberRowMotion } from '../common/constants';
 
-class MemberRowMotion {
-  static readonly DURATION = 0.18;
-  static readonly HIDDEN = { height: 0, opacity: 0, overflow: 'hidden' } as const;
-  static readonly SHOWN = {
-    height: 'auto',
-    opacity: 1,
-    transitionEnd: { overflow: 'visible' },
-  } as const;
-}
-
-interface SortableMemberRowProps {
+interface IProps {
   member: string;
   /** Seat colour of the avatar; follows the member's current position. */
   index: number;
   onRemove: (member: string) => void;
-  className?: string;
 }
 
 /**
- * The drag handle sits before the avatar and is the only drag activator, so the rest of the row
- * keeps scrolling the list on touch screens. Motion animates entering and leaving rows; the
- * sortable transform lives on an inner element so the two never fight over `transform`.
+ * The drag handle is the only drag activator, so the rest of the row keeps scrolling on touch
+ * screens. Motion animates entering and leaving; the sortable transform lives on an inner element
+ * so the two never fight over `transform`.
  */
-const SortableMemberRowView: React.FC<SortableMemberRowProps> = ({
-  member,
-  index,
-  onRemove,
-  className,
-}) => {
+export const MemberRow: React.FC<IProps> = ({ member, index, onRemove }) => {
   const { t } = useTranslation();
-
   const {
     attributes,
     listeners,
@@ -50,33 +34,28 @@ const SortableMemberRowView: React.FC<SortableMemberRowProps> = ({
     isDragging,
   } = useSortable({ id: member });
 
+  const handleRemove = () => {
+    onRemove(member);
+  };
+
   return (
     <motion.li
       initial={MemberRowMotion.HIDDEN}
       animate={MemberRowMotion.SHOWN}
       exit={MemberRowMotion.HIDDEN}
-      transition={{ duration: MemberRowMotion.DURATION }}
-      className={cn(isDragging && 'relative z-10', className)}
+      transition={MemberRowMotion.TRANSITION}
+      className={GroupEditClasses.row({ isDragging })}
     >
       <div
         ref={setNodeRef}
         style={{ transform: CSS.Translate.toString(transform), transition }}
-        className={cn(
-          'flex items-center gap-2',
-          'rounded-xl px-2 py-2',
-          isDragging && 'bg-subtle-strong',
-        )}
+        className={GroupEditClasses.rowBody({ isDragging })}
       >
         <button
           type="button"
           ref={setActivatorNodeRef}
           aria-label={t('groups.drag', { name: member })}
-          className={cn(
-            'flex size-8 shrink-0 touch-none items-center justify-center',
-            'rounded-md text-muted-foreground outline-none',
-            'hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50',
-            isDragging ? 'cursor-grabbing' : 'cursor-grab',
-          )}
+          className={GroupEditClasses.handle({ isDragging })}
           {...attributes}
           {...listeners}
         >
@@ -91,7 +70,7 @@ const SortableMemberRowView: React.FC<SortableMemberRowProps> = ({
           size="icon-sm"
           variant="ghost"
           aria-label={t('groups.remove', { name: member })}
-          onClick={() => onRemove(member)}
+          onClick={handleRemove}
         >
           <Trash2 aria-hidden="true" />
         </Button>
@@ -99,5 +78,3 @@ const SortableMemberRowView: React.FC<SortableMemberRowProps> = ({
     </motion.li>
   );
 };
-
-export const SortableMemberRow = React.memo(SortableMemberRowView);

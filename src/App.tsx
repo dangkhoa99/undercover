@@ -4,9 +4,9 @@ import { ScreenTransition } from '@/components/screen-transition';
 import { SkipLink } from '@/components/skip-link';
 import { AppRoutes } from '@/constants';
 import { useTheme } from '@/hooks';
-import { GroupEditPage } from '@/pages/GroupEditPage';
-import { GroupsPage } from '@/pages/GroupsPage';
 import { PlayPage } from '@/pages/PlayPage';
+import { GroupEditScreen } from '@/screens/group-edit';
+import { GroupsScreen } from '@/screens/groups';
 import { HomeScreen } from '@/screens/home';
 import { RulesScreen } from '@/screens/rules';
 import { SettingsScreen } from '@/screens/settings';
@@ -30,9 +30,9 @@ const Screens: React.FC = () => {
 
           <Route path={AppRoutes.PLAY} element={<PlayPage />} />
 
-          <Route path={AppRoutes.GROUPS} element={<GroupsPage />} />
+          <Route path={AppRoutes.GROUPS} element={<GroupsScreen />} />
 
-          <Route path={AppRoutes.GROUP_EDIT} element={<GroupEditPage />} />
+          <Route path={AppRoutes.GROUP_EDIT} element={<GroupEditScreen />} />
 
           <Route path={AppRoutes.WORDS} element={<WordsScreen />} />
 
