@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { Frame } from '@/components/Frame';
+import { ScreenFrame } from '@/components/screen-frame';
 import { ClearDataSection } from '@/components/settings/ClearDataSection';
 import { LanguageSetting } from '@/components/settings/LanguageSetting';
 import { SoundSetting } from '@/components/settings/SoundSetting';
@@ -15,7 +15,7 @@ export const SettingsPage: React.FC = () => {
   const navigate = useNavigate();
 
   return (
-    <Frame onBack={() => void navigate(-1)} title={t('settings.title')}>
+    <ScreenFrame onBack={() => void navigate(-1)} title={t('settings.title')}>
       <Card>
         <CardContent className="flex flex-col gap-4">
           <LanguageSetting />
@@ -29,6 +29,6 @@ export const SettingsPage: React.FC = () => {
       </Card>
 
       <ClearDataSection />
-    </Frame>
+    </ScreenFrame>
   );
 };

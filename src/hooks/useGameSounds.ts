@@ -1,8 +1,8 @@
 import { useEffect, useRef } from 'react';
 
 import { Phases, Sounds } from '@/constants';
-import { useSound } from '@/hooks/useSound';
 import { useGameStore } from '@/stores';
+import { useSound } from './useSound';
 
 /** Plays a sound when a card is revealed, when someone is voted out and when the game ends. */
 export const useGameSounds = () => {

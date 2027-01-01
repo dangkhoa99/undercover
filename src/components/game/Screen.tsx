@@ -1,7 +1,7 @@
 import React, { type ReactNode, useState } from 'react';
 
-import { ConfirmDialog } from '@/components/ConfirmDialog';
-import { Frame } from '@/components/Frame';
+import { ConfirmDialog } from '@/components/confirm-dialog';
+import { ScreenFrame } from '@/components/screen-frame';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent } from '@/components/ui/card';
 import { AppRoutes, Phases, RoleKeys, Roles } from '@/constants';
@@ -48,7 +48,7 @@ export const Screen: React.FC<ScreenProps> = ({
   };
 
   return (
-    <Frame
+    <ScreenFrame
       title={title}
       onBack={canLeave ? () => setLeaving(true) : undefined}
       actions={
@@ -92,6 +92,6 @@ export const Screen: React.FC<ScreenProps> = ({
         description={t('play.leave.warning')}
         confirmLabel={t('play.leave.confirm')}
       />
-    </Frame>
+    </ScreenFrame>
   );
 };

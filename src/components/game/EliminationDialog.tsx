@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { PlayerDialog } from '@/components/game/PlayerDialog';
+import { PlayerDialog } from '@/components/player-dialog';
 import { Button } from '@/components/ui/button';
 import { ActionTypes, RoleClasses, RoleKeys } from '@/constants';
 import { cn } from '@/helpers/class-name';

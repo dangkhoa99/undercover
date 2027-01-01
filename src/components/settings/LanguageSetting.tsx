@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { LanguageSwitcher } from '@/components/LanguageSwitcher';
+import { LanguageSwitcher } from '@/components/language-switcher';
 import { SettingRow } from '@/components/settings/SettingRow';
 import { useTranslation } from 'react-i18next';
 

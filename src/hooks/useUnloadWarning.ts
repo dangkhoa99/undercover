@@ -1,9 +1,11 @@
 import { useEffect } from 'react';
 
 /** While `active`, the browser's own prompt covers closing the tab or reloading. */
-export const useUnloadWarning = (active: boolean) => {
+export const useUnloadWarning = (opts: { isActive: boolean }) => {
+  const { isActive } = opts;
+
   useEffect(() => {
-    if (!active) {
+    if (!isActive) {
       return () => {};
     }
 
@@ -16,5 +18,5 @@ export const useUnloadWarning = (active: boolean) => {
     return () => {
       window.removeEventListener('beforeunload', warn);
     };
-  }, [active]);
+  }, [isActive]);
 };

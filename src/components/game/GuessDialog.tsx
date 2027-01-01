@@ -1,6 +1,6 @@
 import React, { useRef, useState } from 'react';
 
-import { PlayerDialog } from '@/components/game/PlayerDialog';
+import { PlayerDialog } from '@/components/player-dialog';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { ActionTypes } from '@/constants';

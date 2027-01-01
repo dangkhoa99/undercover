@@ -5,7 +5,8 @@ class Countdown {
 }
 
 /** Counts down once per second from `seconds`, restarting whenever `resetKey` changes. */
-export const useCountdown = (seconds: number, resetKey: unknown) => {
+export const useCountdown = (opts: { seconds: number; resetKey: unknown }) => {
+  const { seconds, resetKey } = opts;
   const [state, setState] = useState({ key: resetKey, left: seconds });
 
   // Restart during render when the speaker (key) changes, so no stale frame shows the old value.

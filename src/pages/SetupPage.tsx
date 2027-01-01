@@ -1,9 +1,9 @@
 import React from 'react';
 
-import { Frame } from '@/components/Frame';
-import { GlassButton } from '@/components/GlassButton';
-import { GroupCard } from '@/components/GroupCard';
-import { SettingsButton } from '@/components/SettingsButton';
+import { GroupCard } from '@/components/group-card';
+import { IconButton } from '@/components/icon-button';
+import { ScreenFrame } from '@/components/screen-frame';
+import { SettingsButton } from '@/components/settings-button';
 import { CustomWordsButton } from '@/components/setup/CustomWordsButton';
 import { RoleSettings } from '@/components/setup/RoleSettings';
 import { Button } from '@/components/ui/button';
@@ -11,7 +11,7 @@ import { Slider } from '@/components/ui/slider';
 import { AppRoutes, PlayerLimits, RoleSetupProblemKeys } from '@/constants';
 import { RoleSetup } from '@/game';
 import { GroupLabel } from '@/helpers/group-label';
-import { useLanguage } from '@/hooks/useLanguage';
+import { useLanguage } from '@/hooks';
 import { useGameStore } from '@/stores';
 import { Users, X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
@@ -40,16 +40,16 @@ export const SetupPage: React.FC = () => {
   };
 
   return (
-    <Frame
+    <ScreenFrame
       onBack={() => void navigate(AppRoutes.HOME)}
       actions={
         <>
-          <GlassButton
+          <IconButton
             aria-label={t('groups.button')}
             onClick={() => void navigate(AppRoutes.GROUPS)}
           >
             <Users aria-hidden="true" />
-          </GlassButton>
+          </IconButton>
 
           <SettingsButton />
         </>
@@ -105,6 +105,6 @@ export const SetupPage: React.FC = () => {
       <RoleSettings />
 
       <CustomWordsButton />
-    </Frame>
+    </ScreenFrame>
   );
 };

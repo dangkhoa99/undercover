@@ -1,17 +1,17 @@
 import React, { useCallback, useState } from 'react';
 
-import { ConfirmDialog } from '@/components/ConfirmDialog';
-import { Frame } from '@/components/Frame';
+import { ConfirmDialog } from '@/components/confirm-dialog';
 import { AddMemberDialog } from '@/components/groups/AddMemberDialog';
 import { GroupColorPicker } from '@/components/groups/GroupColorPicker';
 import { GroupNameField } from '@/components/groups/GroupNameField';
 import { MemberList } from '@/components/groups/MemberList';
+import { ScreenFrame } from '@/components/screen-frame';
 import { Button } from '@/components/ui/button';
 import { AppRoutes, GroupColorClasses } from '@/constants';
 import { GroupRules, type IGroup } from '@/game';
 import { cn } from '@/helpers/class-name';
 import { GroupLabel } from '@/helpers/group-label';
-import { useUnloadWarning } from '@/hooks/useUnloadWarning';
+import { useUnloadWarning } from '@/hooks';
 import { IdGenerator, useGameStore } from '@/stores';
 import { Plus } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
@@ -58,7 +58,7 @@ const GroupEditor: React.FC<GroupEditorProps> = ({ initial }) => {
     draft.color !== initial.color ||
     draft.members.join('\n') !== initial.members.join('\n');
 
-  useUnloadWarning(dirty);
+  useUnloadWarning({ isActive: dirty });
 
   const reorder = useCallback((members: string[]) => {
     setDraft((d) => ({ ...d, members }));
@@ -83,7 +83,7 @@ const GroupEditor: React.FC<GroupEditorProps> = ({ initial }) => {
   };
 
   return (
-    <Frame
+    <ScreenFrame
       onBack={back}
       title={t('groups.edit')}
       header={
@@ -141,6 +141,6 @@ const GroupEditor: React.FC<GroupEditorProps> = ({ initial }) => {
         description={t('groups.discardWarning')}
         confirmLabel={t('groups.discard')}
       />
-    </Frame>
+    </ScreenFrame>
   );
 };

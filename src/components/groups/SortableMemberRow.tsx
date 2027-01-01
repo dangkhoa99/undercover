@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { Avatar } from '@/components/game/Avatar';
+import { Avatar } from '@/components/avatar';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/helpers/class-name';
 import { useSortable } from '@dnd-kit/sortable';

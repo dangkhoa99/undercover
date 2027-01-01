@@ -3,8 +3,9 @@ import React from 'react';
 import { Input } from '@/components/ui/input';
 import { NameLimits, NameProblems, type TNameProblem } from '@/constants';
 import { useTranslation } from 'react-i18next';
+import { NameInputClasses } from '../common/classes';
 
-interface NameInputProps {
+interface IProps {
   value: string;
   onChange: (value: string) => void;
   onSubmit: () => void;
@@ -15,13 +16,7 @@ interface NameInputProps {
 }
 
 /** Body of every "enter a player name" dialog; the error line has a fixed height. */
-export const NameInput: React.FC<NameInputProps> = ({
-  value,
-  onChange,
-  onSubmit,
-  error,
-  inputRef,
-}) => {
+export const Root: React.FC<IProps> = ({ value, onChange, onSubmit, error, inputRef }) => {
   const { t } = useTranslation();
 
   return (
@@ -33,13 +28,19 @@ export const NameInput: React.FC<NameInputProps> = ({
         value={value}
         maxLength={NameLimits.PLAYER}
         placeholder={t('play.cards.namePlaceholder')}
-        onChange={(e) => onChange(e.target.value)}
-        onKeyDown={(e) => e.key === 'Enter' && onSubmit()}
-        className="h-11 text-center text-base"
+        onChange={(event) => {
+          onChange(event.target.value);
+        }}
+        onKeyDown={(event) => {
+          if (event.key === 'Enter') {
+            onSubmit();
+          }
+        }}
+        className={NameInputClasses.input()}
       />
 
-      <p role="alert" className="min-h-5 text-sm text-destructive">
-        {error === NameProblems.DUPLICATE && t('play.cards.duplicateName')}
+      <p role="alert" className={NameInputClasses.error()}>
+        {error === NameProblems.DUPLICATE ? t('play.cards.duplicateName') : null}
       </p>
     </>
   );

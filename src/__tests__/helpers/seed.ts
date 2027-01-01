@@ -8,7 +8,7 @@ import {
 } from '@/constants';
 import { type IGameState, type IPlayer } from '@/game';
 // The only DOM-test code that touches stores and storage: the tests stay valid when those move.
-import i18n from '@/i18n';
+import { i18n } from '@/i18n';
 import { useGameStore, useSettingsStore } from '@/stores';
 import { cleanup } from '@testing-library/react';
 import { spyOn } from 'bun:test';

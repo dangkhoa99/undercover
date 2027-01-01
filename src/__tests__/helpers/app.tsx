@@ -1,5 +1,5 @@
-import App from '@/App';
-import i18n from '@/i18n';
+import { App } from '@/App';
+import { i18n } from '@/i18n';
 import { useGameStore, useSettingsStore } from '@/stores';
 import { render } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';

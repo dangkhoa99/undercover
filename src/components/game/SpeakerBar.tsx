@@ -4,8 +4,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Sounds } from '@/constants';
 import { cn } from '@/helpers/class-name';
-import { useCountdown } from '@/hooks/useCountdown';
-import { useSound } from '@/hooks/useSound';
+import { useCountdown, useSound } from '@/hooks';
 import { useTranslation } from 'react-i18next';
 
 class SpeakerTimer {
@@ -26,7 +25,7 @@ interface SpeakerBarProps {
 /** Shows whose turn it is, a countdown for that turn and a button to pass to the next speaker. */
 export const SpeakerBar: React.FC<SpeakerBarProps> = ({ name, turn, seconds, isLast, onNext }) => {
   const { t } = useTranslation();
-  const left = useCountdown(seconds, turn);
+  const left = useCountdown({ seconds, resetKey: turn });
   const play = useSound();
 
   useEffect(() => {

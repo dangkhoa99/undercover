@@ -6,7 +6,7 @@ import { ResultScreen } from '@/components/game/ResultScreen';
 import { VoteScreen } from '@/components/game/VoteScreen';
 import { AppRoutes, Phases, type TPhase } from '@/constants';
 import { type IGameState } from '@/game';
-import { useGameSounds } from '@/hooks/useGameSounds';
+import { useGameSounds } from '@/hooks';
 import { useGameStore } from '@/stores';
 import { Navigate } from 'react-router-dom';
 

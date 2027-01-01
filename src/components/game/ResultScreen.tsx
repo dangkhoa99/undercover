@@ -7,7 +7,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { AppRoutes, TeamKeys, type TTeam } from '@/constants';
 import { type IGameState } from '@/game';
-import { useLanguage } from '@/hooks/useLanguage';
+import { useLanguage } from '@/hooks';
 import { useGameStore } from '@/stores';
 import { ArrowRight, House } from 'lucide-react';
 import { useTranslation } from 'react-i18next';

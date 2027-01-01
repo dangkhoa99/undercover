@@ -1,7 +1,7 @@
 import React, { useRef } from 'react';
 
-import { NameInput } from '@/components/game/NameInput';
-import { PlayerDialog } from '@/components/game/PlayerDialog';
+import { NameInput } from '@/components/name-input';
+import { PlayerDialog } from '@/components/player-dialog';
 import { Button } from '@/components/ui/button';
 import { type TNameProblem } from '@/constants';
 import { type IPlayer } from '@/game';

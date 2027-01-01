@@ -8,10 +8,10 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import { Languages, LanguageSettings } from '@/constants';
-import { useLanguage } from '@/hooks/useLanguage';
+import { useLanguage } from '@/hooks';
 import { useTranslation } from 'react-i18next';
 
-export const LanguageSwitcher: React.FC = () => {
+export const Root: React.FC = () => {
   const { t, i18n } = useTranslation();
   const language = useLanguage();
 
@@ -28,11 +28,13 @@ export const LanguageSwitcher: React.FC = () => {
       </SelectTrigger>
 
       <SelectContent>
-        {LanguageSettings.ORDER.map((lng) => (
-          <SelectItem key={lng} value={lng} translate="no">
-            {LanguageSettings.LABELS[lng]}
-          </SelectItem>
-        ))}
+        {LanguageSettings.ORDER.map((option) => {
+          return (
+            <SelectItem key={option} value={option} translate="no">
+              {LanguageSettings.LABELS[option]}
+            </SelectItem>
+          );
+        })}
       </SelectContent>
     </Select>
   );

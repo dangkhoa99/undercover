@@ -1,9 +1,9 @@
 import React from 'react';
 
-import { AppHeader } from '@/components/AppHeader';
+import { AppHeader } from '@/components/app-header';
 import { AppLogo } from '@/components/AppLogo';
-import { LanguageSwitcher } from '@/components/LanguageSwitcher';
-import { SettingsButton } from '@/components/SettingsButton';
+import { LanguageSwitcher } from '@/components/language-switcher';
+import { SettingsButton } from '@/components/settings-button';
 import { buttonVariants } from '@/components/ui/button';
 import { AppRoutes, ElementIds, Phases } from '@/constants';
 import { useGameStore } from '@/stores';

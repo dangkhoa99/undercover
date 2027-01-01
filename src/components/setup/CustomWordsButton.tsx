@@ -3,7 +3,7 @@ import React from 'react';
 import { Button } from '@/components/ui/button';
 import { AppRoutes } from '@/constants';
 import { cn } from '@/helpers/class-name';
-import { useLanguage } from '@/hooks/useLanguage';
+import { useLanguage } from '@/hooks';
 import { useGameStore } from '@/stores';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';

@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { Avatar } from '@/components/game/Avatar';
+import { Avatar } from '@/components/avatar';
 import { Badge } from '@/components/ui/badge';
 import { RoleClasses, RoleKeys } from '@/constants';
 import { type IPlayer } from '@/game';

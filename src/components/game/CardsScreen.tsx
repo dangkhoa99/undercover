@@ -3,13 +3,13 @@ import React, { useCallback, useState } from 'react';
 import { CardGrid } from '@/components/game/CardGrid';
 import { ChangeWordButton } from '@/components/game/ChangeWordButton';
 import { PickDialog, type Picked, PickSteps } from '@/components/game/PickDialog';
-import { PlayerDialog } from '@/components/game/PlayerDialog';
 import { RepeatWarning } from '@/components/game/RepeatWarning';
 import { Screen } from '@/components/game/Screen';
+import { PlayerDialog } from '@/components/player-dialog';
 import { Button } from '@/components/ui/button';
 import { ActionTypes } from '@/constants';
 import { GroupRules, type IGameState, type IPlayer, NameRules } from '@/game';
-import { useLanguage } from '@/hooks/useLanguage';
+import { useLanguage } from '@/hooks';
 import { useGameStore } from '@/stores';
 import { useTranslation } from 'react-i18next';
 

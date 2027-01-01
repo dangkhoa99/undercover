@@ -1,8 +1,8 @@
 import React from 'react';
 
-import { Frame } from '@/components/Frame';
 import { RuleList } from '@/components/rules/RuleList';
 import { RuleSection } from '@/components/rules/RuleSection';
+import { ScreenFrame } from '@/components/screen-frame';
 import { AppRoutes, RoleClasses, RoleKeys, Roles, TeamKeys, Teams } from '@/constants';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
@@ -28,7 +28,7 @@ export const RulesPage: React.FC = () => {
   }));
 
   return (
-    <Frame onBack={() => void navigate(AppRoutes.HOME)} title={t('rules.title')}>
+    <ScreenFrame onBack={() => void navigate(AppRoutes.HOME)} title={t('rules.title')}>
       <p className="text-center text-muted-foreground">{t('rules.intro')}</p>
 
       <RuleSection title={t('rules.roles.title')}>
@@ -50,6 +50,6 @@ export const RulesPage: React.FC = () => {
       <RuleSection title={t('rules.tips.title')}>
         <RuleList items={TIPS} />
       </RuleSection>
-    </Frame>
+    </ScreenFrame>
   );
 };

@@ -1,6 +1,6 @@
 import React, { type ReactNode, useCallback } from 'react';
 
-import { Avatar } from '@/components/game/Avatar';
+import { Avatar } from '@/components/avatar';
 import { RoleKeys } from '@/constants';
 import { type IPlayer } from '@/game';
 import { cn } from '@/helpers/class-name';

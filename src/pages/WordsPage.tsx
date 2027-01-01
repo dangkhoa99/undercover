@@ -1,11 +1,11 @@
 import React, { useCallback } from 'react';
 
-import { Frame } from '@/components/Frame';
+import { ScreenFrame } from '@/components/screen-frame';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { AddWordForm } from '@/components/words/AddWordForm';
 import { AppRoutes } from '@/constants';
-import { useLanguage } from '@/hooks/useLanguage';
+import { useLanguage } from '@/hooks';
 import { useGameStore } from '@/stores';
 import { Trash2 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
@@ -27,7 +27,7 @@ export const WordsPage: React.FC = () => {
   );
 
   return (
-    <Frame onBack={() => void navigate(AppRoutes.SETUP)} title={t('words.custom.title')}>
+    <ScreenFrame onBack={() => void navigate(AppRoutes.SETUP)} title={t('words.custom.title')}>
       <p className="text-center text-muted-foreground">{t('words.custom.description')}</p>
 
       <AddWordForm onAdd={add} />
@@ -58,6 +58,6 @@ export const WordsPage: React.FC = () => {
           </CardContent>
         </Card>
       )}
-    </Frame>
+    </ScreenFrame>
   );
 };

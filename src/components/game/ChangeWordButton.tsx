@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 
-import { ConfirmDialog } from '@/components/ConfirmDialog';
+import { ConfirmDialog } from '@/components/confirm-dialog';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/helpers/class-name';
 import { RefreshCw } from 'lucide-react';

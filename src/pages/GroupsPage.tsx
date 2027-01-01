@@ -1,9 +1,9 @@
 import React, { useState } from 'react';
 
-import { ConfirmDialog } from '@/components/ConfirmDialog';
-import { Frame } from '@/components/Frame';
-import { GlassButton } from '@/components/GlassButton';
-import { GroupCard } from '@/components/GroupCard';
+import { ConfirmDialog } from '@/components/confirm-dialog';
+import { GroupCard } from '@/components/group-card';
+import { IconButton } from '@/components/icon-button';
+import { ScreenFrame } from '@/components/screen-frame';
 import { Button } from '@/components/ui/button';
 import { AppRoutes } from '@/constants';
 import { GroupLabel } from '@/helpers/group-label';
@@ -40,16 +40,16 @@ export const GroupsPage: React.FC = () => {
   };
 
   return (
-    <Frame
+    <ScreenFrame
       onBack={() => void navigate(-1)}
       title={t('groups.title')}
       actions={
-        <GlassButton
+        <IconButton
           aria-label={t('groups.create')}
           onClick={() => void navigate(AppRoutes.GROUP_NEW)}
         >
           <Plus aria-hidden="true" />
-        </GlassButton>
+        </IconButton>
       }
     >
       <p className="text-center text-muted-foreground">
@@ -124,6 +124,6 @@ export const GroupsPage: React.FC = () => {
             </motion.li>
           ))}
       </ul>
-    </Frame>
+    </ScreenFrame>
   );
 };
