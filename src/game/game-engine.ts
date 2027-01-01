@@ -136,6 +136,12 @@ export class GameEngine {
   private static submitGuess(opts: { state: IGameState; guess: string }): IGameState {
     const { state, guess } = opts;
     this.assertPhase({ state, phase: Phases.GUESS });
+
+    // A blank answer is no guess: Mr. White keeps the only one he has.
+    if (guess.trim() === '') {
+      return state;
+    }
+
     const lastIndex = state.history.length - 1;
     const history = state.history.map((elimination, index) => {
       return index === lastIndex ? { ...elimination, guess } : elimination;

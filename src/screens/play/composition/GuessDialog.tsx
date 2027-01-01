@@ -31,7 +31,13 @@ export const GuessDialog: React.FC<IProps> = ({ game }) => {
     return null;
   }
 
+  const isBlank = guess.trim() === '';
+
   const handleSubmit = () => {
+    if (isBlank) {
+      return;
+    }
+
     dispatch({ action: { type: ActionTypes.SUBMIT_GUESS, guess } });
   };
 
@@ -62,7 +68,7 @@ export const GuessDialog: React.FC<IProps> = ({ game }) => {
         />
       }
       actions={
-        <Button size="lg" className="h-11" onClick={handleSubmit}>
+        <Button size="lg" className="h-11" disabled={isBlank} onClick={handleSubmit}>
           {t('play.guess.submit')}
         </Button>
       }

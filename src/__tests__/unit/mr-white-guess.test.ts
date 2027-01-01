@@ -64,3 +64,11 @@ describe('Mr. White guess', () => {
     expect(play(state, { type: ActionTypes.NEXT_ROUND }).phase).toBe(Phases.FINISHED);
   });
 });
+
+describe('Mr. White blank guess', () => {
+  test.each(['', '  \t '])('"%s" is not a guess: he keeps his only one', (text) => {
+    const state = mrWhiteOusted();
+
+    expect(play(state, guess(text))).toBe(state);
+  });
+});
