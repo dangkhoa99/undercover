@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
 
-import { GAME } from '@/const/game';
+class Countdown {
+  static readonly TICK_MS = 1000;
+}
 
 /** Counts down once per second from `seconds`, restarting whenever `resetKey` changes. */
 export const useCountdown = (seconds: number, resetKey: unknown) => {
@@ -16,12 +18,13 @@ export const useCountdown = (seconds: number, resetKey: unknown) => {
       return () => {};
     }
 
-    const id = setTimeout(
-      () => setState({ key: state.key, left: state.left - 1 }),
-      GAME.COUNTDOWN_TICK_MS,
-    );
+    const id = setTimeout(() => {
+      setState({ key: state.key, left: state.left - 1 });
+    }, Countdown.TICK_MS);
 
-    return () => clearTimeout(id);
+    return () => {
+      clearTimeout(id);
+    };
   }, [state]);
 
   return state.left;

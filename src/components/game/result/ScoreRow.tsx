@@ -2,16 +2,24 @@ import React from 'react';
 
 import { Avatar } from '@/components/game/Avatar';
 import { Badge } from '@/components/ui/badge';
-import { PERCENT } from '@/const/app';
-import { SCORE_ROW } from '@/const/gameUi';
-import { ROLE_COLOR } from '@/const/roleColor';
-import type { Player } from '@/game/types';
-import { cn } from '@/helpers/utils';
+import { RoleClasses, RoleKeys } from '@/constants';
+import { type IPlayer } from '@/game';
+import { cn } from '@/helpers/class-name';
 import { motion } from 'motion/react';
 import { useTranslation } from 'react-i18next';
 
+class ScoreRowMotion {
+  static readonly HIDDEN_Y = 12;
+  static readonly STAGGER = 0.05;
+  static readonly DURATION = 0.25;
+  static readonly BAR_DURATION = 0.6;
+  static readonly BAR_DELAY = 0.2;
+  static readonly BAR_EASE = 'easeOut';
+  static readonly BAR_FULL_PERCENT = 100;
+}
+
 interface ScoreRowProps {
-  player: Player;
+  player: IPlayer;
   /** Seat index, used for the avatar colour. */
   index: number;
   /** Position in the ranking; staggers the entrance animation. */
@@ -40,14 +48,14 @@ const ScoreRowView: React.FC<ScoreRowProps> = ({
 }) => {
   const { t } = useTranslation();
 
-  const hiddenState = { opacity: 0, y: SCORE_ROW.HIDDEN_Y };
+  const hiddenState = { opacity: 0, y: ScoreRowMotion.HIDDEN_Y };
 
   return (
     // Rows rise in one after another once the splash is dismissed.
     <motion.li
       initial={hiddenState}
       animate={hidden ? hiddenState : { opacity: 1, y: 0 }}
-      transition={{ delay: rank * SCORE_ROW.STAGGER, duration: SCORE_ROW.DURATION }}
+      transition={{ delay: rank * ScoreRowMotion.STAGGER, duration: ScoreRowMotion.DURATION }}
       className={cn(
         'flex items-center gap-3 rounded-lg px-3 py-2',
         player.alive ? 'bg-alive/25' : 'bg-sunken',
@@ -66,8 +74,8 @@ const ScoreRowView: React.FC<ScoreRowProps> = ({
         <div className="flex items-baseline justify-between gap-2">
           <p className="min-w-0 truncate font-semibold">{player.name}</p>
 
-          <p className={cn('shrink-0 text-xs', ROLE_COLOR[player.role])}>
-            {t(`roles.${player.role}`)}
+          <p className={cn('shrink-0 text-xs', RoleClasses.TEXT[player.role])}>
+            {t(RoleKeys.NAME[player.role])}
             {outRound !== undefined && (
               <span className="text-muted-foreground">
                 {' · '}
@@ -81,11 +89,13 @@ const ScoreRowView: React.FC<ScoreRowProps> = ({
           <motion.div
             className="h-full rounded-full bg-civilian"
             initial={{ width: 0 }}
-            animate={{ width: hidden ? 0 : `${(total / best) * PERCENT}%` }}
+            animate={{
+              width: hidden ? 0 : `${(total / best) * ScoreRowMotion.BAR_FULL_PERCENT}%`,
+            }}
             transition={{
-              duration: SCORE_ROW.BAR_DURATION,
-              delay: SCORE_ROW.BAR_DELAY + rank * SCORE_ROW.STAGGER,
-              ease: SCORE_ROW.BAR_EASE,
+              duration: ScoreRowMotion.BAR_DURATION,
+              delay: ScoreRowMotion.BAR_DELAY + rank * ScoreRowMotion.STAGGER,
+              ease: ScoreRowMotion.BAR_EASE,
             }}
           />
         </div>

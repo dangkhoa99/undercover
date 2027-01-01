@@ -1,7 +1,7 @@
 import React, { useCallback, useMemo, useRef } from 'react';
 
 import { SortableMemberRow } from '@/components/groups/SortableMemberRow';
-import { cn } from '@/helpers/utils';
+import { cn } from '@/helpers/class-name';
 import {
   closestCenter,
   DndContext,

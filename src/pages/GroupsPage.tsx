@@ -5,14 +5,19 @@ import { Frame } from '@/components/Frame';
 import { GlassButton } from '@/components/GlassButton';
 import { GroupCard } from '@/components/GroupCard';
 import { Button } from '@/components/ui/button';
-import { GROUP_ITEM_MOTION } from '@/const/pages';
-import { groupEditPath, ROUTES } from '@/const/routes';
-import { groupLabel } from '@/helpers/groupLabel';
-import { useGameStore } from '@/store/gameStore';
+import { AppRoutes } from '@/constants';
+import { GroupLabel } from '@/helpers/group-label';
+import { useGameStore } from '@/stores';
 import { Pencil, Plus, Trash2 } from 'lucide-react';
 import { motion } from 'motion/react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
+
+class GroupItemMotion {
+  static readonly OFFSET_Y = 16;
+  static readonly STAGGER = 0.06;
+  static readonly DURATION = 0.25;
+}
 
 export const GroupsPage: React.FC = () => {
   const { t, i18n } = useTranslation();
@@ -28,7 +33,7 @@ export const GroupsPage: React.FC = () => {
 
   const confirmDelete = () => {
     if (doomed) {
-      deleteGroup(doomed.id);
+      deleteGroup({ groupId: doomed.id });
     }
 
     setDeleteId(null);
@@ -41,7 +46,7 @@ export const GroupsPage: React.FC = () => {
       actions={
         <GlassButton
           aria-label={t('groups.create')}
-          onClick={() => void navigate(ROUTES.GROUP_NEW)}
+          onClick={() => void navigate(AppRoutes.GROUP_NEW)}
         >
           <Plus aria-hidden="true" />
         </GlassButton>
@@ -55,7 +60,7 @@ export const GroupsPage: React.FC = () => {
         open={doomed !== undefined}
         onCancel={() => setDeleteId(null)}
         onConfirm={confirmDelete}
-        title={doomed && t('groups.confirmDelete', { name: groupLabel(doomed, t) })}
+        title={doomed && t('groups.confirmDelete', { name: GroupLabel.get({ group: doomed, t }) })}
         confirmLabel={t('groups.delete')}
       />
 
@@ -65,16 +70,16 @@ export const GroupsPage: React.FC = () => {
           .map((g, i) => (
             <motion.li
               key={g.id}
-              initial={{ opacity: 0, y: GROUP_ITEM_MOTION.OFFSET_Y }}
+              initial={{ opacity: 0, y: GroupItemMotion.OFFSET_Y }}
               animate={{ opacity: 1, y: 0 }}
               transition={{
-                delay: i * GROUP_ITEM_MOTION.STAGGER,
-                duration: GROUP_ITEM_MOTION.DURATION,
+                delay: i * GroupItemMotion.STAGGER,
+                duration: GroupItemMotion.DURATION,
               }}
             >
               <GroupCard
                 group={g}
-                label={groupLabel(g, t)}
+                label={GroupLabel.get({ group: g, t })}
                 subtitle={
                   g.lastPlayed === null
                     ? t('groups.neverPlayed')
@@ -85,7 +90,7 @@ export const GroupsPage: React.FC = () => {
                     size="icon-sm"
                     variant="ghost"
                     aria-label={t('groups.edit')}
-                    onClick={() => void navigate(groupEditPath(g.id))}
+                    onClick={() => void navigate(AppRoutes.buildGroupEditPath({ groupId: g.id }))}
                   >
                     <Pencil aria-hidden="true" />
                   </Button>
@@ -99,8 +104,8 @@ export const GroupsPage: React.FC = () => {
                     size="lg"
                     className="h-10 rounded-full px-6"
                     onClick={() => {
-                      selectGroup(g.id);
-                      void navigate(ROUTES.SETUP);
+                      selectGroup({ groupId: g.id });
+                      void navigate(AppRoutes.SETUP);
                     }}
                   >
                     {t('groups.choose')}

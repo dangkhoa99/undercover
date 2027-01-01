@@ -7,14 +7,12 @@ import { GroupColorPicker } from '@/components/groups/GroupColorPicker';
 import { GroupNameField } from '@/components/groups/GroupNameField';
 import { MemberList } from '@/components/groups/MemberList';
 import { Button } from '@/components/ui/button';
-import { GROUP_COLOR_CLASS } from '@/const/groups';
-import { GROUP_NEW_ID } from '@/const/pages';
-import { ROUTES } from '@/const/routes';
-import { type Group, newGroup, withMember, withoutMember } from '@/game/groups';
-import { groupLabel } from '@/helpers/groupLabel';
-import { cn } from '@/helpers/utils';
+import { AppRoutes, GroupColorClasses } from '@/constants';
+import { GroupRules, type IGroup } from '@/game';
+import { cn } from '@/helpers/class-name';
+import { GroupLabel } from '@/helpers/group-label';
 import { useUnloadWarning } from '@/hooks/useUnloadWarning';
-import { useGameStore } from '@/store/gameStore';
+import { IdGenerator, useGameStore } from '@/stores';
 import { Plus } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Navigate, useNavigate, useParams } from 'react-router-dom';
@@ -24,12 +22,15 @@ export const GroupEditPage: React.FC = () => {
   const { id } = useParams();
   const groups = useGameStore((s) => s.groups);
 
+  // `/groups/new` matches the `/groups/:id` route.
   const [initial] = useState(() =>
-    id === GROUP_NEW_ID ? newGroup(groups) : groups.find((g) => g.id === id),
+    AppRoutes.buildGroupEditPath({ groupId: id ?? '' }) === AppRoutes.GROUP_NEW
+      ? GroupRules.create({ id: IdGenerator.create(), groups, members: [] })
+      : groups.find((g) => g.id === id),
   );
 
   if (!initial) {
-    return <Navigate to={ROUTES.GROUPS} replace />;
+    return <Navigate to={AppRoutes.GROUPS} replace />;
   }
 
   return <GroupEditor initial={initial} />;
@@ -38,7 +39,7 @@ export const GroupEditPage: React.FC = () => {
 // --------------------------------------------------
 
 interface GroupEditorProps {
-  initial: Group;
+  initial: IGroup;
 }
 
 const GroupEditor: React.FC<GroupEditorProps> = ({ initial }) => {
@@ -48,12 +49,12 @@ const GroupEditor: React.FC<GroupEditorProps> = ({ initial }) => {
   const saveGroup = useGameStore((s) => s.saveGroup);
 
   const [draft, setDraft] = useState(initial);
-  const [name, setName] = useState(groupLabel(initial, t));
+  const [name, setName] = useState(GroupLabel.get({ group: initial, t }));
   const [leaving, setLeaving] = useState(false);
   const [adding, setAdding] = useState(false);
 
   const dirty =
-    name.trim() !== groupLabel(initial, t) ||
+    name.trim() !== GroupLabel.get({ group: initial, t }) ||
     draft.color !== initial.color ||
     draft.members.join('\n') !== initial.members.join('\n');
 
@@ -64,12 +65,12 @@ const GroupEditor: React.FC<GroupEditorProps> = ({ initial }) => {
   }, []);
 
   const remove = useCallback((member: string) => {
-    setDraft((d) => withoutMember(d, member));
+    setDraft((d) => GroupRules.removeMember({ group: d, name: member }));
   }, []);
 
   const save = () => {
-    saveGroup({ ...draft, name: name.trim() || null });
-    void navigate(ROUTES.GROUPS, { replace: true });
+    saveGroup({ group: { ...draft, name: name.trim() || null } });
+    void navigate(AppRoutes.GROUPS, { replace: true });
   };
 
   const back = () => {
@@ -106,7 +107,7 @@ const GroupEditor: React.FC<GroupEditorProps> = ({ initial }) => {
           className={cn(
             'px-4 py-3 text-center',
             'font-semibold text-on-group',
-            GROUP_COLOR_CLASS[draft.color],
+            GroupColorClasses.BACKGROUND[draft.color],
           )}
         >
           {t('groups.editHint')}
@@ -128,7 +129,7 @@ const GroupEditor: React.FC<GroupEditorProps> = ({ initial }) => {
       <AddMemberDialog
         open={adding}
         members={draft.members}
-        onAdd={(member) => setDraft(withMember(draft, member))}
+        onAdd={(member) => setDraft(GroupRules.addMember({ group: draft, name: member }))}
         onClose={() => setAdding(false)}
       />
 

@@ -5,20 +5,21 @@ import { AppLogo } from '@/components/AppLogo';
 import { LanguageSwitcher } from '@/components/LanguageSwitcher';
 import { SettingsButton } from '@/components/SettingsButton';
 import { buttonVariants } from '@/components/ui/button';
-import { PHASE } from '@/const/phases';
-import { ROUTES } from '@/const/routes';
-import { MAIN_CONTENT_ID } from '@/const/ui';
-import { useGameStore } from '@/store/gameStore';
+import { AppRoutes, ElementIds, Phases } from '@/constants';
+import { useGameStore } from '@/stores';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 
 export const HomePage: React.FC = () => {
   const { t } = useTranslation();
 
-  const hasGame = useGameStore((s) => s.game !== null && s.game.phase !== PHASE.FINISHED);
+  const hasGame = useGameStore((s) => s.game !== null && s.game.phase !== Phases.FINISHED);
 
   return (
-    <main id={MAIN_CONTENT_ID} className="mx-auto flex min-h-dvh max-w-md flex-col px-5 pt-3 pb-6">
+    <main
+      id={ElementIds.MAIN_CONTENT}
+      className="mx-auto flex min-h-dvh max-w-md flex-col px-5 pt-3 pb-6"
+    >
       <AppHeader
         actions={
           <>
@@ -39,7 +40,7 @@ export const HomePage: React.FC = () => {
         <nav className="flex w-full flex-col gap-3">
           {hasGame && (
             <Link
-              to={ROUTES.PLAY}
+              to={AppRoutes.PLAY}
               className={buttonVariants({ size: 'lg', className: 'h-12 text-base' })}
             >
               {t('home.resume')}
@@ -47,7 +48,7 @@ export const HomePage: React.FC = () => {
           )}
 
           <Link
-            to={ROUTES.SETUP}
+            to={AppRoutes.SETUP}
             className={buttonVariants({
               size: 'lg',
               variant: hasGame ? 'outline' : 'default',
@@ -58,7 +59,7 @@ export const HomePage: React.FC = () => {
           </Link>
 
           <Link
-            to={ROUTES.RULES}
+            to={AppRoutes.RULES}
             className={buttonVariants({
               size: 'lg',
               variant: 'ghost',

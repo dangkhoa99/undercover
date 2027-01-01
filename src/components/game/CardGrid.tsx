@@ -2,12 +2,12 @@ import React from 'react';
 
 import { Avatar } from '@/components/game/Avatar';
 import { FaceDownCard } from '@/components/game/FaceDownCard';
-import type { Player } from '@/game/types';
-import { cn } from '@/helpers/utils';
+import { type IPlayer } from '@/game';
+import { cn } from '@/helpers/class-name';
 
 interface CardGridProps {
-  players: Player[];
-  onPick: (player: Player) => void;
+  players: IPlayer[];
+  onPick: (player: IPlayer) => void;
   className?: string;
 }
 

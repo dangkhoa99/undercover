@@ -1,24 +1,25 @@
 import React from 'react';
 
 import { ScoreRow } from '@/components/game/result/ScoreRow';
-import { computeScores } from '@/game/engine';
-import { type Group, memberScore } from '@/game/groups';
-import type { GameState } from '@/game/types';
-import { cn } from '@/helpers/utils';
+import { GroupRules, type IGameState, type IGroup, ScoreRules } from '@/game';
+import { cn } from '@/helpers/class-name';
 
 interface ScoreBoardProps {
-  game: GameState;
+  game: IGameState;
   /** When set, totals are the group's running scores instead of this game's gains. */
-  group?: Group;
+  group?: IGroup;
   /** While true the rows stay hidden (splash still showing). */
   hidden: boolean;
   className?: string;
 }
 
 export const ScoreBoard: React.FC<ScoreBoardProps> = ({ game, group, hidden, className }) => {
-  const gains = computeScores(game);
+  const gains = ScoreRules.getScores({ state: game });
   const totals = Object.fromEntries(
-    game.players.map((p) => [p.id, group ? memberScore(group, p.name) : gains[p.id]]),
+    game.players.map((p) => [
+      p.id,
+      group ? GroupRules.getMemberScore({ group, name: p.name }) : gains[p.id],
+    ]),
   );
   const ranked = [...game.players].sort((a, b) => totals[b.id] - totals[a.id]);
   const best = Math.max(1, ...Object.values(totals));

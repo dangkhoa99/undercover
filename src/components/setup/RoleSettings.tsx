@@ -3,9 +3,9 @@ import React from 'react';
 import { Stepper } from '@/components/setup/Stepper';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
-import { ROLE } from '@/const/roles';
-import { defaultRoleConfig, roleLimits } from '@/game/roles';
-import { useGameStore } from '@/store/gameStore';
+import { RoleKeys, Roles } from '@/constants';
+import { RoleSetup } from '@/game';
+import { useGameStore } from '@/stores';
 import { useTranslation } from 'react-i18next';
 
 interface RoleSettingsProps {
@@ -19,8 +19,8 @@ export const RoleSettings: React.FC<RoleSettingsProps> = ({ className }) => {
   const storedRoles = useGameStore((s) => s.roleConfig);
   const setRoleConfig = useGameStore((s) => s.setRoleConfig);
 
-  const roles = storedRoles ?? defaultRoleConfig(count);
-  const limits = roleLimits(count);
+  const roles = storedRoles ?? RoleSetup.getSuggested({ playerCount: count });
+  const limits = RoleSetup.getLimits({ playerCount: count });
   // "+" is disabled once either the per-role cap or the shared infiltrator cap is reached.
   const maxUndercover = Math.min(limits.perRole, limits.infiltrators - roles.mrWhite);
   const maxMrWhite = Math.min(limits.perRole, limits.infiltrators - roles.undercover);
@@ -36,23 +36,23 @@ export const RoleSettings: React.FC<RoleSettingsProps> = ({ className }) => {
         </div>
 
         <Stepper
-          label={t(`roles.${ROLE.UNDERCOVER}`)}
+          label={t(RoleKeys.NAME[Roles.UNDERCOVER])}
           labelClass="text-undercover"
           value={roles.undercover}
           max={maxUndercover}
-          onChange={(undercover) => setRoleConfig({ ...roles, undercover })}
+          onChange={(undercover) => setRoleConfig({ roleConfig: { ...roles, undercover } })}
         />
 
         <Stepper
-          label={t(`roles.${ROLE.MR_WHITE}`)}
+          label={t(RoleKeys.NAME[Roles.MR_WHITE])}
           labelClass="text-mrwhite"
           value={roles.mrWhite}
           max={maxMrWhite}
-          onChange={(mrWhite) => setRoleConfig({ ...roles, mrWhite })}
+          onChange={(mrWhite) => setRoleConfig({ roleConfig: { ...roles, mrWhite } })}
         />
 
         {storedRoles && (
-          <Button variant="ghost" size="sm" onClick={() => setRoleConfig(null)}>
+          <Button variant="ghost" size="sm" onClick={() => setRoleConfig({ roleConfig: null })}>
             {t('setup.auto')}
           </Button>
         )}

@@ -1,8 +1,7 @@
 import React from 'react';
 
 import { Button } from '@/components/ui/button';
-import { STEPPER_MIN } from '@/const/pages';
-import { cn } from '@/helpers/utils';
+import { cn } from '@/helpers/class-name';
 import { Minus, Plus } from 'lucide-react';
 
 interface StepperProps {
@@ -31,7 +30,7 @@ export const Stepper: React.FC<StepperProps> = ({
           size="icon-lg"
           variant="outline"
           aria-label={`− ${label}`}
-          disabled={value <= STEPPER_MIN}
+          disabled={value <= 0}
           onClick={() => onChange(value - 1)}
         >
           <Minus aria-hidden="true" />

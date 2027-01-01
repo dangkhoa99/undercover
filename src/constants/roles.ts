@@ -53,6 +53,15 @@ export class RoleLimits {
   };
 }
 
+/** Text colour class of a role. */
+export class RoleClasses {
+  static readonly TEXT: Record<TRole, string> = {
+    [Roles.CIVILIAN]: 'text-civilian',
+    [Roles.UNDERCOVER]: 'text-undercover',
+    [Roles.MR_WHITE]: 'text-mrwhite',
+  };
+}
+
 /** Points every player of a role gets when their side wins. */
 export class RolePoints {
   static readonly BY_ROLE: Record<TRole, number> = {

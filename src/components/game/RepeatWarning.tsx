@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { cn } from '@/helpers/utils';
+import { cn } from '@/helpers/class-name';
 import { TriangleAlert } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 

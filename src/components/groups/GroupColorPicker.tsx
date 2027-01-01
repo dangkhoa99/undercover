@@ -1,13 +1,12 @@
 import React from 'react';
 
-import { GROUP_COLOR_CLASS, GROUP_COLORS } from '@/const/groups';
-import { type Group } from '@/game/groups';
-import { cn } from '@/helpers/utils';
+import { GroupColorClasses, GroupColorKeys, GroupColors, type TGroupColor } from '@/constants';
+import { cn } from '@/helpers/class-name';
 import { useTranslation } from 'react-i18next';
 
 interface GroupColorPickerProps {
-  value: Group['color'];
-  onChange: (color: Group['color']) => void;
+  value: TGroupColor;
+  onChange: (color: TGroupColor) => void;
   className?: string;
 }
 
@@ -27,17 +26,17 @@ export const GroupColorPicker: React.FC<GroupColorPickerProps> = ({
         {t('groups.color')}
       </span>
 
-      {GROUP_COLORS.map((color) => (
+      {GroupColors.values().map((color) => (
         <button
           key={color}
           type="button"
-          aria-label={color}
+          aria-label={t(GroupColorKeys.NAME[color])}
           aria-pressed={value === color}
           onClick={() => onChange(color)}
           className={cn(
             'size-8 rounded-full outline-none',
             'focus-visible:ring-3 focus-visible:ring-ring/50',
-            GROUP_COLOR_CLASS[color],
+            GroupColorClasses.BACKGROUND[color],
             value === color && 'ring-2 ring-foreground ring-offset-2 ring-offset-background',
           )}
         />

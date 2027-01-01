@@ -1,10 +1,10 @@
 import React from 'react';
 
 import { Button } from '@/components/ui/button';
-import { ROUTES } from '@/const/routes';
-import { cn } from '@/helpers/utils';
-import type { Language } from '@/i18n';
-import { useGameStore } from '@/store/gameStore';
+import { AppRoutes } from '@/constants';
+import { cn } from '@/helpers/class-name';
+import { useLanguage } from '@/hooks/useLanguage';
+import { useGameStore } from '@/stores';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 
@@ -13,17 +13,18 @@ interface CustomWordsButtonProps {
 }
 
 export const CustomWordsButton: React.FC<CustomWordsButtonProps> = ({ className }) => {
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
+  const language = useLanguage();
   const navigate = useNavigate();
 
-  const customCount = useGameStore((s) => s.customWords[i18n.resolvedLanguage as Language].length);
+  const customCount = useGameStore((s) => s.customWords[language].length);
 
   return (
     <Button
       variant="outline"
       size="lg"
       className={cn('h-12 justify-between px-5', className)}
-      onClick={() => void navigate(ROUTES.WORDS)}
+      onClick={() => void navigate(AppRoutes.WORDS)}
     >
       {t('words.custom.button')}
 

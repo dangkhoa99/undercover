@@ -3,23 +3,27 @@ import React, { useRef } from 'react';
 import { NameInput } from '@/components/game/NameInput';
 import { PlayerDialog } from '@/components/game/PlayerDialog';
 import { Button } from '@/components/ui/button';
-import { PICK_STEP } from '@/const/gameUi';
-import type { NameError } from '@/game/names';
-import type { Player } from '@/game/types';
-import { cn } from '@/helpers/utils';
+import { type TNameProblem } from '@/constants';
+import { type IPlayer } from '@/game';
+import { cn } from '@/helpers/class-name';
 import { useTranslation } from 'react-i18next';
+
+export class PickSteps {
+  static readonly NAME = 'NAME';
+  static readonly WORD = 'WORD';
+}
 
 export interface Picked {
   playerId: string;
-  step: (typeof PICK_STEP)[keyof typeof PICK_STEP];
+  step: typeof PickSteps.NAME | typeof PickSteps.WORD;
   name: string;
 }
 
 interface PickDialogProps {
   picked: Picked | null;
-  player: Player | null;
+  player: IPlayer | null;
   seat: number;
-  nameError: NameError | null;
+  nameError: TNameProblem | null;
   onChange: (picked: Picked) => void;
   onDismiss: () => void;
   onConfirm: () => void;
@@ -38,14 +42,14 @@ export const PickDialog: React.FC<PickDialogProps> = ({
   const { t } = useTranslation();
   const nameRef = useRef<HTMLInputElement>(null);
 
-  const isNameStep = picked?.step === PICK_STEP.NAME;
+  const isNameStep = picked?.step === PickSteps.NAME;
 
   const submitName = () => {
     if (!picked || nameError) {
       return;
     }
 
-    onChange({ ...picked, step: PICK_STEP.WORD });
+    onChange({ ...picked, step: PickSteps.WORD });
   };
 
   const description = (() => {

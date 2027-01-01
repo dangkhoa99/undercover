@@ -2,8 +2,8 @@ import React, { type ReactNode } from 'react';
 
 import { Avatar } from '@/components/game/Avatar';
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog';
-import type { Role } from '@/game/types';
-import { cn } from '@/helpers/utils';
+import { type TRole } from '@/constants';
+import { cn } from '@/helpers/class-name';
 
 interface PlayerDialogProps {
   open: boolean;
@@ -12,7 +12,7 @@ interface PlayerDialogProps {
   name: string;
   seat: number;
   /** Role of an ousted player; shows the greyed-out avatar. */
-  outRole?: Role;
+  outRole?: TRole;
   title: ReactNode;
   description?: ReactNode;
   /** Fixed-height slot so switching steps never resizes the dialog. */

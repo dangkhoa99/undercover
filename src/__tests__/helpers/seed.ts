@@ -1,23 +1,30 @@
-// The only test code that touches stores and storage: the DOM tests stay valid when those move.
-import { ROLE } from '@/const/roles';
-import { STORAGE } from '@/const/storage';
-import type { GameState, Player, Role } from '@/game/types';
-import { useGameStore } from '@/store/gameStore';
-import { useSettingsStore } from '@/store/settingsStore';
+import {
+  DatabaseKeys,
+  GroupColors,
+  LocalStorageKeys,
+  Phases,
+  Roles,
+  type TRole,
+} from '@/constants';
+import { type IGameState, type IPlayer } from '@/game';
+// The only DOM-test code that touches stores and storage: the tests stay valid when those move.
+import i18n from '@/i18n';
+import { useGameStore, useSettingsStore } from '@/stores';
 import { cleanup } from '@testing-library/react';
-import { get, set } from 'idb-keyval';
-
-export const SEED_WORDS = { civilian: 'Mango', undercover: 'Papaya' };
+import { spyOn } from 'bun:test';
+import * as idb from 'idb-keyval';
 
 const ROLES = {
-  civilian: ROLE.CIVILIAN,
-  undercover: ROLE.UNDERCOVER,
-  mrWhite: ROLE.MR_WHITE,
-} satisfies Record<string, Role>;
+  civilian: Roles.CIVILIAN,
+  undercover: Roles.UNDERCOVER,
+  mrWhite: Roles.MR_WHITE,
+} satisfies Record<string, TRole>;
 
 export type TSeedRole = keyof typeof ROLES;
 
-const STAGES = { pick: 'reveal', describe: 'describe', vote: 'vote' } as const;
+const STAGES = { pick: Phases.REVEAL, describe: Phases.DESCRIBE, vote: Phases.VOTE } as const;
+
+export const SEED_WORDS = { civilian: 'Mango', undercover: 'Papaya' };
 
 const WORD_OF: Record<TSeedRole, string | null> = {
   civilian: SEED_WORDS.civilian,
@@ -37,7 +44,7 @@ export const seedGame = (opts: {
   const { roles, names = [], stage = 'pick' } = opts;
   const picking = stage === 'pick';
 
-  const players: Player[] = roles.map((role, seat) => {
+  const players: IPlayer[] = roles.map((role, seat) => {
     return {
       id: `p${seat}`,
       name: names[seat] ?? `Player ${seat + 1}`,
@@ -55,7 +62,7 @@ export const seedGame = (opts: {
     return player.id;
   });
 
-  const game: GameState = {
+  const game: IGameState = {
     players,
     civilianWord: SEED_WORDS.civilian,
     undercoverWord: SEED_WORDS.undercover,
@@ -71,7 +78,7 @@ export const seedGame = (opts: {
     game,
     playerCount: roles.length,
     pickQueue: [],
-    wordRepeated: false,
+    isWordRepeated: false,
     pendingWord: { language: 'en', entryId: 'seeded' },
   });
 };
@@ -84,15 +91,19 @@ export const currentWords = () => {
 };
 
 export const seedGroup = (opts: { name: string; members: string[] }) => {
-  useGameStore.getState().saveGroup({
-    id: `group-${opts.name}`,
-    number: useGameStore.getState().groups.length + 1,
-    name: opts.name,
-    color: 'coral',
-    members: opts.members,
-    scores: {},
-    usedWords: [],
-    lastPlayed: null,
+  const { groups, saveGroup } = useGameStore.getState();
+
+  saveGroup({
+    group: {
+      id: `group-${opts.name}`,
+      number: groups.length + 1,
+      name: opts.name,
+      color: GroupColors.CORAL,
+      members: opts.members,
+      scores: {},
+      usedWords: [],
+      lastPlayed: null,
+    },
   });
 };
 
@@ -105,30 +116,58 @@ export const seedSetup = (opts: { players: number; undercover: number; mrWhite: 
 };
 
 export const seedDescribeTimer = (opts: { seconds: number }) => {
-  useSettingsStore.getState().setDescribeSeconds(opts.seconds);
+  useSettingsStore.getState().setDescribeSeconds(opts);
 };
 
-/** Unmounts the page and reads everything back from storage, as a browser reload does. */
-export const reloadStorage = async () => {
+/**
+ * Starts over and reads the device as a page load does. `game` is the raw saved game, or the
+ * error the read fails with; returns what the app reported.
+ */
+export const bootFromStorage = async (opts: { game: string | Error | null }) => {
   cleanup();
-  const game = await get<string>(STORAGE.GAME_KEY);
-  const settings = localStorage.getItem(STORAGE.SETTINGS_KEY);
+  const settings = localStorage.getItem(LocalStorageKeys.SETTINGS);
+  const report = spyOn(globalThis, 'reportError').mockImplementation(() => {});
 
   useGameStore.setState(useGameStore.getInitialState(), true);
   useSettingsStore.setState(useSettingsStore.getInitialState(), true);
 
-  await set(STORAGE.GAME_KEY, game);
-
   if (settings !== null) {
-    localStorage.setItem(STORAGE.SETTINGS_KEY, settings);
+    localStorage.setItem(LocalStorageKeys.SETTINGS, settings);
+  }
+
+  // The language is detected at start-up.
+  await i18n.changeLanguage();
+
+  const { game } = opts;
+  const read =
+    game instanceof Error
+      ? spyOn(idb, 'get').mockImplementationOnce(() => {
+          return Promise.reject(game);
+        })
+      : null;
+
+  if (typeof game === 'string') {
+    await idb.set(DatabaseKeys.GAME, game);
   }
 
   await Promise.all([useGameStore.persist.rehydrate(), useSettingsStore.persist.rehydrate()]);
+  read?.mockRestore();
+  const reported = report.mock.calls.length;
+  report.mockRestore();
+
+  return { reported };
+};
+
+/** Unmounts the page and reads everything back from storage, as a browser reload does. */
+export const reloadStorage = async () => {
+  const game = await idb.get<string>(DatabaseKeys.GAME);
+
+  await bootFromStorage({ game: game ?? null });
 };
 
 /** What the app has kept on this device. */
 export const readStorage = async () => {
-  const game = await get<string>(STORAGE.GAME_KEY);
+  const game = await idb.get<string>(DatabaseKeys.GAME);
 
   return { game, localItems: localStorage.length };
 };

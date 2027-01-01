@@ -8,8 +8,8 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
-import { THEME, type Theme } from '@/const/theme';
-import { useSettingsStore } from '@/store/settingsStore';
+import { Themes, type TTheme } from '@/constants';
+import { useSettingsStore } from '@/stores';
 import { useTranslation } from 'react-i18next';
 
 export const ThemeSetting: React.FC = () => {
@@ -18,20 +18,26 @@ export const ThemeSetting: React.FC = () => {
   const theme = useSettingsStore((s) => s.theme);
   const setTheme = useSettingsStore((s) => s.setTheme);
 
-  const labels: Record<Theme, string> = {
-    [THEME.DARK]: t('settings.theme.dark'),
-    [THEME.LIGHT]: t('settings.theme.light'),
+  const labels: Record<TTheme, string> = {
+    [Themes.DARK]: t('settings.theme.dark'),
+    [Themes.LIGHT]: t('settings.theme.light'),
+  };
+
+  const handleChange = (value: string | null) => {
+    if (Themes.isValid(value)) {
+      setTheme({ theme: value });
+    }
   };
 
   return (
     <SettingRow label={t('settings.theme.label')}>
-      <Select items={labels} value={theme} onValueChange={(value) => setTheme(value as Theme)}>
+      <Select items={labels} value={theme} onValueChange={handleChange}>
         <SelectTrigger aria-label={t('settings.theme.label')}>
           <SelectValue />
         </SelectTrigger>
 
         <SelectContent>
-          {Object.values(THEME).map((value) => (
+          {Themes.values().map((value) => (
             <SelectItem key={value} value={value}>
               {labels[value]}
             </SelectItem>

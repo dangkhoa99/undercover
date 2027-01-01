@@ -1,12 +1,13 @@
 import React, { type ReactNode, useCallback } from 'react';
 
 import { Avatar } from '@/components/game/Avatar';
-import type { Player } from '@/game/types';
-import { cn } from '@/helpers/utils';
+import { RoleKeys } from '@/constants';
+import { type IPlayer } from '@/game';
+import { cn } from '@/helpers/class-name';
 import { useTranslation } from 'react-i18next';
 
 interface PlayerCardProps {
-  player: Player;
+  player: IPlayer;
   /** Fixed seat index: keeps colour and grid position stable for the whole game. */
   seat: number;
   /** Overlay shown on the avatar of living players. */
@@ -47,7 +48,9 @@ const PlayerCardView: React.FC<PlayerCardProps> = ({ player, seat, badge, onSele
       </span>
 
       {out && (
-        <span className="sr-only">{t('play.vote.outAs', { role: t(`roles.${player.role}`) })}</span>
+        <span className="sr-only">
+          {t('play.vote.outAs', { role: t(RoleKeys.NAME[player.role]) })}
+        </span>
       )}
     </>
   );

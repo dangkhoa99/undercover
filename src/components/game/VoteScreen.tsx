@@ -7,25 +7,24 @@ import { PlayerDialog } from '@/components/game/PlayerDialog';
 import { Screen } from '@/components/game/Screen';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { GAME_PHASE } from '@/const/gameUi';
-import { seatingOrder } from '@/game/engine';
-import type { GameState } from '@/game/types';
-import { cn } from '@/helpers/utils';
-import { useGameStore } from '@/store/gameStore';
+import { ActionTypes, Phases } from '@/constants';
+import { type IGameState, RoundRules } from '@/game';
+import { cn } from '@/helpers/class-name';
+import { useGameStore } from '@/stores';
 import { useTranslation } from 'react-i18next';
 
 interface VoteScreenContentProps {
-  game: GameState;
+  game: IGameState;
 }
 
 const VoteScreenContent: React.FC<VoteScreenContentProps> = ({ game }) => {
   const { t } = useTranslation();
-  const send = useGameStore((s) => s.send);
+  const dispatch = useGameStore((s) => s.dispatch);
   const [targetId, setTargetId] = useState<string | null>(null);
 
   const targetSeat = game.players.findIndex((p) => p.id === targetId);
   const target = game.players[targetSeat];
-  const voting = game.phase === GAME_PHASE.VOTE;
+  const voting = game.phase === Phases.VOTE;
 
   const badge = useMemo(
     () => (
@@ -47,7 +46,7 @@ const VoteScreenContent: React.FC<VoteScreenContentProps> = ({ game }) => {
   }, []);
 
   const handleDescribeAgain = () => {
-    send({ type: 'DESCRIBE_AGAIN' });
+    dispatch({ action: { type: ActionTypes.DESCRIBE_AGAIN } });
   };
 
   const handleEliminate = () => {
@@ -55,7 +54,7 @@ const VoteScreenContent: React.FC<VoteScreenContentProps> = ({ game }) => {
       return;
     }
 
-    send({ type: 'ELIMINATE', playerId: target.id });
+    dispatch({ action: { type: ActionTypes.ELIMINATE, playerId: target.id } });
     setTargetId(null);
   };
 
@@ -76,7 +75,7 @@ const VoteScreenContent: React.FC<VoteScreenContentProps> = ({ game }) => {
       }
     >
       <ul className="grid grid-cols-3 gap-3">
-        {seatingOrder(game).map((p) => (
+        {RoundRules.getSeatingOrder({ state: game }).map((p) => (
           <PlayerCard
             key={p.id}
             player={p}
@@ -106,9 +105,9 @@ const VoteScreenContent: React.FC<VoteScreenContentProps> = ({ game }) => {
         }
       />
 
-      {game.phase === GAME_PHASE.GUESS && <GuessDialog />}
+      {game.phase === Phases.GUESS && <GuessDialog />}
 
-      {game.phase === GAME_PHASE.ELIMINATION && <EliminationDialog />}
+      {game.phase === Phases.ELIMINATION && <EliminationDialog />}
     </Screen>
   );
 };

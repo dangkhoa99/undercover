@@ -14,7 +14,7 @@
   "rtl": false,
   "aliases": {
     "components": "@/components",
-    "utils": "@/helpers/utils",
+    "utils": "@/helpers/class-name",
     "ui": "@/components/ui",
     "lib": "@/helpers",
     "hooks": "@/hooks"

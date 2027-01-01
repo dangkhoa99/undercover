@@ -3,7 +3,7 @@ import React, { useState } from 'react';
 import { NameInput } from '@/components/game/NameInput';
 import { PlayerDialog } from '@/components/game/PlayerDialog';
 import { Button } from '@/components/ui/button';
-import { validatePlayerName } from '@/game/names';
+import { NameRules } from '@/game';
 import { useTranslation } from 'react-i18next';
 
 interface AddMemberDialogProps {
@@ -22,7 +22,7 @@ export const AddMemberDialog: React.FC<AddMemberDialogProps> = ({
   const { t } = useTranslation();
   const [newMember, setNewMember] = useState('');
 
-  const memberError = validatePlayerName(newMember, members);
+  const memberError = NameRules.getProblem({ name: newMember, takenNames: members });
 
   const close = () => {
     onClose();

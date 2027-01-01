@@ -3,30 +3,32 @@ import React from 'react';
 import { Frame } from '@/components/Frame';
 import { RuleList } from '@/components/rules/RuleList';
 import { RuleSection } from '@/components/rules/RuleSection';
-import { RULE_KEYS } from '@/const/pages';
-import { ROLE_COLOR } from '@/const/roleColor';
-import { ROLE } from '@/const/roles';
-import { ROUTES } from '@/const/routes';
+import { AppRoutes, RoleClasses, RoleKeys, Roles, TeamKeys, Teams } from '@/constants';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 
-const ROUND_STEPS = RULE_KEYS.ROUND.map((key) => ({ key }));
-const WIN_RULES = RULE_KEYS.WIN.map((key) => ({ key }));
-const TIPS = RULE_KEYS.TIPS.map((key) => ({ key }));
+class RuleKeys {
+  static readonly ROUND = ['rules.round.1', 'rules.round.2', 'rules.round.3', 'rules.round.4'];
+  static readonly TIPS = ['rules.tips.1', 'rules.tips.2', 'rules.tips.3'];
+}
+
+const ROUND_STEPS = RuleKeys.ROUND.map((key) => ({ key }));
+const WIN_RULES = Teams.values().map((team) => ({ key: TeamKeys.WIN_RULE[team] }));
+const TIPS = RuleKeys.TIPS.map((key) => ({ key }));
 
 /** Static explanation of the game, in the current language. */
 export const RulesPage: React.FC = () => {
   const { t } = useTranslation();
   const navigate = useNavigate();
 
-  const roles = Object.values(ROLE).map((role) => ({
-    key: `rules.roles.${role}`,
-    label: t(`roles.${role}`),
-    labelClass: ROLE_COLOR[role],
+  const roles = Roles.values().map((role) => ({
+    key: RoleKeys.RULE[role],
+    label: t(RoleKeys.NAME[role]),
+    labelClass: RoleClasses.TEXT[role],
   }));
 
   return (
-    <Frame onBack={() => void navigate(ROUTES.HOME)} title={t('rules.title')}>
+    <Frame onBack={() => void navigate(AppRoutes.HOME)} title={t('rules.title')}>
       <p className="text-center text-muted-foreground">{t('rules.intro')}</p>
 
       <RuleSection title={t('rules.roles.title')}>

@@ -2,13 +2,22 @@ import React from 'react';
 
 import { Avatar } from '@/components/game/Avatar';
 import { Button } from '@/components/ui/button';
-import { MEMBER_ROW_MOTION } from '@/const/pages';
-import { cn } from '@/helpers/utils';
+import { cn } from '@/helpers/class-name';
 import { useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
 import { GripVertical, Trash2 } from 'lucide-react';
 import { motion } from 'motion/react';
 import { useTranslation } from 'react-i18next';
+
+class MemberRowMotion {
+  static readonly DURATION = 0.18;
+  static readonly HIDDEN = { height: 0, opacity: 0, overflow: 'hidden' } as const;
+  static readonly SHOWN = {
+    height: 'auto',
+    opacity: 1,
+    transitionEnd: { overflow: 'visible' },
+  } as const;
+}
 
 interface SortableMemberRowProps {
   member: string;
@@ -43,10 +52,10 @@ const SortableMemberRowView: React.FC<SortableMemberRowProps> = ({
 
   return (
     <motion.li
-      initial={MEMBER_ROW_MOTION.HIDDEN}
-      animate={MEMBER_ROW_MOTION.SHOWN}
-      exit={MEMBER_ROW_MOTION.HIDDEN}
-      transition={{ duration: MEMBER_ROW_MOTION.DURATION }}
+      initial={MemberRowMotion.HIDDEN}
+      animate={MemberRowMotion.SHOWN}
+      exit={MemberRowMotion.HIDDEN}
+      transition={{ duration: MemberRowMotion.DURATION }}
       className={cn(isDragging && 'relative z-10', className)}
     >
       <div

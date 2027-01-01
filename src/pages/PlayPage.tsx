@@ -4,21 +4,20 @@ import { CardsScreen } from '@/components/game/CardsScreen';
 import { DescribeScreen } from '@/components/game/DescribeScreen';
 import { ResultScreen } from '@/components/game/ResultScreen';
 import { VoteScreen } from '@/components/game/VoteScreen';
-import { PHASE } from '@/const/phases';
-import { ROUTES } from '@/const/routes';
-import type { GameState, Phase } from '@/game/types';
+import { AppRoutes, Phases, type TPhase } from '@/constants';
+import { type IGameState } from '@/game';
 import { useGameSounds } from '@/hooks/useGameSounds';
-import { useGameStore } from '@/store/gameStore';
+import { useGameStore } from '@/stores';
 import { Navigate } from 'react-router-dom';
 
-const SCREENS: Record<Phase, (game: GameState) => React.ReactElement> = {
-  [PHASE.REVEAL]: () => <CardsScreen />,
+const SCREENS: Record<TPhase, (game: IGameState) => React.ReactElement> = {
+  [Phases.REVEAL]: () => <CardsScreen />,
   // Fresh state per ordering so a re-described round starts clean.
-  [PHASE.DESCRIBE]: (game) => <DescribeScreen key={game.speakingOrder.join()} />,
-  [PHASE.VOTE]: () => <VoteScreen />,
-  [PHASE.GUESS]: () => <VoteScreen />,
-  [PHASE.ELIMINATION]: () => <VoteScreen />,
-  [PHASE.FINISHED]: () => <ResultScreen />,
+  [Phases.DESCRIBE]: (game) => <DescribeScreen key={game.speakingOrder.join()} />,
+  [Phases.VOTE]: () => <VoteScreen />,
+  [Phases.GUESS]: () => <VoteScreen />,
+  [Phases.ELIMINATION]: () => <VoteScreen />,
+  [Phases.FINISHED]: () => <ResultScreen />,
 };
 
 export const PlayPage: React.FC = () => {
@@ -27,7 +26,7 @@ export const PlayPage: React.FC = () => {
   useGameSounds();
 
   if (!game) {
-    return <Navigate to={ROUTES.SETUP} replace />;
+    return <Navigate to={AppRoutes.SETUP} replace />;
   }
 
   return SCREENS[game.phase](game);

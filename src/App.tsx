@@ -1,17 +1,19 @@
 import React from 'react';
 
 import { AnimatedRoutes } from '@/components/AnimatedRoutes';
-import { useHydrated } from '@/hooks/useHydrated';
 import { useTheme } from '@/hooks/useTheme';
+import { useGameStore } from '@/stores';
 import { BrowserRouter } from 'react-router-dom';
 
 const App: React.FC = () => {
-  const hydrated = useHydrated();
+  const isHydrated = useGameStore((state) => {
+    return state.isHydrated;
+  });
 
   useTheme();
 
   // Wait for IndexedDB so a reload never flashes an empty game or redirects away from /play.
-  if (!hydrated) {
+  if (!isHydrated) {
     return null;
   }
 

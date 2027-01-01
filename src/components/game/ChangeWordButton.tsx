@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 
 import { ConfirmDialog } from '@/components/ConfirmDialog';
 import { Button } from '@/components/ui/button';
-import { cn } from '@/helpers/utils';
+import { cn } from '@/helpers/class-name';
 import { RefreshCw } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 

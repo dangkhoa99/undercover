@@ -3,7 +3,7 @@ import React, { useState } from 'react';
 import { ConfirmDialog } from '@/components/ConfirmDialog';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
-import { clearAppData } from '@/helpers/clearAppData';
+import { AppData } from '@/helpers/app-data';
 import { Trash2 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
@@ -32,7 +32,7 @@ export const ClearDataSection: React.FC = () => {
       <ConfirmDialog
         open={confirming}
         onCancel={() => setConfirming(false)}
-        onConfirm={() => void clearAppData()}
+        onConfirm={() => AppData.clear().catch(reportError)}
         title={t('settings.data.confirmTitle')}
         description={t('settings.data.confirmBody')}
         confirmLabel={t('settings.data.confirm')}

@@ -4,11 +4,9 @@ import { ConfirmDialog } from '@/components/ConfirmDialog';
 import { Frame } from '@/components/Frame';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent } from '@/components/ui/card';
-import { GAME_PHASE } from '@/const/gameUi';
-import { ROLE } from '@/const/roles';
-import { ROUTES } from '@/const/routes';
-import { remainingInfiltrators } from '@/game/engine';
-import { useGameStore } from '@/store/gameStore';
+import { AppRoutes, Phases, RoleKeys, Roles } from '@/constants';
+import { RoundRules } from '@/game';
+import { useGameStore } from '@/stores';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 
@@ -40,13 +38,13 @@ export const Screen: React.FC<ScreenProps> = ({
   const endGame = useGameStore((s) => s.endGame);
   const [leaving, setLeaving] = useState(false);
 
-  const remaining = game ? remainingInfiltrators(game) : null;
+  const remaining = game ? RoundRules.getRemainingInfiltrators({ state: game }) : null;
   // Once the game is over, the result screen has its own Home button.
-  const canLeave = game !== null && game.phase !== GAME_PHASE.FINISHED;
+  const canLeave = game !== null && game.phase !== Phases.FINISHED;
 
   const handleLeave = () => {
     endGame();
-    void navigate(ROUTES.SETUP, { replace: true });
+    void navigate(AppRoutes.SETUP, { replace: true });
   };
 
   return (
@@ -67,11 +65,11 @@ export const Screen: React.FC<ScreenProps> = ({
 
               <p className="flex gap-4 font-semibold">
                 <span className="text-undercover">
-                  {t(`roles.${ROLE.UNDERCOVER}`)}: {remaining.undercover}
+                  {t(RoleKeys.NAME[Roles.UNDERCOVER])}: {remaining.undercover}
                 </span>
 
                 <span className="text-mrwhite">
-                  {t(`roles.${ROLE.MR_WHITE}`)}: {remaining.mrWhite}
+                  {t(RoleKeys.NAME[Roles.MR_WHITE])}: {remaining.mrWhite}
                 </span>
               </p>
             </CardContent>

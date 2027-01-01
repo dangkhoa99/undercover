@@ -8,19 +8,18 @@ import { CustomWordsButton } from '@/components/setup/CustomWordsButton';
 import { RoleSettings } from '@/components/setup/RoleSettings';
 import { Button } from '@/components/ui/button';
 import { Slider } from '@/components/ui/slider';
-import { GAME } from '@/const/game';
-import { SETUP_PLAYER_STEP } from '@/const/pages';
-import { ROUTES } from '@/const/routes';
-import { defaultRoleConfig, validateRoleConfig } from '@/game/roles';
-import { groupLabel } from '@/helpers/groupLabel';
-import type { Language } from '@/i18n';
-import { useGameStore } from '@/store/gameStore';
+import { AppRoutes, PlayerLimits, RoleSetupProblemKeys } from '@/constants';
+import { RoleSetup } from '@/game';
+import { GroupLabel } from '@/helpers/group-label';
+import { useLanguage } from '@/hooks/useLanguage';
+import { useGameStore } from '@/stores';
 import { Users, X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 
 export const SetupPage: React.FC = () => {
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
+  const language = useLanguage();
   const navigate = useNavigate();
 
   const count = useGameStore((s) => s.playerCount);
@@ -30,19 +29,25 @@ export const SetupPage: React.FC = () => {
   const group = useGameStore((s) => s.groups.find((g) => g.id === s.groupId));
   const selectGroup = useGameStore((s) => s.selectGroup);
 
-  const error = validateRoleConfig(count, storedRoles ?? defaultRoleConfig(count));
+  const error = RoleSetup.getProblem({
+    playerCount: count,
+    roleConfig: storedRoles ?? RoleSetup.getSuggested({ playerCount: count }),
+  });
 
   const start = () => {
-    startGame(i18n.resolvedLanguage as Language);
-    void navigate(ROUTES.PLAY);
+    startGame({ language });
+    void navigate(AppRoutes.PLAY);
   };
 
   return (
     <Frame
-      onBack={() => void navigate(ROUTES.HOME)}
+      onBack={() => void navigate(AppRoutes.HOME)}
       actions={
         <>
-          <GlassButton aria-label={t('groups.button')} onClick={() => void navigate(ROUTES.GROUPS)}>
+          <GlassButton
+            aria-label={t('groups.button')}
+            onClick={() => void navigate(AppRoutes.GROUPS)}
+          >
             <Users aria-hidden="true" />
           </GlassButton>
 
@@ -53,7 +58,7 @@ export const SetupPage: React.FC = () => {
         <div className="flex flex-col gap-2">
           {error && (
             <p role="alert" className="text-center text-sm text-destructive">
-              {t(`setup.errors.${error}`)}
+              {t(RoleSetupProblemKeys.MESSAGE[error])}
             </p>
           )}
 
@@ -67,14 +72,14 @@ export const SetupPage: React.FC = () => {
         <GroupCard
           scroll
           group={group}
-          label={groupLabel(group, t)}
+          label={GroupLabel.get({ group, t })}
           subtitle={t('groups.players', { count: group.members.length })}
           headerAction={
             <Button
               size="icon-sm"
               variant="ghost"
               aria-label={t('groups.deselect')}
-              onClick={() => selectGroup(null)}
+              onClick={() => selectGroup({ groupId: null })}
             >
               <X aria-hidden="true" />
             </Button>
@@ -87,11 +92,13 @@ export const SetupPage: React.FC = () => {
 
         <Slider
           aria-label={t('setup.playersLabel')}
-          min={GAME.MIN_PLAYERS}
-          max={GAME.MAX_PLAYERS}
-          step={SETUP_PLAYER_STEP}
+          min={PlayerLimits.MIN}
+          max={PlayerLimits.MAX}
+          step={1}
           value={[count]}
-          onValueChange={(value) => setPlayerCount(Array.isArray(value) ? value[0] : value)}
+          onValueChange={(value) =>
+            setPlayerCount({ playerCount: Array.isArray(value) ? value[0] : value })
+          }
         />
       </section>
 

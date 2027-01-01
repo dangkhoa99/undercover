@@ -1,8 +1,13 @@
 import React from 'react';
 
-import { PRESS_SCALE } from '@/const/motion';
-import { cn } from '@/helpers/utils';
+import { cn } from '@/helpers/class-name';
 import { type HTMLMotionProps, motion } from 'motion/react';
+
+/** Like iOS, a pressed glass button grows with a springy overshoot. */
+class Press {
+  static readonly SCALE = 1.18;
+  static readonly SPRING = { type: 'spring', stiffness: 380, damping: 14 } as const;
+}
 
 /**
  * Round "liquid glass" icon button (see `.glass` in index.css). Like iOS it grows under the
@@ -12,8 +17,8 @@ export const GlassButton: React.FC<HTMLMotionProps<'button'>> = ({ className, ..
   return (
     <motion.button
       type="button"
-      whileTap={{ scale: PRESS_SCALE.SCALE }}
-      transition={PRESS_SCALE.SPRING}
+      whileTap={{ scale: Press.SCALE }}
+      transition={Press.SPRING}
       className={cn(
         'inline-flex size-10 shrink-0 items-center justify-center rounded-full',
         'text-foreground glass',

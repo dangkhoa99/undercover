@@ -5,36 +5,37 @@ import { WinnerSplash } from '@/components/game/result/WinnerSplash';
 import { Screen } from '@/components/game/Screen';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
-import { ROUTES } from '@/const/routes';
-import type { GameState, Team } from '@/game/types';
-import type { Language } from '@/i18n';
-import { useGameStore } from '@/store/gameStore';
+import { AppRoutes, TeamKeys, type TTeam } from '@/constants';
+import { type IGameState } from '@/game';
+import { useLanguage } from '@/hooks/useLanguage';
+import { useGameStore } from '@/stores';
 import { ArrowRight, House } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 
 interface ResultScreenContentProps {
-  game: GameState;
-  winner: Team;
+  game: IGameState;
+  winner: TTeam;
 }
 
 const ResultScreenContent: React.FC<ResultScreenContentProps> = ({ game, winner }) => {
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
+  const language = useLanguage();
   const navigate = useNavigate();
   const group = useGameStore((s) => s.groups.find((g) => g.id === s.groupId));
   const startGame = useGameStore((s) => s.startGame);
   const endGame = useGameStore((s) => s.endGame);
   const [splash, setSplash] = useState(true);
 
-  const title = t(`play.result.${winner}`);
+  const title = t(TeamKeys.WINS[winner]);
 
   const handleHome = () => {
     endGame();
-    void navigate(ROUTES.HOME);
+    void navigate(AppRoutes.HOME);
   };
 
   const handlePlayAgain = () => {
-    startGame(i18n.resolvedLanguage as Language);
+    startGame({ language });
   };
 
   return (

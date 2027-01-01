@@ -2,7 +2,7 @@ import React, { type ReactNode } from 'react';
 
 import { AppHeader } from '@/components/AppHeader';
 import { ScrollArea } from '@/components/ui/scroll-area';
-import { MAIN_CONTENT_ID } from '@/const/ui';
+import { ElementIds } from '@/constants';
 
 interface FrameProps {
   /** Back arrow in the top bar. */
@@ -29,7 +29,7 @@ export const Frame: React.FC<FrameProps> = ({
   children,
 }) => {
   return (
-    <main id={MAIN_CONTENT_ID} className="mx-auto flex h-dvh w-full max-w-md flex-col">
+    <main id={ElementIds.MAIN_CONTENT} className="mx-auto flex h-dvh w-full max-w-md flex-col">
       <div className="flex shrink-0 flex-col gap-3 px-5 pt-3 pb-3">
         <AppHeader onBack={onBack} title={title} actions={actions} />
 

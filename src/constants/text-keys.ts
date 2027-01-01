@@ -1,6 +1,5 @@
 import { GroupColors, type TGroupColor } from './groups';
 import { Teams, type TTeam } from './phases';
-import { NameProblems, type TNameProblem } from './players';
 import { Roles, RoleSetupProblems, type TRole, type TRoleSetupProblem } from './roles';
 
 /** Text keys of the raw values: a code such as `100_UNDERCOVER` is never shown. */
@@ -45,13 +44,6 @@ export class RoleSetupProblemKeys {
     [RoleSetupProblems.NO_INFILTRATOR]: 'setup.errors.noInfiltrator',
     [RoleSetupProblems.TOO_MANY_INFILTRATORS]: 'setup.errors.tooManyInfiltrators',
     [RoleSetupProblems.TOO_MANY_OF_ROLE]: 'setup.errors.tooManyOfRole',
-  };
-}
-
-export class NameProblemKeys {
-  static readonly MESSAGE: Record<TNameProblem, string> = {
-    [NameProblems.EMPTY]: 'play.cards.emptyName',
-    [NameProblems.DUPLICATE]: 'play.cards.duplicateName',
   };
 }
 

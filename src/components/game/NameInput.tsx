@@ -1,8 +1,7 @@
 import React from 'react';
 
 import { Input } from '@/components/ui/input';
-import { PLAYER_NAME_MAX_LENGTH } from '@/const/gameUi';
-import type { NameError } from '@/game/names';
+import { NameLimits, NameProblems, type TNameProblem } from '@/constants';
 import { useTranslation } from 'react-i18next';
 
 interface NameInputProps {
@@ -10,7 +9,7 @@ interface NameInputProps {
   onChange: (value: string) => void;
   onSubmit: () => void;
   /** Shown under the field; the empty-name error stays silent (the submit button is disabled). */
-  error: NameError | null;
+  error: TNameProblem | null;
   /** Lets the surrounding dialog focus the field when it opens. */
   inputRef?: React.Ref<HTMLInputElement>;
 }
@@ -32,7 +31,7 @@ export const NameInput: React.FC<NameInputProps> = ({
         name="playerName"
         aria-label={t('play.cards.enterName')}
         value={value}
-        maxLength={PLAYER_NAME_MAX_LENGTH}
+        maxLength={NameLimits.PLAYER}
         placeholder={t('play.cards.namePlaceholder')}
         onChange={(e) => onChange(e.target.value)}
         onKeyDown={(e) => e.key === 'Enter' && onSubmit()}
@@ -40,7 +39,7 @@ export const NameInput: React.FC<NameInputProps> = ({
       />
 
       <p role="alert" className="min-h-5 text-sm text-destructive">
-        {error === 'duplicateName' && t('play.cards.duplicateName')}
+        {error === NameProblems.DUPLICATE && t('play.cards.duplicateName')}
       </p>
     </>
   );

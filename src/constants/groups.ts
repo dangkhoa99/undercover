@@ -11,3 +11,15 @@ export class GroupColors extends ConstClass {
 }
 
 export type TGroupColor = TConstValue<typeof GroupColors>;
+
+/** Background utility class of a group colour (tokens live in index.css). */
+export class GroupColorClasses {
+  static readonly BACKGROUND: Record<TGroupColor, string> = {
+    [GroupColors.CORAL]: 'bg-group-coral',
+    [GroupColors.PEACH]: 'bg-group-peach',
+    [GroupColors.VIOLET]: 'bg-group-violet',
+    [GroupColors.SKY]: 'bg-group-sky',
+    [GroupColors.MINT]: 'bg-group-mint',
+    [GroupColors.ROSE]: 'bg-group-rose',
+  };
+}

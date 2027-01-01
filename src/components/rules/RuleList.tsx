@@ -1,8 +1,11 @@
 import React from 'react';
 
-import { RULE_BULLET } from '@/const/pages';
-import { cn } from '@/helpers/utils';
+import { cn } from '@/helpers/class-name';
 import { useTranslation } from 'react-i18next';
+
+class RuleMarks {
+  static readonly BULLET = '•';
+}
 
 interface RuleItem {
   /** i18n key of the text. */
@@ -28,7 +31,7 @@ export const RuleList: React.FC<RuleListProps> = ({ items, ordered = false }) =>
       {items.map((item, i) => (
         <li key={item.key} className="flex gap-3">
           <span className="w-5 shrink-0 text-right font-semibold text-foreground">
-            {ordered ? i + 1 : RULE_BULLET}
+            {ordered ? i + 1 : RuleMarks.BULLET}
           </span>
 
           <span>

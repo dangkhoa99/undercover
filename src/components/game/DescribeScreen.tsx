@@ -5,19 +5,18 @@ import { Screen } from '@/components/game/Screen';
 import { SpeakerBar } from '@/components/game/SpeakerBar';
 import { TurnBadge } from '@/components/game/TurnBadge';
 import { Button } from '@/components/ui/button';
-import { seatingOrder } from '@/game/engine';
-import type { GameState } from '@/game/types';
-import { useGameStore } from '@/store/gameStore';
-import { useSettingsStore } from '@/store/settingsStore';
+import { ActionTypes } from '@/constants';
+import { type IGameState, RoundRules } from '@/game';
+import { useGameStore, useSettingsStore } from '@/stores';
 import { useTranslation } from 'react-i18next';
 
 interface DescribeScreenContentProps {
-  game: GameState;
+  game: IGameState;
 }
 
 const DescribeScreenContent: React.FC<DescribeScreenContentProps> = ({ game }) => {
   const { t } = useTranslation();
-  const send = useGameStore((s) => s.send);
+  const dispatch = useGameStore((s) => s.dispatch);
   const seconds = useSettingsStore((s) => s.describeSeconds);
   const [current, setCurrent] = useState(0);
 
@@ -26,7 +25,7 @@ const DescribeScreenContent: React.FC<DescribeScreenContentProps> = ({ game }) =
 
   const cards = useMemo(
     () =>
-      seatingOrder(game).map((p, turn) => (
+      RoundRules.getSeatingOrder({ state: game }).map((p, turn) => (
         <PlayerCard
           key={p.id}
           player={p}
@@ -42,7 +41,7 @@ const DescribeScreenContent: React.FC<DescribeScreenContentProps> = ({ game }) =
   }, []);
 
   const handleStartVote = () => {
-    send({ type: 'START_VOTE' });
+    dispatch({ action: { type: ActionTypes.START_VOTE } });
   };
 
   return (

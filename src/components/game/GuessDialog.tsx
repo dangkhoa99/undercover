@@ -3,14 +3,15 @@ import React, { useRef, useState } from 'react';
 import { PlayerDialog } from '@/components/game/PlayerDialog';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { useGameStore } from '@/store/gameStore';
+import { ActionTypes } from '@/constants';
+import { useGameStore } from '@/stores';
 import { useTranslation } from 'react-i18next';
 
 /** Mr. White's last chance: guess the Civilian word. */
 export const GuessDialog: React.FC = () => {
   const { t } = useTranslation();
   const game = useGameStore((s) => s.game);
-  const send = useGameStore((s) => s.send);
+  const dispatch = useGameStore((s) => s.dispatch);
   const [guess, setGuess] = useState('');
   const guessRef = useRef<HTMLInputElement>(null);
 
@@ -26,7 +27,7 @@ export const GuessDialog: React.FC = () => {
   }
 
   const submit = () => {
-    send({ type: 'SUBMIT_GUESS', guess });
+    dispatch({ action: { type: ActionTypes.SUBMIT_GUESS, guess } });
   };
 
   return (

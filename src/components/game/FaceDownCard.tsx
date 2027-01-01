@@ -1,15 +1,15 @@
 import React, { useCallback } from 'react';
 
 import { Button } from '@/components/ui/button';
-import type { Player } from '@/game/types';
-import { cn } from '@/helpers/utils';
+import { type IPlayer } from '@/game';
+import { cn } from '@/helpers/class-name';
 import { useTranslation } from 'react-i18next';
 
 interface FaceDownCardProps {
   /** Zero-based seat index; displayed as index + 1. */
   index: number;
-  player: Player;
-  onPick: (player: Player) => void;
+  player: IPlayer;
+  onPick: (player: IPlayer) => void;
   className?: string;
 }
 

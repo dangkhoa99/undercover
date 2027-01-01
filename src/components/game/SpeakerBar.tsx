@@ -2,12 +2,16 @@ import React, { useEffect } from 'react';
 
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
-import { SOUND } from '@/const/audio';
-import { SPEAKER_WARNING_SECONDS } from '@/const/gameUi';
-import { playSound } from '@/helpers/sound';
-import { cn } from '@/helpers/utils';
+import { Sounds } from '@/constants';
+import { cn } from '@/helpers/class-name';
 import { useCountdown } from '@/hooks/useCountdown';
+import { useSound } from '@/hooks/useSound';
 import { useTranslation } from 'react-i18next';
+
+class SpeakerTimer {
+  /** From here on the number turns red and each second ticks. */
+  static readonly WARNING_SECONDS = 5;
+}
 
 interface SpeakerBarProps {
   /** Name of the player whose turn it is. */
@@ -23,16 +27,17 @@ interface SpeakerBarProps {
 export const SpeakerBar: React.FC<SpeakerBarProps> = ({ name, turn, seconds, isLast, onNext }) => {
   const { t } = useTranslation();
   const left = useCountdown(seconds, turn);
+  const play = useSound();
 
   useEffect(() => {
     if (left === 0) {
-      playSound(SOUND.TIME_UP);
-    } else if (left <= SPEAKER_WARNING_SECONDS && left < seconds) {
-      playSound(SOUND.TICK);
+      play({ sound: Sounds.TIME_UP });
+    } else if (left <= SpeakerTimer.WARNING_SECONDS && left < seconds) {
+      play({ sound: Sounds.TICK });
     }
 
     return () => {};
-  }, [left, seconds]);
+  }, [left, seconds, play]);
 
   return (
     <Card size="sm">
@@ -47,7 +52,7 @@ export const SpeakerBar: React.FC<SpeakerBarProps> = ({ name, turn, seconds, isL
           aria-live="off"
           className={cn(
             'w-14 text-center text-2xl font-extrabold tabular-nums',
-            left <= SPEAKER_WARNING_SECONDS && 'text-undercover',
+            left <= SpeakerTimer.WARNING_SECONDS && 'text-undercover',
           )}
         >
           {left}

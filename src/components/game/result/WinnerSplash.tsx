@@ -1,27 +1,43 @@
 import React, { type ReactNode } from 'react';
 
 import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog';
-import { SPLASH_BG, SPLASH_TROPHY } from '@/const/gameUi';
-import { TEAM } from '@/const/phases';
-import type { Team } from '@/game/types';
-import { cn } from '@/helpers/utils';
+import { Teams, type TTeam } from '@/constants';
+import { cn } from '@/helpers/class-name';
 import { Ghost, Trophy, Users, VenetianMask } from 'lucide-react';
 import { motion } from 'motion/react';
 import { useTranslation } from 'react-i18next';
 
-const SPLASH_ICONS: Record<Team, ReactNode> = {
-  [TEAM.CIVILIANS]: <Users aria-hidden className="size-20" />,
-  [TEAM.INFILTRATORS]: (
+class SplashStyle {
+  static readonly TROPHY_INITIAL = { scale: 0, rotate: -20 };
+  static readonly TROPHY_ANIMATE = { scale: 1, rotate: 0 };
+  static readonly TROPHY_TRANSITION = {
+    type: 'spring',
+    stiffness: 260,
+    damping: 14,
+    delay: 0.1,
+  } as const;
+
+  /** Gradient of the splash per winning team. */
+  static readonly BACKGROUND: Record<TTeam, string> = {
+    [Teams.CIVILIANS]: 'from-splash-civilians-top to-splash-civilians-bottom',
+    [Teams.INFILTRATORS]: 'from-splash-infiltrators-top to-splash-infiltrators-bottom',
+    [Teams.MR_WHITE]: 'from-splash-mrwhite-top to-splash-mrwhite-bottom',
+  };
+}
+
+const SPLASH_ICONS: Record<TTeam, ReactNode> = {
+  [Teams.CIVILIANS]: <Users aria-hidden className="size-20" />,
+  [Teams.INFILTRATORS]: (
     <>
       <VenetianMask aria-hidden className="size-20" />
       <Ghost aria-hidden className="size-20" />
     </>
   ),
-  [TEAM.MR_WHITE]: <Ghost aria-hidden className="size-20" />,
+  [Teams.MR_WHITE]: <Ghost aria-hidden className="size-20" />,
 };
 
 interface WinnerSplashProps {
-  winner: Team;
+  winner: TTeam;
   title: string;
   open: boolean;
   onOpenChange: (open: boolean) => void;
@@ -46,13 +62,13 @@ export const WinnerSplash: React.FC<WinnerSplashProps> = ({
             'px-6 pt-10 pb-8',
             'text-zinc-900/85 outline-none',
             'focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset',
-            SPLASH_BG[winner],
+            SplashStyle.BACKGROUND[winner],
           )}
         >
           <motion.div
-            initial={SPLASH_TROPHY.INITIAL}
-            animate={SPLASH_TROPHY.ANIMATE}
-            transition={SPLASH_TROPHY.TRANSITION}
+            initial={SplashStyle.TROPHY_INITIAL}
+            animate={SplashStyle.TROPHY_ANIMATE}
+            transition={SplashStyle.TROPHY_TRANSITION}
           >
             <Trophy aria-hidden className="size-16 text-trophy drop-shadow" />
           </motion.div>

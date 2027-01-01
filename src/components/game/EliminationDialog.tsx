@@ -2,16 +2,16 @@ import React from 'react';
 
 import { PlayerDialog } from '@/components/game/PlayerDialog';
 import { Button } from '@/components/ui/button';
-import { ROLE_COLOR } from '@/const/roleColor';
-import { cn } from '@/helpers/utils';
-import { useGameStore } from '@/store/gameStore';
+import { ActionTypes, RoleClasses, RoleKeys } from '@/constants';
+import { cn } from '@/helpers/class-name';
+import { useGameStore } from '@/stores';
 import { useTranslation } from 'react-i18next';
 
 /** Announces who was ousted and which role they held. */
 export const EliminationDialog: React.FC = () => {
   const { t } = useTranslation();
   const game = useGameStore((s) => s.game);
-  const send = useGameStore((s) => s.send);
+  const dispatch = useGameStore((s) => s.dispatch);
 
   const last = game?.history.at(-1);
 
@@ -27,7 +27,7 @@ export const EliminationDialog: React.FC = () => {
   }
 
   const handleNext = () => {
-    send({ type: 'NEXT_ROUND' });
+    dispatch({ action: { type: ActionTypes.NEXT_ROUND } });
   };
 
   return (
@@ -36,7 +36,7 @@ export const EliminationDialog: React.FC = () => {
       outRole={last.role}
       name={ousted.name}
       seat={seat}
-      title={t(`play.elimination.${last.role}`)}
+      title={t(RoleKeys.ELIMINATED[last.role])}
       description={
         last.guess !== null && t('play.elimination.wrongGuess', { guess: last.guess.trim() || '—' })
       }
@@ -44,7 +44,9 @@ export const EliminationDialog: React.FC = () => {
         <>
           <p className="text-xl font-bold">{ousted.name}</p>
 
-          <p className={cn('font-semibold', ROLE_COLOR[last.role])}>{t(`roles.${last.role}`)}</p>
+          <p className={cn('font-semibold', RoleClasses.TEXT[last.role])}>
+            {t(RoleKeys.NAME[last.role])}
+          </p>
         </>
       }
       actions={

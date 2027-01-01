@@ -3,7 +3,7 @@ import React, { useRef, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
-import { INPUT_LIMIT } from '@/const/pages';
+import { WordLimits } from '@/constants';
 import { useTranslation } from 'react-i18next';
 
 interface AddWordFormProps {
@@ -47,7 +47,7 @@ export const AddWordForm: React.FC<AddWordFormProps> = ({ onAdd }) => {
             className="h-12 text-lg"
             aria-label={t('words.custom.a')}
             placeholder={t('words.custom.a')}
-            maxLength={INPUT_LIMIT.WORD}
+            maxLength={WordLimits.MAX_LENGTH}
             value={a}
             onChange={(e) => setA(e.target.value)}
           />
@@ -59,7 +59,7 @@ export const AddWordForm: React.FC<AddWordFormProps> = ({ onAdd }) => {
             className="h-12 text-lg"
             aria-label={t('words.custom.b')}
             placeholder={t('words.custom.b')}
-            maxLength={INPUT_LIMIT.WORD}
+            maxLength={WordLimits.MAX_LENGTH}
             value={b}
             onChange={(e) => setB(e.target.value)}
           />

@@ -1,7 +1,10 @@
 import React from 'react';
 
-import { APP_LOGO_SRC } from '@/const/ui';
-import { cn } from '@/helpers/utils';
+import { cn } from '@/helpers/class-name';
+
+class AppLogoAssets {
+  static readonly SRC = '/icon.svg';
+}
 
 interface AppLogoProps {
   className?: string;
@@ -11,7 +14,7 @@ interface AppLogoProps {
 export const AppLogo: React.FC<AppLogoProps> = ({ className }) => {
   return (
     <img
-      src={APP_LOGO_SRC}
+      src={AppLogoAssets.SRC}
       alt=""
       aria-hidden
       className={cn('size-28 rounded-3xl object-cover glass', className)}

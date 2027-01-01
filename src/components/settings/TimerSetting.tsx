@@ -8,8 +8,8 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
-import { GAME } from '@/const/game';
-import { useSettingsStore } from '@/store/settingsStore';
+import { TimerSettings } from '@/constants';
+import { useSettingsStore } from '@/stores';
 import { useTranslation } from 'react-i18next';
 
 export const TimerSetting: React.FC = () => {
@@ -19,7 +19,7 @@ export const TimerSetting: React.FC = () => {
   const setSeconds = useSettingsStore((s) => s.setDescribeSeconds);
 
   const labels = Object.fromEntries(
-    GAME.TIMER_OPTIONS.map((s) => [
+    TimerSettings.OPTIONS.map((s) => [
       String(s),
       s === 0 ? t('settings.timer.off') : t('settings.timer.seconds', { count: s }),
     ]),
@@ -30,14 +30,14 @@ export const TimerSetting: React.FC = () => {
       <Select
         items={labels}
         value={String(seconds)}
-        onValueChange={(value) => setSeconds(Number(value))}
+        onValueChange={(value) => setSeconds({ seconds: Number(value) })}
       >
         <SelectTrigger aria-label={t('settings.timer.label')}>
           <SelectValue />
         </SelectTrigger>
 
         <SelectContent>
-          {GAME.TIMER_OPTIONS.map((s) => (
+          {TimerSettings.OPTIONS.map((s) => (
             <SelectItem key={s} value={String(s)}>
               {labels[String(s)]}
             </SelectItem>

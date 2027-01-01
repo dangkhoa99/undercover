@@ -1,17 +1,16 @@
 import React, { type ReactNode } from 'react';
 
 import { Avatar } from '@/components/game/Avatar';
-import { GROUP_COLOR_CLASS } from '@/const/groups';
-import { WORDS } from '@/data/words';
-import type { Group } from '@/game/groups';
-import { usedIdsFor } from '@/game/words';
-import { cn } from '@/helpers/utils';
-import type { Language } from '@/i18n';
-import { useGameStore } from '@/store/gameStore';
+import { GroupColorClasses } from '@/constants';
+import { BuiltInWords } from '@/data/words';
+import { type IGroup, WordHistory } from '@/game';
+import { cn } from '@/helpers/class-name';
+import { useLanguage } from '@/hooks/useLanguage';
+import { useGameStore } from '@/stores';
 import { useTranslation } from 'react-i18next';
 
 interface GroupCardProps {
-  group: Group;
+  group: IGroup;
   label: string;
   subtitle: string;
   /** Top-right control in the coloured header (edit / deselect). */
@@ -30,19 +29,19 @@ export const GroupCard: React.FC<GroupCardProps> = ({
   scroll = false,
   children,
 }) => {
-  const { t, i18n } = useTranslation();
-  const language = i18n.resolvedLanguage as Language;
+  const { t } = useTranslation();
+  const language = useLanguage();
   const customCount = useGameStore((s) => s.customWords[language].length);
 
-  const total = WORDS[language].length + customCount;
-  const used = usedIdsFor(group.usedWords, language).length;
+  const total = BuiltInWords.BY_LANGUAGE[language].length + customCount;
+  const used = WordHistory.getUsedIds({ history: group.usedWords, language }).length;
 
   return (
     <article className="overflow-hidden rounded-2xl glass">
       <header
         className={cn(
           'relative px-10 py-2 text-center text-on-group',
-          GROUP_COLOR_CLASS[group.color],
+          GroupColorClasses.BACKGROUND[group.color],
         )}
       >
         <h2 className="truncate text-lg font-bold">{label}</h2>

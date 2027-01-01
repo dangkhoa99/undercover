@@ -38,6 +38,3 @@ export class BuiltInWords {
     return words;
   }
 }
-
-/** The old code reads this name; it goes away with that code. */
-export const WORDS = BuiltInWords.BY_LANGUAGE;
