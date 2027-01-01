@@ -2,9 +2,9 @@
 
 Chơi trên bản build thật bằng trình duyệt (Chromium), cỡ điện thoại 390x844. Kết quả mong đợi lấy từ [PLAN.md](PLAN.md) mục 1 và "Quyết định trong engine", không lấy từ code.
 
-**Trạng thái:** `chưa chạy`, `đạt`, `lỗi: <mô tả>`, `đạt sau sửa: <commit>`. Cột "Cũ" là kết quả trên bản production trước khi cấu trúc lại (`agent/local/build-old`). Cột "Mới" là bản đã cấu trúc lại (`build-new`); riêng C7 và K5 chạy trên `build-new2` (build-new cộng hai bản sửa đó). Chạy ngày 2027-01-01.
+**Trạng thái:** `chưa chạy`, `đạt`, `lỗi: <mô tả>`, `đạt sau sửa: <commit>`. Cột "Cũ" là kết quả trên bản production trước khi cấu trúc lại (`agent/local/build-old`). Cột "Mới" là bản đã cấu trúc lại (`build-new`); riêng C7 và K5 chạy trên `build-new2` (build-new cộng hai bản sửa đó); A9, mục M, K và L1 chạy lại trên `build-new3` (mọi thứ trên `develop`, có chặn bấm trong 400 ms sau khi màn đổi). Chạy ngày 2027-01-01.
 
-Công cụ, ảnh mốc và dữ liệu mẫu nằm ở `agent/local/playtest/` (không commit): `serve.ts` (máy chủ tĩnh), `lib.mjs` (điều khiển app), `shots.mjs` (chụp và so ảnh, cố định `Math.random` và ngày), `replay.mjs` (chạy lại theo nhóm kịch bản), `long.mjs` (chữ dài nhất ở 320/360/390), `doubletap.mjs`, `upgrade.mjs` + `serve-switch.ts` (nâng cấp trên cùng origin), `fixtures.mjs` → `fixtures/*.json` (dữ liệu bản cũ lưu ở từng pha, và 2 nhóm + từ tự thêm + theme sáng + tiếng Việt), `old/`, `new/`, `deps/` (ảnh).
+Công cụ, ảnh mốc và dữ liệu mẫu nằm ở `agent/local/playtest/` (không commit): `serve.ts` (máy chủ tĩnh), `lib.mjs` (điều khiển app), `shots.mjs` (chụp và so ảnh, cố định `Math.random` và ngày), `replay.mjs` (chạy lại theo nhóm kịch bản), `long.mjs` (chữ dài nhất ở 320/360/390), `doubletap.mjs`, `strict.mjs` (chặn bấm không quá chặt), `upgrade.mjs` + `serve-switch.ts` (nâng cấp trên cùng origin), `fixtures.mjs` → `fixtures/*.json` (dữ liệu bản cũ lưu ở từng pha, và 2 nhóm + từ tự thêm + theme sáng + tiếng Việt), `old/`, `new/`, `deps/` (ảnh).
 
 ## A. Các cách thắng
 
@@ -18,7 +18,7 @@ Công cụ, ảnh mốc và dữ liệu mẫu nằm ở `agent/local/playtest/` 
 | A6 | Loại đến khi còn 1 Dân | Phe xâm nhập thắng; Gián điệp 9, Mũ trắng 7, cả người đã bị loại trong phe thắng | đạt | đạt |
 | A7 | Người bị loại cuối cùng | Vẫn có hộp thoại loại người trước màn kết quả | đạt | đạt |
 | A8 | Ván trọn vẹn 8 người và 20 người | Vai đúng bảng, ai cũng xem đúng từ/vai của mình, ván kết thúc đúng một người thắng | đạt | đạt |
-| A9 | Ô đoán để trống hoặc chỉ khoảng trắng | Không mất lượt đoán (nút OK tắt) | lỗi: OK vẫn bấm được, mất lượt đoán duy nhất ("You got it wrong (—)") | lỗi: giống bản cũ |
+| A9 | Ô đoán để trống hoặc chỉ khoảng trắng | Không mất lượt đoán (nút OK tắt) | lỗi: OK vẫn bấm được, mất lượt đoán duy nhất ("You got it wrong (—)") | đạt sau sửa (build-new3) |
 
 ## B. Số người, vai, lỗi thiết lập
 
@@ -136,19 +136,33 @@ Mất như dự kiến: ván đang chơi, nhóm, điểm, từ tự thêm. Còn:
 
 ## M. Bấm đúp (cách nhau 80 ms và 250 ms, cùng một chỗ)
 
-Mong đợi: kết quả như bấm một lần. Đã thử 27 nút kết thúc một hộp thoại hoặc một pha.
+Mong đợi: kết quả như bấm một lần. Đã thử 27 nút kết thúc một hộp thoại hoặc một pha; trên `build-new3` thử cả chuột và cảm ứng giả lập, cả 54 lượt đều giống bấm một lần.
 
 | Mã | Nút | Bấm đúp thì | Cũ | Mới |
 | --- | --- | --- | --- | --- |
-| M1 | "Xem từ bí mật" | Lần 2 trúng "OK": thẻ được xác nhận, người chơi không kịp đọc từ | lỗi | lỗi |
-| M2 | "Sang bỏ phiếu" / "Mô tả lại" | Nhảy sang rồi quay về ngay | lỗi | lỗi |
-| M3 | "OK" sau khi đoán | Bỏ qua hộp thoại "Mũ trắng đã bị loại", sang thẳng vòng sau | lỗi | lỗi |
-| M4 | "OK" của người bị loại cuối cùng | Bỏ qua màn chúc mừng | lỗi | lỗi |
-| M5 | "Bỏ thay đổi" ở trang sửa nhóm | Quay lại hai lần, về `/setup` thay vì `/groups` | lỗi | lỗi |
-| M6 | "Bắt đầu" | 250 ms: lần 2 trúng "Đổi từ khác", hiện hộp xác nhận | lỗi | lỗi |
-| M7 | "Quay lại" trong ván; "Hủy" của đổi từ và của loại người | Mở rồi đóng lại, hoặc lần 2 trúng nút phía dưới và mở hộp khác | lỗi nhẹ | lỗi nhẹ |
+| M1 | "Xem từ bí mật" | Lần 2 trúng "OK": thẻ được xác nhận, người chơi không kịp đọc từ | lỗi | đạt sau sửa (build-new3) |
+| M2 | "Sang bỏ phiếu" / "Mô tả lại" | Nhảy sang rồi quay về ngay | lỗi | đạt sau sửa (build-new3) |
+| M3 | "OK" sau khi đoán | Bỏ qua hộp thoại "Mũ trắng đã bị loại", sang thẳng vòng sau | lỗi | đạt sau sửa (build-new3) |
+| M4 | "OK" của người bị loại cuối cùng | Bỏ qua màn chúc mừng | lỗi | đạt sau sửa (build-new3) |
+| M5 | "Bỏ thay đổi" ở trang sửa nhóm | Quay lại hai lần, về `/setup` thay vì `/groups` | lỗi | đạt sau sửa (build-new3) |
+| M6 | "Bắt đầu" | 250 ms: lần 2 trúng "Đổi từ khác", hiện hộp xác nhận | lỗi | đạt sau sửa (build-new3) |
+| M7 | "Quay lại" trong ván; "Hủy" của đổi từ và của loại người | Mở rồi đóng lại, hoặc lần 2 trúng nút phía dưới và mở hộp khác | lỗi nhẹ | đạt sau sửa (build-new3) |
 | M8 | "Trang chủ" ở màn kết quả | Như bấm một lần | lỗi: lần 2 trúng "Bắt đầu" | đạt sau sửa |
 | M9 | Các nút còn lại (OK xem từ, Đổi từ, Loại, OK người bị loại, Chơi lại, Kết thúc, Hủy rời ván, Lưu, Thêm người, Xóa/Chọn nhóm, Quay lại ở thiết lập, Xóa dữ liệu, màn chúc mừng) | Như bấm một lần | đạt | đạt |
+
+## N. Chặn bấm không quá chặt (`build-new3`, 390x844)
+
+| Mã | Kịch bản | Mong đợi | Mới |
+| --- | --- | --- | --- |
+| N1 | Trọn ván 5 người có Mũ trắng bằng cảm ứng, mỗi thao tác cách nhau khoảng 500 ms | Không mất lần bấm nào | đạt |
+| N2 | Trọn ván 5 người có Mũ trắng chỉ bằng bàn phím | Không mất phím nào | đạt |
+| N3 | Vuốt cuộn trang luật ngay sau khi trang hiện | Cuộn được | đạt (0 ms: chưa cuộn vì trang đang trượt vào, bản cũ cũng vậy) |
+| N4 | Thanh số người: kéo, chạm, phím mũi tên | Đổi đúng | đạt |
+| N5 | Kéo thả thành viên bằng cảm ứng và bàn phím | Đổi đúng thứ tự | đạt |
+| N6 | Gõ tên ngay khi hộp thoại mở, cả gõ tiếng Việt kiểu IME (composition) | Không mất chữ | đạt |
+| N7 | Giữ Enter ở "Sang bỏ phiếu" | Chỉ tác động một lần | đạt |
+
+Theo thiết kế: Enter, Escape, Space và lần chạm trong 400 ms đầu sau khi màn, pha hoặc hộp thoại hiện ra đều bị bỏ qua.
 
 ## So ảnh
 
@@ -164,10 +178,10 @@ Không có khác biệt nào do cấu trúc lại. `build-new2` so với `build-
 
 Khác biệt cố ý đã kiểm trên bản mới: "Trang chủ" về trang chủ; hộp thoại giữ nội dung khi mờ đi và không nhận bấm; nhóm chưa đặt tên đổi tên theo ngôn ngữ sau khi sửa; nút màu có tên theo ngôn ngữ.
 
-## Lỗi còn lại (đều có từ bản cũ)
+## Lỗi còn lại
 
-1. Bấm đúp "Xem từ bí mật" làm người chơi mất lượt xem từ (M1). Nặng nhất.
-2. Bấm đúp ở M2–M6.
-3. Ô đoán trống vẫn gửi được (A9).
+Không còn lỗi nào đã biết trong các kịch bản trên.
 
-Chưa kiểm: điện thoại thật và cảm ứng thật, nghe âm thanh bằng tai (chỉ đếm số lần phát), Lighthouse, cài PWA.
+Vặt: ở bề rộng 320, dòng cặp từ tự thêm quá dài chỉ hiện từ đầu; nút màu cuối ở trang sửa nhóm nằm sát mép (chưa so với bản cũ).
+
+Chưa kiểm: điện thoại thật và bộ gõ tiếng Việt thật, nghe âm thanh bằng tai (chỉ đếm số lần phát), Lighthouse, cài PWA, so ảnh trên `build-new3`.
