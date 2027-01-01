@@ -1,6 +1,7 @@
 import React from 'react';
 
 import { Avatar } from '@/components/avatar';
+import { HoldWhileClosed } from '@/components/hold-while-closed';
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog';
 import { type TRole } from '@/constants';
 import { PlayerDialogClasses } from '../common/classes';
@@ -37,22 +38,24 @@ export const Root: React.FC<IProps> = (props) => {
         initialFocus={props.initialFocus}
         className={PlayerDialogClasses.content()}
       >
-        <Avatar
-          name={props.name || '?'}
-          index={props.seat}
-          outRole={props.outRole}
-          className="mx-auto w-24"
-        />
+        <HoldWhileClosed open={props.open}>
+          <Avatar
+            name={props.name || '?'}
+            index={props.seat}
+            outRole={props.outRole}
+            className="mx-auto w-24"
+          />
 
-        <div className="flex flex-col gap-1">
-          <DialogTitle className={PlayerDialogClasses.title()}>{props.title}</DialogTitle>
+          <div className="flex flex-col gap-1">
+            <DialogTitle className={PlayerDialogClasses.title()}>{props.title}</DialogTitle>
 
-          {props.description ? <DialogDescription>{props.description}</DialogDescription> : null}
-        </div>
+            {props.description ? <DialogDescription>{props.description}</DialogDescription> : null}
+          </div>
 
-        {props.body ? <div className={PlayerDialogClasses.body()}>{props.body}</div> : null}
+          {props.body ? <div className={PlayerDialogClasses.body()}>{props.body}</div> : null}
 
-        <div className={PlayerDialogClasses.actions()}>{props.actions}</div>
+          <div className={PlayerDialogClasses.actions()}>{props.actions}</div>
+        </HoldWhileClosed>
       </DialogContent>
     </Dialog>
   );

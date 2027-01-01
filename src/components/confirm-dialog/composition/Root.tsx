@@ -1,5 +1,6 @@
 import React from 'react';
 
+import { HoldWhileClosed } from '@/components/hold-while-closed';
 import { Button } from '@/components/ui/button';
 import {
   Dialog,
@@ -35,19 +36,21 @@ export const Root: React.FC<IProps> = (props) => {
   return (
     <Dialog open={props.open} onOpenChange={handleOpenChange}>
       <DialogContent showCloseButton={false} className={ConfirmDialogClasses.content()}>
-        <DialogTitle className="text-lg font-bold">{props.title}</DialogTitle>
+        <HoldWhileClosed open={props.open}>
+          <DialogTitle className="text-lg font-bold">{props.title}</DialogTitle>
 
-        {props.description ? <DialogDescription>{props.description}</DialogDescription> : null}
+          {props.description ? <DialogDescription>{props.description}</DialogDescription> : null}
 
-        <DialogFooter className={ConfirmDialogClasses.footer()}>
-          <Button variant="outline" size="lg" className="h-11" onClick={props.onCancel}>
-            {t('common.cancel')}
-          </Button>
+          <DialogFooter className={ConfirmDialogClasses.footer()}>
+            <Button variant="outline" size="lg" className="h-11" onClick={props.onCancel}>
+              {t('common.cancel')}
+            </Button>
 
-          <Button variant="destructive" size="lg" className="h-11" onClick={props.onConfirm}>
-            {props.confirmLabel}
-          </Button>
-        </DialogFooter>
+            <Button variant="destructive" size="lg" className="h-11" onClick={props.onConfirm}>
+              {props.confirmLabel}
+            </Button>
+          </DialogFooter>
+        </HoldWhileClosed>
       </DialogContent>
     </Dialog>
   );

@@ -11,7 +11,7 @@ import { type IGameState, type IPlayer } from '@/game';
 import { i18n } from '@/i18n';
 import { useGameStore, useSettingsStore } from '@/stores';
 import { cleanup } from '@testing-library/react';
-import { spyOn } from 'bun:test';
+import { afterEach, spyOn } from 'bun:test';
 import * as idb from 'idb-keyval';
 
 const ROLES = {
@@ -90,7 +90,7 @@ export const currentWords = () => {
   return game ? [game.civilianWord, game.undercoverWord] : [];
 };
 
-export const seedGroup = (opts: { name: string; members: string[] }) => {
+export const seedGroup = (opts: { name: string | null; members: string[] }) => {
   const { groups, saveGroup } = useGameStore.getState();
 
   saveGroup({
@@ -170,4 +170,17 @@ export const readStorage = async () => {
   const game = await idb.get<string>(DatabaseKeys.GAME);
 
   return { game, localItems: localStorage.length };
+};
+
+/** Counts the times the app changes the running game from now on. */
+export const countGameChanges = () => {
+  const counted = { changes: 0 };
+  const stop = useGameStore.subscribe((state, previous) => {
+    if (state.game !== previous.game) {
+      counted.changes += 1;
+    }
+  });
+  afterEach(stop);
+
+  return counted;
 };
