@@ -1,23 +1,25 @@
 import React from 'react';
 
-import { Stepper } from '@/components/setup/Stepper';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
-import { RoleKeys, Roles } from '@/constants';
+import { RoleClasses, RoleKeys, Roles } from '@/constants';
 import { RoleSetup } from '@/game';
 import { useGameStore } from '@/stores';
 import { useTranslation } from 'react-i18next';
+import { SetupClasses } from '../common/classes';
+import { Stepper } from './Stepper';
 
-interface RoleSettingsProps {
-  className?: string;
-}
-
-export const RoleSettings: React.FC<RoleSettingsProps> = ({ className }) => {
+export const RoleSettings: React.FC = () => {
   const { t } = useTranslation();
-
-  const count = useGameStore((s) => s.playerCount);
-  const storedRoles = useGameStore((s) => s.roleConfig);
-  const setRoleConfig = useGameStore((s) => s.setRoleConfig);
+  const count = useGameStore((state) => {
+    return state.playerCount;
+  });
+  const storedRoles = useGameStore((state) => {
+    return state.roleConfig;
+  });
+  const setRoleConfig = useGameStore((state) => {
+    return state.setRoleConfig;
+  });
 
   const roles = storedRoles ?? RoleSetup.getSuggested({ playerCount: count });
   const limits = RoleSetup.getLimits({ playerCount: count });
@@ -26,36 +28,48 @@ export const RoleSettings: React.FC<RoleSettingsProps> = ({ className }) => {
   const maxMrWhite = Math.min(limits.perRole, limits.infiltrators - roles.undercover);
   const civilians = count - roles.undercover - roles.mrWhite;
 
+  const handleUndercover = (undercover: number) => {
+    setRoleConfig({ roleConfig: { ...roles, undercover } });
+  };
+
+  const handleMrWhite = (mrWhite: number) => {
+    setRoleConfig({ roleConfig: { ...roles, mrWhite } });
+  };
+
+  const handleReset = () => {
+    setRoleConfig({ roleConfig: null });
+  };
+
   return (
-    <Card className={className}>
+    <Card>
       <CardContent className="flex flex-col gap-4">
         <div className="flex items-center justify-between">
           <span className="text-civilian">{t('setup.civilians')}</span>
 
-          <span className="w-30 text-center text-lg font-semibold tabular-nums">{civilians}</span>
+          <span className={SetupClasses.civilians()}>{civilians}</span>
         </div>
 
         <Stepper
           label={t(RoleKeys.NAME[Roles.UNDERCOVER])}
-          labelClass="text-undercover"
+          labelClass={RoleClasses.TEXT[Roles.UNDERCOVER]}
           value={roles.undercover}
           max={maxUndercover}
-          onChange={(undercover) => setRoleConfig({ roleConfig: { ...roles, undercover } })}
+          onChange={handleUndercover}
         />
 
         <Stepper
           label={t(RoleKeys.NAME[Roles.MR_WHITE])}
-          labelClass="text-mrwhite"
+          labelClass={RoleClasses.TEXT[Roles.MR_WHITE]}
           value={roles.mrWhite}
           max={maxMrWhite}
-          onChange={(mrWhite) => setRoleConfig({ roleConfig: { ...roles, mrWhite } })}
+          onChange={handleMrWhite}
         />
 
-        {storedRoles && (
-          <Button variant="ghost" size="sm" onClick={() => setRoleConfig({ roleConfig: null })}>
+        {storedRoles ? (
+          <Button variant="ghost" size="sm" onClick={handleReset}>
             {t('setup.auto')}
           </Button>
-        )}
+        ) : null}
       </CardContent>
     </Card>
   );

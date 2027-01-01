@@ -6,12 +6,12 @@ import { Input } from '@/components/ui/input';
 import { WordLimits } from '@/constants';
 import { useTranslation } from 'react-i18next';
 
-interface AddWordFormProps {
-  onAdd: (a: string, b: string) => void;
+interface IProps {
+  onAdd: (opts: { a: string; b: string }) => void;
 }
 
-/** Owns the typing state so keystrokes never re-render the page or the word list. */
-export const AddWordForm: React.FC<AddWordFormProps> = ({ onAdd }) => {
+/** Owns the typing state so keystrokes never re-render the screen or the word list. */
+export const AddWordForm: React.FC<IProps> = ({ onAdd }) => {
   const { t } = useTranslation();
   const [a, setA] = useState('');
   const [b, setB] = useState('');
@@ -19,17 +19,17 @@ export const AddWordForm: React.FC<AddWordFormProps> = ({ onAdd }) => {
 
   const first = a.trim();
   const second = b.trim();
-  const same = first !== '' && first.toLowerCase() === second.toLowerCase();
-  const canAdd = first !== '' && second !== '' && !same;
+  const isSame = first !== '' && first.toLowerCase() === second.toLowerCase();
+  const canAdd = first !== '' && second !== '' && !isSame;
 
-  const submit = (e: React.FormEvent) => {
-    e.preventDefault();
+  const handleSubmit = (event: React.SyntheticEvent) => {
+    event.preventDefault();
 
     if (!canAdd) {
       return;
     }
 
-    onAdd(first, second);
+    onAdd({ a: first, b: second });
     setA('');
     setB('');
     firstInput.current?.focus();
@@ -38,7 +38,7 @@ export const AddWordForm: React.FC<AddWordFormProps> = ({ onAdd }) => {
   return (
     <Card>
       <CardContent>
-        <form className="flex flex-col gap-3" onSubmit={submit}>
+        <form className="flex flex-col gap-3" onSubmit={handleSubmit}>
           <Input
             ref={firstInput}
             name="wordA"
@@ -49,7 +49,9 @@ export const AddWordForm: React.FC<AddWordFormProps> = ({ onAdd }) => {
             placeholder={t('words.custom.a')}
             maxLength={WordLimits.MAX_LENGTH}
             value={a}
-            onChange={(e) => setA(e.target.value)}
+            onChange={(event) => {
+              setA(event.target.value);
+            }}
           />
 
           <Input
@@ -61,14 +63,16 @@ export const AddWordForm: React.FC<AddWordFormProps> = ({ onAdd }) => {
             placeholder={t('words.custom.b')}
             maxLength={WordLimits.MAX_LENGTH}
             value={b}
-            onChange={(e) => setB(e.target.value)}
+            onChange={(event) => {
+              setB(event.target.value);
+            }}
           />
 
-          {same && (
+          {isSame ? (
             <p role="alert" className="text-sm text-destructive">
               {t('words.custom.same')}
             </p>
-          )}
+          ) : null}
 
           <Button type="submit" size="lg" className="h-11" disabled={!canAdd}>
             {t('words.custom.add')}

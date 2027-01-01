@@ -13,6 +13,4 @@ ignorePatterns = [
   "src/pages/**",
   "src/components/game/**",
   "src/components/groups/**",
-  "src/components/setup/**",
-  "src/components/words/**",
 ]

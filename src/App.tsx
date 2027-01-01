@@ -7,11 +7,11 @@ import { useTheme } from '@/hooks';
 import { GroupEditPage } from '@/pages/GroupEditPage';
 import { GroupsPage } from '@/pages/GroupsPage';
 import { PlayPage } from '@/pages/PlayPage';
-import { SetupPage } from '@/pages/SetupPage';
-import { WordsPage } from '@/pages/WordsPage';
 import { HomeScreen } from '@/screens/home';
 import { RulesScreen } from '@/screens/rules';
 import { SettingsScreen } from '@/screens/settings';
+import { SetupScreen } from '@/screens/setup';
+import { WordsScreen } from '@/screens/words';
 import { useGameStore } from '@/stores';
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
 
@@ -26,7 +26,7 @@ const Screens: React.FC = () => {
         <Routes location={location}>
           <Route path={AppRoutes.HOME} element={<HomeScreen />} />
 
-          <Route path={AppRoutes.SETUP} element={<SetupPage />} />
+          <Route path={AppRoutes.SETUP} element={<SetupScreen />} />
 
           <Route path={AppRoutes.PLAY} element={<PlayPage />} />
 
@@ -34,7 +34,7 @@ const Screens: React.FC = () => {
 
           <Route path={AppRoutes.GROUP_EDIT} element={<GroupEditPage />} />
 
-          <Route path={AppRoutes.WORDS} element={<WordsPage />} />
+          <Route path={AppRoutes.WORDS} element={<WordsScreen />} />
 
           <Route path={AppRoutes.SETTINGS} element={<SettingsScreen />} />
 
