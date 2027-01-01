@@ -13,7 +13,7 @@ import { SettingsScreen } from '@/screens/settings';
 import { SetupScreen } from '@/screens/setup';
 import { WordsScreen } from '@/screens/words';
 import { useGameStore } from '@/stores';
-import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
+import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 
 const Screens: React.FC = () => {
   const location = useLocation();
@@ -39,6 +39,8 @@ const Screens: React.FC = () => {
           <Route path={AppRoutes.SETTINGS} element={<SettingsScreen />} />
 
           <Route path={AppRoutes.RULES} element={<RulesScreen />} />
+
+          <Route path="*" element={<Navigate to={AppRoutes.HOME} replace />} />
         </Routes>
       </ScreenTransition>
     </>
