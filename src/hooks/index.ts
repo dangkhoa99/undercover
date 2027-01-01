@@ -6,3 +6,5 @@ export * from './useLanguage';
 export * from './useSound';
 export * from './useTheme';
 export * from './useUnloadWarning';
+export * from './useArmInputGuard';
+export * from './useInputGuard';

@@ -1,5 +1,6 @@
 import React from 'react';
 
+import { useArmInputGuard } from '@/hooks';
 import { AnimatePresence, motion, MotionConfig } from 'motion/react';
 import { ScreenTransitionClasses } from '../common/classes';
 import { ScreenMotion } from '../common/constants';
@@ -16,6 +17,8 @@ interface IProps {
 export const Root: React.FC<IProps> = ({ path, children }) => {
   const isDesktop = useIsDesktop();
   const direction = useDirection({ path });
+
+  useArmInputGuard(path);
 
   if (isDesktop) {
     return (

@@ -9,6 +9,7 @@ import {
   DialogFooter,
   DialogTitle,
 } from '@/components/ui/dialog';
+import { useArmInputGuard } from '@/hooks';
 import { useTranslation } from 'react-i18next';
 import { ConfirmDialogClasses } from '../common/classes';
 
@@ -26,6 +27,8 @@ interface IProps {
 /** Cancel / destructive-confirm dialog for actions that lose progress. */
 export const Root: React.FC<IProps> = (props) => {
   const { t } = useTranslation();
+
+  useArmInputGuard(props.open);
 
   const handleOpenChange = (isOpen: boolean) => {
     if (!isOpen) {

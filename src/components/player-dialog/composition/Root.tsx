@@ -4,6 +4,7 @@ import { Avatar } from '@/components/avatar';
 import { HoldWhileClosed } from '@/components/hold-while-closed';
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog';
 import { type TRole } from '@/constants';
+import { useArmInputGuard } from '@/hooks';
 import { PlayerDialogClasses } from '../common/classes';
 
 interface IProps {
@@ -25,6 +26,8 @@ interface IProps {
 
 /** Shared layout of every dialog about a player: avatar, title, description, body, buttons. */
 export const Root: React.FC<IProps> = (props) => {
+  useArmInputGuard(props.open);
+
   const handleOpenChange = (isOpen: boolean) => {
     if (!isOpen) {
       props.onDismiss?.();

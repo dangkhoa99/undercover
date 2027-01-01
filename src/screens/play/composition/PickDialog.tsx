@@ -5,6 +5,7 @@ import { PlayerDialog } from '@/components/player-dialog';
 import { Button } from '@/components/ui/button';
 import { type TNameProblem } from '@/constants';
 import { type IPlayer } from '@/game';
+import { useArmInputGuard } from '@/hooks';
 import { useTranslation } from 'react-i18next';
 import { PlayClasses } from '../common/classes';
 import { PickSteps } from '../common/constants';
@@ -25,6 +26,9 @@ export const PickDialog: React.FC<IProps> = (props) => {
   const { picked, player, nameError, onChange } = props;
   const { t } = useTranslation();
   const nameRef = useRef<HTMLInputElement>(null);
+
+  // The word takes the place of the name field in the same dialog.
+  useArmInputGuard(picked?.step);
 
   const isNameStep = picked?.step === PickSteps.NAME;
   const wordHint = player?.word ? t('play.cards.yourWord') : t('play.cards.noWord');

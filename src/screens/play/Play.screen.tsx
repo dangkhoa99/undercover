@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 
 import { AppRoutes, Phases, type TPhase } from '@/constants';
 import { type IGameState } from '@/game';
-import { useGameSounds } from '@/hooks';
+import { useArmInputGuard, useGameSounds } from '@/hooks';
 import { useGameStore } from '@/stores';
 import { Navigate } from 'react-router-dom';
 import { Cards } from './composition/Cards';
@@ -39,6 +39,7 @@ export const PlayScreen: React.FC = () => {
   const [hadGame] = useState(game !== null);
 
   useGameSounds();
+  useArmInputGuard(game?.phase);
 
   if (!game) {
     return hadGame ? null : <Navigate to={AppRoutes.SETUP} replace />;

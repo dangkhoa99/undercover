@@ -3,7 +3,7 @@ import React from 'react';
 import { ScreenTransition } from '@/components/screen-transition';
 import { SkipLink } from '@/components/skip-link';
 import { AppRoutes } from '@/constants';
-import { useTheme } from '@/hooks';
+import { useInputGuard, useTheme } from '@/hooks';
 import { GroupEditScreen } from '@/screens/group-edit';
 import { GroupsScreen } from '@/screens/groups';
 import { HomeScreen } from '@/screens/home';
@@ -53,6 +53,7 @@ export const App: React.FC = () => {
   });
 
   useTheme();
+  useInputGuard();
 
   // Wait for IndexedDB so a reload never flashes an empty game or redirects away from /play.
   if (!isHydrated) {

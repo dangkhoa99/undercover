@@ -2,6 +2,7 @@ import React from 'react';
 
 import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog';
 import { Teams, type TTeam } from '@/constants';
+import { useArmInputGuard } from '@/hooks';
 import { Ghost, Trophy, Users, VenetianMask } from 'lucide-react';
 import { motion } from 'motion/react';
 import { useTranslation } from 'react-i18next';
@@ -28,6 +29,8 @@ interface IProps {
 
 export const WinnerSplash: React.FC<IProps> = ({ winner, title, open, onOpenChange }) => {
   const { t } = useTranslation();
+
+  useArmInputGuard(open);
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>

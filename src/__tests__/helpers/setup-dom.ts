@@ -1,5 +1,6 @@
+import { InputGuard } from '@/helpers/input-guard';
 import { cleanup } from '@testing-library/react';
-import { afterEach, mock } from 'bun:test';
+import { afterEach, beforeEach, mock, spyOn } from 'bun:test';
 import { MotionGlobalConfig } from 'motion/react';
 
 /** happy-dom has no IndexedDB: the saved game lives in a map. */
@@ -33,7 +34,22 @@ MotionGlobalConfig.skipAnimations = true;
 // happy-dom rejects `finished` of a cancelled animation, which a browser keeps quiet about.
 Reflect.set(Element.prototype, 'animate', undefined);
 
+// Tests act the moment something appears: to the input guard, each look at the clock is a second on.
+// A test about the guard holds the clock itself (`holdClock`).
+let guardClock: ReturnType<typeof spyOn> | null = null;
+
+beforeEach(() => {
+  let time = 0;
+
+  guardClock = spyOn(InputGuard, 'now').mockImplementation(() => {
+    time += 1000;
+
+    return time;
+  });
+});
+
 afterEach(() => {
+  guardClock?.mockRestore();
   cleanup();
   localStorage.clear();
   database.clear();
