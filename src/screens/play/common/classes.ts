@@ -46,7 +46,7 @@ export class PlayClasses {
   }
 
   static word(): string {
-    return cn('rounded-2xl bg-subtle px-4 py-5', 'text-3xl font-extrabold break-words');
+    return cn('rounded-2xl bg-subtle px-4 py-5', 'text-3xl font-extrabold wrap-anywhere');
   }
 
   static guess(): string {

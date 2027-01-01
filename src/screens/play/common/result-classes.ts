@@ -21,7 +21,8 @@ export class ResultClasses {
   }
 
   static rowHead(): string {
-    return cn('flex items-baseline justify-between gap-2');
+    // The role moves under the name when both do not fit, so the name never shrinks to nothing.
+    return cn('flex flex-wrap items-baseline justify-between gap-x-2');
   }
 
   static bar(): string {

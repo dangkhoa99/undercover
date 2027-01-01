@@ -2,7 +2,7 @@ import { cn } from '@/helpers/class-name';
 
 export class ConfirmDialogClasses {
   static content(): string {
-    return cn('gap-4 p-5 text-center');
+    return cn('gap-4 p-5 text-center wrap-anywhere');
   }
 
   static footer(): string {

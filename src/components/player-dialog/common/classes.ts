@@ -2,7 +2,8 @@ import { cn } from '@/helpers/class-name';
 
 export class PlayerDialogClasses {
   static content(): string {
-    return cn('items-center gap-3 p-5 text-center');
+    // A name or word without spaces wraps instead of widening the dialog.
+    return cn('items-center gap-3 p-5 text-center wrap-anywhere');
   }
 
   static title(): string {

@@ -52,7 +52,7 @@ export const ScoreRow: React.FC<IProps> = (props) => {
         <div className={ResultClasses.rowHead()}>
           <p className="min-w-0 truncate font-semibold">{player.name}</p>
 
-          <p className={cn('shrink-0 text-xs', RoleClasses.TEXT[player.role])}>
+          <p className={cn('text-xs', RoleClasses.TEXT[player.role])}>
             {t(RoleKeys.NAME[player.role])}
             {outRound === undefined ? null : (
               <span className="text-muted-foreground">
