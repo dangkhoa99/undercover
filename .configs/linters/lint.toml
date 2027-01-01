@@ -7,5 +7,6 @@ ignorePatterns = [
   "dev-dist/**",
   "public/**",
   "agent/local/**",
+  "agent/design/**",
   "src/components/ui/**",
 ]
