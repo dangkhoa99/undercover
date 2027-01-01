@@ -1,33 +1,33 @@
-import React, { useRef, useState } from 'react'
-import { useTranslation } from 'react-i18next'
+import React, { useRef, useState } from 'react';
 
-import { PlayerDialog } from '@/components/game/PlayerDialog'
-import { Button } from '@/components/ui/button'
-import { Input } from '@/components/ui/input'
-import { useGameStore } from '@/store/gameStore'
+import { PlayerDialog } from '@/components/game/PlayerDialog';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { useGameStore } from '@/store/gameStore';
+import { useTranslation } from 'react-i18next';
 
 /** Mr. White's last chance: guess the Civilian word. */
 export const GuessDialog: React.FC = () => {
-  const { t } = useTranslation()
-  const game = useGameStore((s) => s.game)
-  const send = useGameStore((s) => s.send)
-  const [guess, setGuess] = useState('')
-  const guessRef = useRef<HTMLInputElement>(null)
+  const { t } = useTranslation();
+  const game = useGameStore((s) => s.game);
+  const send = useGameStore((s) => s.send);
+  const [guess, setGuess] = useState('');
+  const guessRef = useRef<HTMLInputElement>(null);
 
   if (!game) {
-    return null
+    return null;
   }
 
-  const seat = game.players.findIndex((p) => p.id === game.pendingGuesser)
-  const guesser = game.players[seat]
+  const seat = game.players.findIndex((p) => p.id === game.pendingGuesser);
+  const guesser = game.players[seat];
 
   if (!guesser) {
-    return null
+    return null;
   }
 
   const submit = () => {
-    send({ type: 'SUBMIT_GUESS', guess })
-  }
+    send({ type: 'SUBMIT_GUESS', guess });
+  };
 
   return (
     <PlayerDialog
@@ -55,5 +55,5 @@ export const GuessDialog: React.FC = () => {
         </Button>
       }
     />
-  )
-}
+  );
+};

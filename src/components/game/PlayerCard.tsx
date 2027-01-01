@@ -1,28 +1,28 @@
-import React, { useCallback, type ReactNode } from 'react'
-import { useTranslation } from 'react-i18next'
+import React, { type ReactNode, useCallback } from 'react';
 
-import { Avatar } from '@/components/game/Avatar'
-import type { Player } from '@/game/types'
-import { cn } from '@/helpers/utils'
+import { Avatar } from '@/components/game/Avatar';
+import type { Player } from '@/game/types';
+import { cn } from '@/helpers/utils';
+import { useTranslation } from 'react-i18next';
 
 interface PlayerCardProps {
-  player: Player
+  player: Player;
   /** Fixed seat index: keeps colour and grid position stable for the whole game. */
-  seat: number
+  seat: number;
   /** Overlay shown on the avatar of living players. */
-  badge?: ReactNode
+  badge?: ReactNode;
   /** Makes the card tappable (living players only). Receives the player's id. */
-  onSelect?: (playerId: string) => void
+  onSelect?: (playerId: string) => void;
 }
 
 /** One grid cell. Ousted players are greyed out and show their role. */
 const PlayerCardView: React.FC<PlayerCardProps> = ({ player, seat, badge, onSelect }) => {
-  const { t } = useTranslation()
-  const out = !player.alive
+  const { t } = useTranslation();
+  const out = !player.alive;
 
   const handleSelect = useCallback(() => {
-    onSelect?.(player.id)
-  }, [onSelect, player.id])
+    onSelect?.(player.id);
+  }, [onSelect, player.id]);
 
   const body = (
     <>
@@ -50,7 +50,7 @@ const PlayerCardView: React.FC<PlayerCardProps> = ({ player, seat, badge, onSele
         <span className="sr-only">{t('play.vote.outAs', { role: t(`roles.${player.role}`) })}</span>
       )}
     </>
-  )
+  );
 
   if (onSelect && !out) {
     return (
@@ -68,14 +68,14 @@ const PlayerCardView: React.FC<PlayerCardProps> = ({ player, seat, badge, onSele
           {body}
         </button>
       </li>
-    )
+    );
   }
 
   return (
     <li>
       <div className="relative flex w-full flex-col items-center gap-1">{body}</div>
     </li>
-  )
-}
+  );
+};
 
-export const PlayerCard = React.memo(PlayerCardView)
+export const PlayerCard = React.memo(PlayerCardView);

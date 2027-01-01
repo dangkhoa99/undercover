@@ -1,1 +1,1 @@
-export const PERCENT = 100
+export const PERCENT = 100;

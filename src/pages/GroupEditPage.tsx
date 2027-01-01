@@ -1,86 +1,85 @@
-import React, { useCallback, useState } from 'react'
-import { useTranslation } from 'react-i18next'
-import { Navigate, useNavigate, useParams } from 'react-router-dom'
+import React, { useCallback, useState } from 'react';
 
-import { Plus } from 'lucide-react'
-
-import { ConfirmDialog } from '@/components/ConfirmDialog'
-import { Frame } from '@/components/Frame'
-import { AddMemberDialog } from '@/components/groups/AddMemberDialog'
-import { GroupColorPicker } from '@/components/groups/GroupColorPicker'
-import { GroupNameField } from '@/components/groups/GroupNameField'
-import { MemberList } from '@/components/groups/MemberList'
-import { Button } from '@/components/ui/button'
-import { GROUP_NEW_ID } from '@/const/pages'
-import { ROUTES } from '@/const/routes'
-import { newGroup, withMember, withoutMember, type Group } from '@/game/groups'
-import { groupLabel } from '@/helpers/groupLabel'
-import { GROUP_COLOR_CLASS } from '@/const/groups'
-import { cn } from '@/helpers/utils'
-import { useUnloadWarning } from '@/hooks/useUnloadWarning'
-import { useGameStore } from '@/store/gameStore'
+import { ConfirmDialog } from '@/components/ConfirmDialog';
+import { Frame } from '@/components/Frame';
+import { AddMemberDialog } from '@/components/groups/AddMemberDialog';
+import { GroupColorPicker } from '@/components/groups/GroupColorPicker';
+import { GroupNameField } from '@/components/groups/GroupNameField';
+import { MemberList } from '@/components/groups/MemberList';
+import { Button } from '@/components/ui/button';
+import { GROUP_COLOR_CLASS } from '@/const/groups';
+import { GROUP_NEW_ID } from '@/const/pages';
+import { ROUTES } from '@/const/routes';
+import { type Group, newGroup, withMember, withoutMember } from '@/game/groups';
+import { groupLabel } from '@/helpers/groupLabel';
+import { cn } from '@/helpers/utils';
+import { useUnloadWarning } from '@/hooks/useUnloadWarning';
+import { useGameStore } from '@/store/gameStore';
+import { Plus } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
+import { Navigate, useNavigate, useParams } from 'react-router-dom';
 
 /** Edits a draft copy; nothing is stored until "Save changes". `/groups/new` starts an empty group. */
 export const GroupEditPage: React.FC = () => {
-  const { id } = useParams()
-  const groups = useGameStore((s) => s.groups)
+  const { id } = useParams();
+  const groups = useGameStore((s) => s.groups);
 
   const [initial] = useState(() =>
     id === GROUP_NEW_ID ? newGroup(groups) : groups.find((g) => g.id === id),
-  )
+  );
 
   if (!initial) {
-    return <Navigate to={ROUTES.GROUPS} replace />
+    return <Navigate to={ROUTES.GROUPS} replace />;
   }
 
-  return <GroupEditor initial={initial} />
-}
+  return <GroupEditor initial={initial} />;
+};
 
 // --------------------------------------------------
 
 interface GroupEditorProps {
-  initial: Group
+  initial: Group;
 }
 
 const GroupEditor: React.FC<GroupEditorProps> = ({ initial }) => {
-  const { t } = useTranslation()
-  const navigate = useNavigate()
+  const { t } = useTranslation();
+  const navigate = useNavigate();
 
-  const saveGroup = useGameStore((s) => s.saveGroup)
+  const saveGroup = useGameStore((s) => s.saveGroup);
 
-  const [draft, setDraft] = useState(initial)
-  const [name, setName] = useState(groupLabel(initial, t))
-  const [leaving, setLeaving] = useState(false)
-  const [adding, setAdding] = useState(false)
+  const [draft, setDraft] = useState(initial);
+  const [name, setName] = useState(groupLabel(initial, t));
+  const [leaving, setLeaving] = useState(false);
+  const [adding, setAdding] = useState(false);
 
   const dirty =
     name.trim() !== groupLabel(initial, t) ||
     draft.color !== initial.color ||
-    draft.members.join('\n') !== initial.members.join('\n')
+    draft.members.join('\n') !== initial.members.join('\n');
 
-  useUnloadWarning(dirty)
+  useUnloadWarning(dirty);
 
   const reorder = useCallback((members: string[]) => {
-    setDraft((d) => ({ ...d, members }))
-  }, [])
+    setDraft((d) => ({ ...d, members }));
+  }, []);
 
   const remove = useCallback((member: string) => {
-    setDraft((d) => withoutMember(d, member))
-  }, [])
+    setDraft((d) => withoutMember(d, member));
+  }, []);
 
   const save = () => {
-    saveGroup({ ...draft, name: name.trim() || null })
-    void navigate(ROUTES.GROUPS, { replace: true })
-  }
+    saveGroup({ ...draft, name: name.trim() || null });
+    void navigate(ROUTES.GROUPS, { replace: true });
+  };
 
   const back = () => {
     if (dirty) {
-      setLeaving(true)
-      return
+      setLeaving(true);
+      return;
     }
 
-    void navigate(-1)
-  }
+    void navigate(-1);
+  };
 
   return (
     <Frame
@@ -142,5 +141,5 @@ const GroupEditor: React.FC<GroupEditorProps> = ({ initial }) => {
         confirmLabel={t('groups.discard')}
       />
     </Frame>
-  )
-}
+  );
+};

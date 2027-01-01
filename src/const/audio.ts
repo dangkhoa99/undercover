@@ -2,16 +2,16 @@ export const AUDIO = {
   VOLUME: 0.12,
   /** Gain floor the exponential ramp decays to (it cannot reach 0). */
   SILENCE: 0.0001,
-} as const
+} as const;
 
 export interface Note {
   /** Frequency in Hz. */
-  hz: number
+  hz: number;
   /** Start offset in seconds from the call. */
-  at: number
+  at: number;
   /** Length in seconds. */
-  length: number
-  type: OscillatorType
+  length: number;
+  type: OscillatorType;
 }
 
 export const SOUND = {
@@ -20,9 +20,9 @@ export const SOUND = {
   WIN: 'win',
   TICK: 'tick',
   TIME_UP: 'timeUp',
-} as const
+} as const;
 
-export type SoundName = (typeof SOUND)[keyof typeof SOUND]
+export type SoundName = (typeof SOUND)[keyof typeof SOUND];
 
 /** Each sound is a few short synthesised notes; no audio files to download or cache. */
 export const SOUNDS: Record<SoundName, Note[]> = {
@@ -43,4 +43,4 @@ export const SOUNDS: Record<SoundName, Note[]> = {
     { hz: 784, at: 0.28, length: 0.14, type: 'triangle' },
     { hz: 1047, at: 0.42, length: 0.4, type: 'triangle' },
   ],
-}
+};

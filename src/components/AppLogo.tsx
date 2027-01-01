@@ -1,10 +1,10 @@
-import React from 'react'
+import React from 'react';
 
-import { APP_LOGO_SRC } from '@/const/ui'
-import { cn } from '@/helpers/utils'
+import { APP_LOGO_SRC } from '@/const/ui';
+import { cn } from '@/helpers/utils';
 
 interface AppLogoProps {
-  className?: string
+  className?: string;
 }
 
 /** The app icon (hat over a mask) shown large on the home page. */
@@ -16,5 +16,5 @@ export const AppLogo: React.FC<AppLogoProps> = ({ className }) => {
       aria-hidden
       className={cn('size-28 rounded-3xl object-cover glass', className)}
     />
-  )
-}
+  );
+};

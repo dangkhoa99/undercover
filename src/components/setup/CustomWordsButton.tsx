@@ -1,22 +1,22 @@
-import React from 'react'
-import { useTranslation } from 'react-i18next'
-import { useNavigate } from 'react-router-dom'
+import React from 'react';
 
-import { Button } from '@/components/ui/button'
-import { ROUTES } from '@/const/routes'
-import { cn } from '@/helpers/utils'
-import type { Language } from '@/i18n'
-import { useGameStore } from '@/store/gameStore'
+import { Button } from '@/components/ui/button';
+import { ROUTES } from '@/const/routes';
+import { cn } from '@/helpers/utils';
+import type { Language } from '@/i18n';
+import { useGameStore } from '@/store/gameStore';
+import { useTranslation } from 'react-i18next';
+import { useNavigate } from 'react-router-dom';
 
 interface CustomWordsButtonProps {
-  className?: string
+  className?: string;
 }
 
 export const CustomWordsButton: React.FC<CustomWordsButtonProps> = ({ className }) => {
-  const { t, i18n } = useTranslation()
-  const navigate = useNavigate()
+  const { t, i18n } = useTranslation();
+  const navigate = useNavigate();
 
-  const customCount = useGameStore((s) => s.customWords[i18n.resolvedLanguage as Language].length)
+  const customCount = useGameStore((s) => s.customWords[i18n.resolvedLanguage as Language].length);
 
   return (
     <Button
@@ -29,5 +29,5 @@ export const CustomWordsButton: React.FC<CustomWordsButtonProps> = ({ className 
 
       <span className="text-muted-foreground">{t('words.count', { count: customCount })}</span>
     </Button>
-  )
-}
+  );
+};

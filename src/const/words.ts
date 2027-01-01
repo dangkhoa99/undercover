@@ -2,7 +2,7 @@ export const DIFFICULTY = {
   EASY: 'easy',
   MEDIUM: 'medium',
   HARD: 'hard',
-} as const
+} as const;
 
 export const WORD_CATEGORY = {
   ANIMAL: 'animal',
@@ -25,4 +25,4 @@ export const WORD_CATEGORY = {
   TECHNOLOGY: 'technology',
   TRAVEL: 'travel',
   VEHICLE: 'vehicle',
-} as const
+} as const;

@@ -1,9 +1,10 @@
-import { Select as SelectPrimitive } from '@base-ui/react/select'
-import { cn } from 'cn'
-import { CheckIcon, ChevronDownIcon, ChevronUpIcon } from 'lucide-react'
-import React from 'react'
+import React from 'react';
 
-const Select = SelectPrimitive.Root
+import { Select as SelectPrimitive } from '@base-ui/react/select';
+import { cn } from 'cn';
+import { CheckIcon, ChevronDownIcon, ChevronUpIcon } from 'lucide-react';
+
+const Select = SelectPrimitive.Root;
 
 const SelectGroup: React.FC<SelectPrimitive.Group.Props> = ({ className, ...props }) => {
   return (
@@ -12,8 +13,8 @@ const SelectGroup: React.FC<SelectPrimitive.Group.Props> = ({ className, ...prop
       className={cn('scroll-my-1 p-1', className)}
       {...props}
     />
-  )
-}
+  );
+};
 
 const SelectValue: React.FC<SelectPrimitive.Value.Props> = ({ className, ...props }) => {
   return (
@@ -22,12 +23,12 @@ const SelectValue: React.FC<SelectPrimitive.Value.Props> = ({ className, ...prop
       className={cn('flex flex-1 text-left', className)}
       {...props}
     />
-  )
-}
+  );
+};
 
 type SelectTriggerProps = SelectPrimitive.Trigger.Props & {
-  size?: 'sm' | 'default'
-}
+  size?: 'sm' | 'default';
+};
 
 const SelectTrigger: React.FC<SelectTriggerProps> = ({
   className,
@@ -62,14 +63,14 @@ const SelectTrigger: React.FC<SelectTriggerProps> = ({
         render={<ChevronDownIcon className="pointer-events-none size-4 text-muted-foreground" />}
       />
     </SelectPrimitive.Trigger>
-  )
-}
+  );
+};
 
 type SelectContentProps = SelectPrimitive.Popup.Props &
   Pick<
     SelectPrimitive.Positioner.Props,
     'align' | 'alignOffset' | 'side' | 'sideOffset' | 'alignItemWithTrigger'
-  >
+  >;
 
 const SelectContent: React.FC<SelectContentProps> = ({
   className,
@@ -117,8 +118,8 @@ const SelectContent: React.FC<SelectContentProps> = ({
         </SelectPrimitive.Popup>
       </SelectPrimitive.Positioner>
     </SelectPrimitive.Portal>
-  )
-}
+  );
+};
 
 const SelectLabel: React.FC<SelectPrimitive.GroupLabel.Props> = ({ className, ...props }) => {
   return (
@@ -127,8 +128,8 @@ const SelectLabel: React.FC<SelectPrimitive.GroupLabel.Props> = ({ className, ..
       className={cn('px-1.5 py-1 text-xs text-muted-foreground', className)}
       {...props}
     />
-  )
-}
+  );
+};
 
 const SelectItem: React.FC<SelectPrimitive.Item.Props> = ({ className, children, ...props }) => {
   return (
@@ -156,8 +157,8 @@ const SelectItem: React.FC<SelectPrimitive.Item.Props> = ({ className, children,
         <CheckIcon className="pointer-events-none" />
       </SelectPrimitive.ItemIndicator>
     </SelectPrimitive.Item>
-  )
-}
+  );
+};
 
 const SelectSeparator: React.FC<SelectPrimitive.Separator.Props> = ({ className, ...props }) => {
   return (
@@ -166,8 +167,8 @@ const SelectSeparator: React.FC<SelectPrimitive.Separator.Props> = ({ className,
       className={cn('pointer-events-none -mx-1 my-1 h-px bg-border', className)}
       {...props}
     />
-  )
-}
+  );
+};
 
 const SelectScrollUpButton: React.FC<
   React.ComponentProps<typeof SelectPrimitive.ScrollUpArrow>
@@ -184,8 +185,8 @@ const SelectScrollUpButton: React.FC<
     >
       <ChevronUpIcon />
     </SelectPrimitive.ScrollUpArrow>
-  )
-}
+  );
+};
 
 const SelectScrollDownButton: React.FC<
   React.ComponentProps<typeof SelectPrimitive.ScrollDownArrow>
@@ -202,8 +203,8 @@ const SelectScrollDownButton: React.FC<
     >
       <ChevronDownIcon />
     </SelectPrimitive.ScrollDownArrow>
-  )
-}
+  );
+};
 
 export {
   Select,
@@ -216,4 +217,4 @@ export {
   SelectSeparator,
   SelectTrigger,
   SelectValue,
-}
+};

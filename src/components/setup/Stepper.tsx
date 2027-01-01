@@ -1,18 +1,17 @@
-import React from 'react'
+import React from 'react';
 
-import { Minus, Plus } from 'lucide-react'
-
-import { Button } from '@/components/ui/button'
-import { STEPPER_MIN } from '@/const/pages'
-import { cn } from '@/helpers/utils'
+import { Button } from '@/components/ui/button';
+import { STEPPER_MIN } from '@/const/pages';
+import { cn } from '@/helpers/utils';
+import { Minus, Plus } from 'lucide-react';
 
 interface StepperProps {
-  label: string
-  value: number
-  onChange: (value: number) => void
-  max: number
-  labelClass?: string
-  className?: string
+  label: string;
+  value: number;
+  onChange: (value: number) => void;
+  max: number;
+  labelClass?: string;
+  className?: string;
 }
 
 export const Stepper: React.FC<StepperProps> = ({
@@ -51,5 +50,5 @@ export const Stepper: React.FC<StepperProps> = ({
         </Button>
       </div>
     </div>
-  )
-}
+  );
+};

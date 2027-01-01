@@ -1,21 +1,21 @@
-import React from 'react'
-import { useTranslation } from 'react-i18next'
-import { Link } from 'react-router-dom'
+import React from 'react';
 
-import { PHASE } from '@/const/phases'
-import { AppHeader } from '@/components/AppHeader'
-import { AppLogo } from '@/components/AppLogo'
-import { LanguageSwitcher } from '@/components/LanguageSwitcher'
-import { SettingsButton } from '@/components/SettingsButton'
-import { buttonVariants } from '@/components/ui/button'
-import { ROUTES } from '@/const/routes'
-import { MAIN_CONTENT_ID } from '@/const/ui'
-import { useGameStore } from '@/store/gameStore'
+import { AppHeader } from '@/components/AppHeader';
+import { AppLogo } from '@/components/AppLogo';
+import { LanguageSwitcher } from '@/components/LanguageSwitcher';
+import { SettingsButton } from '@/components/SettingsButton';
+import { buttonVariants } from '@/components/ui/button';
+import { PHASE } from '@/const/phases';
+import { ROUTES } from '@/const/routes';
+import { MAIN_CONTENT_ID } from '@/const/ui';
+import { useGameStore } from '@/store/gameStore';
+import { useTranslation } from 'react-i18next';
+import { Link } from 'react-router-dom';
 
 export const HomePage: React.FC = () => {
-  const { t } = useTranslation()
+  const { t } = useTranslation();
 
-  const hasGame = useGameStore((s) => s.game !== null && s.game.phase !== PHASE.FINISHED)
+  const hasGame = useGameStore((s) => s.game !== null && s.game.phase !== PHASE.FINISHED);
 
   return (
     <main id={MAIN_CONTENT_ID} className="mx-auto flex min-h-dvh max-w-md flex-col px-5 pt-3 pb-6">
@@ -70,5 +70,5 @@ export const HomePage: React.FC = () => {
         </nav>
       </div>
     </main>
-  )
-}
+  );
+};

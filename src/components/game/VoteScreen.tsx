@@ -1,31 +1,31 @@
-import React, { useCallback, useMemo, useState } from 'react'
-import { useTranslation } from 'react-i18next'
+import React, { useCallback, useMemo, useState } from 'react';
 
-import { EliminationDialog } from '@/components/game/EliminationDialog'
-import { GuessDialog } from '@/components/game/GuessDialog'
-import { PlayerCard } from '@/components/game/PlayerCard'
-import { PlayerDialog } from '@/components/game/PlayerDialog'
-import { Screen } from '@/components/game/Screen'
-import { Badge } from '@/components/ui/badge'
-import { Button } from '@/components/ui/button'
-import { GAME_PHASE } from '@/const/gameUi'
-import { seatingOrder } from '@/game/engine'
-import type { GameState } from '@/game/types'
-import { cn } from '@/helpers/utils'
-import { useGameStore } from '@/store/gameStore'
+import { EliminationDialog } from '@/components/game/EliminationDialog';
+import { GuessDialog } from '@/components/game/GuessDialog';
+import { PlayerCard } from '@/components/game/PlayerCard';
+import { PlayerDialog } from '@/components/game/PlayerDialog';
+import { Screen } from '@/components/game/Screen';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import { GAME_PHASE } from '@/const/gameUi';
+import { seatingOrder } from '@/game/engine';
+import type { GameState } from '@/game/types';
+import { cn } from '@/helpers/utils';
+import { useGameStore } from '@/store/gameStore';
+import { useTranslation } from 'react-i18next';
 
 interface VoteScreenContentProps {
-  game: GameState
+  game: GameState;
 }
 
 const VoteScreenContent: React.FC<VoteScreenContentProps> = ({ game }) => {
-  const { t } = useTranslation()
-  const send = useGameStore((s) => s.send)
-  const [targetId, setTargetId] = useState<string | null>(null)
+  const { t } = useTranslation();
+  const send = useGameStore((s) => s.send);
+  const [targetId, setTargetId] = useState<string | null>(null);
 
-  const targetSeat = game.players.findIndex((p) => p.id === targetId)
-  const target = game.players[targetSeat]
-  const voting = game.phase === GAME_PHASE.VOTE
+  const targetSeat = game.players.findIndex((p) => p.id === targetId);
+  const target = game.players[targetSeat];
+  const voting = game.phase === GAME_PHASE.VOTE;
 
   const badge = useMemo(
     () => (
@@ -40,24 +40,24 @@ const VoteScreenContent: React.FC<VoteScreenContentProps> = ({ game }) => {
       </Badge>
     ),
     [t],
-  )
+  );
 
   const handleSelect = useCallback((id: string) => {
-    setTargetId(id)
-  }, [])
+    setTargetId(id);
+  }, []);
 
   const handleDescribeAgain = () => {
-    send({ type: 'DESCRIBE_AGAIN' })
-  }
+    send({ type: 'DESCRIBE_AGAIN' });
+  };
 
   const handleEliminate = () => {
     if (!target) {
-      return
+      return;
     }
 
-    send({ type: 'ELIMINATE', playerId: target.id })
-    setTargetId(null)
-  }
+    send({ type: 'ELIMINATE', playerId: target.id });
+    setTargetId(null);
+  };
 
   return (
     <Screen
@@ -110,8 +110,8 @@ const VoteScreenContent: React.FC<VoteScreenContentProps> = ({ game }) => {
 
       {game.phase === GAME_PHASE.ELIMINATION && <EliminationDialog />}
     </Screen>
-  )
-}
+  );
+};
 
 /**
  * Open vote: the group points fingers together, the host ousts the chosen player.
@@ -119,11 +119,11 @@ const VoteScreenContent: React.FC<VoteScreenContentProps> = ({ game }) => {
  * grid stays put while the outcome is announced.
  */
 export const VoteScreen: React.FC = () => {
-  const game = useGameStore((s) => s.game)
+  const game = useGameStore((s) => s.game);
 
   if (!game) {
-    return null
+    return null;
   }
 
-  return <VoteScreenContent game={game} />
-}
+  return <VoteScreenContent game={game} />;
+};

@@ -1,15 +1,12 @@
-import { initReactI18next } from 'react-i18next'
+import { SUPPORTED_LANGUAGES } from '@/const/languages';
+import { STORAGE } from '@/const/storage';
+import i18n from 'i18next';
+import LanguageDetector from 'i18next-browser-languagedetector';
+import { initReactI18next } from 'react-i18next';
+import en from './locales/en.json';
+import vi from './locales/vi.json';
 
-import i18n from 'i18next'
-import LanguageDetector from 'i18next-browser-languagedetector'
-
-import { SUPPORTED_LANGUAGES } from '@/const/languages'
-import { STORAGE } from '@/const/storage'
-
-import en from './locales/en.json'
-import vi from './locales/vi.json'
-
-export type Language = (typeof SUPPORTED_LANGUAGES)[number]
+export type Language = (typeof SUPPORTED_LANGUAGES)[number];
 
 void i18n
   .use(LanguageDetector)
@@ -27,11 +24,11 @@ void i18n
       lookupLocalStorage: STORAGE.LANGUAGE_KEY,
       caches: ['localStorage'],
     },
-  })
+  });
 
 i18n.on('languageChanged', (lng) => {
-  document.documentElement.lang = lng
-})
-document.documentElement.lang = i18n.resolvedLanguage ?? 'en'
+  document.documentElement.lang = lng;
+});
+document.documentElement.lang = i18n.resolvedLanguage ?? 'en';
 
-export default i18n
+export default i18n;

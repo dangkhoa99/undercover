@@ -1,38 +1,38 @@
-import React, { useEffect } from 'react'
-import { useTranslation } from 'react-i18next'
+import React, { useEffect } from 'react';
 
-import { Button } from '@/components/ui/button'
-import { Card, CardContent } from '@/components/ui/card'
-import { SOUND } from '@/const/audio'
-import { SPEAKER_WARNING_SECONDS } from '@/const/gameUi'
-import { playSound } from '@/helpers/sound'
-import { cn } from '@/helpers/utils'
-import { useCountdown } from '@/hooks/useCountdown'
+import { Button } from '@/components/ui/button';
+import { Card, CardContent } from '@/components/ui/card';
+import { SOUND } from '@/const/audio';
+import { SPEAKER_WARNING_SECONDS } from '@/const/gameUi';
+import { playSound } from '@/helpers/sound';
+import { cn } from '@/helpers/utils';
+import { useCountdown } from '@/hooks/useCountdown';
+import { useTranslation } from 'react-i18next';
 
 interface SpeakerBarProps {
   /** Name of the player whose turn it is. */
-  name: string
+  name: string;
   /** Turn index; changing it restarts the countdown. */
-  turn: number
-  seconds: number
-  isLast: boolean
-  onNext: () => void
+  turn: number;
+  seconds: number;
+  isLast: boolean;
+  onNext: () => void;
 }
 
 /** Shows whose turn it is, a countdown for that turn and a button to pass to the next speaker. */
 export const SpeakerBar: React.FC<SpeakerBarProps> = ({ name, turn, seconds, isLast, onNext }) => {
-  const { t } = useTranslation()
-  const left = useCountdown(seconds, turn)
+  const { t } = useTranslation();
+  const left = useCountdown(seconds, turn);
 
   useEffect(() => {
     if (left === 0) {
-      playSound(SOUND.TIME_UP)
+      playSound(SOUND.TIME_UP);
     } else if (left <= SPEAKER_WARNING_SECONDS && left < seconds) {
-      playSound(SOUND.TICK)
+      playSound(SOUND.TICK);
     }
 
-    return () => {}
-  }, [left, seconds])
+    return () => {};
+  }, [left, seconds]);
 
   return (
     <Card size="sm">
@@ -60,5 +60,5 @@ export const SpeakerBar: React.FC<SpeakerBarProps> = ({ name, turn, seconds, isL
         </Button>
       </CardContent>
     </Card>
-  )
-}
+  );
+};

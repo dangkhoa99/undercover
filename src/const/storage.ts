@@ -3,4 +3,4 @@ export const STORAGE = {
   SETTINGS_KEY: 'undercover:settings',
   LANGUAGE_KEY: 'undercover:lang',
   GAME_VERSION: 1,
-} as const
+} as const;

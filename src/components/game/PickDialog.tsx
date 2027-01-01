@@ -1,28 +1,28 @@
-import React, { useRef } from 'react'
-import { useTranslation } from 'react-i18next'
+import React, { useRef } from 'react';
 
-import { NameInput } from '@/components/game/NameInput'
-import { PlayerDialog } from '@/components/game/PlayerDialog'
-import { Button } from '@/components/ui/button'
-import { PICK_STEP } from '@/const/gameUi'
-import type { NameError } from '@/game/names'
-import type { Player } from '@/game/types'
-import { cn } from '@/helpers/utils'
+import { NameInput } from '@/components/game/NameInput';
+import { PlayerDialog } from '@/components/game/PlayerDialog';
+import { Button } from '@/components/ui/button';
+import { PICK_STEP } from '@/const/gameUi';
+import type { NameError } from '@/game/names';
+import type { Player } from '@/game/types';
+import { cn } from '@/helpers/utils';
+import { useTranslation } from 'react-i18next';
 
 export interface Picked {
-  playerId: string
-  step: (typeof PICK_STEP)[keyof typeof PICK_STEP]
-  name: string
+  playerId: string;
+  step: (typeof PICK_STEP)[keyof typeof PICK_STEP];
+  name: string;
 }
 
 interface PickDialogProps {
-  picked: Picked | null
-  player: Player | null
-  seat: number
-  nameError: NameError | null
-  onChange: (picked: Picked) => void
-  onDismiss: () => void
-  onConfirm: () => void
+  picked: Picked | null;
+  player: Player | null;
+  seat: number;
+  nameError: NameError | null;
+  onChange: (picked: Picked) => void;
+  onDismiss: () => void;
+  onConfirm: () => void;
 }
 
 /** Two-step dialog: enter a name, then see the secret word. */
@@ -35,26 +35,26 @@ export const PickDialog: React.FC<PickDialogProps> = ({
   onDismiss,
   onConfirm,
 }) => {
-  const { t } = useTranslation()
-  const nameRef = useRef<HTMLInputElement>(null)
+  const { t } = useTranslation();
+  const nameRef = useRef<HTMLInputElement>(null);
 
-  const isNameStep = picked?.step === PICK_STEP.NAME
+  const isNameStep = picked?.step === PICK_STEP.NAME;
 
   const submitName = () => {
     if (!picked || nameError) {
-      return
+      return;
     }
 
-    onChange({ ...picked, step: PICK_STEP.WORD })
-  }
+    onChange({ ...picked, step: PICK_STEP.WORD });
+  };
 
   const description = (() => {
     if (isNameStep) {
-      return t('play.cards.nameHint')
+      return t('play.cards.nameHint');
     }
 
-    return player?.word ? t('play.cards.yourWord') : t('play.cards.noWord')
-  })()
+    return player?.word ? t('play.cards.yourWord') : t('play.cards.noWord');
+  })();
 
   return (
     <PlayerDialog
@@ -94,5 +94,5 @@ export const PickDialog: React.FC<PickDialogProps> = ({
         )
       }
     />
-  )
-}
+  );
+};

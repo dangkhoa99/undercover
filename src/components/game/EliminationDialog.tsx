@@ -1,34 +1,34 @@
-import React from 'react'
-import { useTranslation } from 'react-i18next'
+import React from 'react';
 
-import { PlayerDialog } from '@/components/game/PlayerDialog'
-import { Button } from '@/components/ui/button'
-import { ROLE_COLOR } from '@/const/roleColor'
-import { cn } from '@/helpers/utils'
-import { useGameStore } from '@/store/gameStore'
+import { PlayerDialog } from '@/components/game/PlayerDialog';
+import { Button } from '@/components/ui/button';
+import { ROLE_COLOR } from '@/const/roleColor';
+import { cn } from '@/helpers/utils';
+import { useGameStore } from '@/store/gameStore';
+import { useTranslation } from 'react-i18next';
 
 /** Announces who was ousted and which role they held. */
 export const EliminationDialog: React.FC = () => {
-  const { t } = useTranslation()
-  const game = useGameStore((s) => s.game)
-  const send = useGameStore((s) => s.send)
+  const { t } = useTranslation();
+  const game = useGameStore((s) => s.game);
+  const send = useGameStore((s) => s.send);
 
-  const last = game?.history.at(-1)
+  const last = game?.history.at(-1);
 
   if (!game || !last) {
-    return null
+    return null;
   }
 
-  const seat = game.players.findIndex((p) => p.id === last.playerId)
-  const ousted = game.players[seat]
+  const seat = game.players.findIndex((p) => p.id === last.playerId);
+  const ousted = game.players[seat];
 
   if (!ousted) {
-    return null
+    return null;
   }
 
   const handleNext = () => {
-    send({ type: 'NEXT_ROUND' })
-  }
+    send({ type: 'NEXT_ROUND' });
+  };
 
   return (
     <PlayerDialog
@@ -53,5 +53,5 @@ export const EliminationDialog: React.FC = () => {
         </Button>
       }
     />
-  )
-}
+  );
+};

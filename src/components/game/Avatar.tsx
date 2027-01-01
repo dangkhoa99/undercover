@@ -1,22 +1,21 @@
-import React from 'react'
-import { useTranslation } from 'react-i18next'
+import React from 'react';
 
-import { Crosshair } from 'lucide-react'
-
-import { AVATAR_COLORS } from '@/const/gameUi'
-import { ROLE_COLOR } from '@/const/roleColor'
-import type { Role } from '@/game/types'
-import { cn } from '@/helpers/utils'
+import { AVATAR_COLORS } from '@/const/gameUi';
+import { ROLE_COLOR } from '@/const/roleColor';
+import type { Role } from '@/game/types';
+import { cn } from '@/helpers/utils';
+import { Crosshair } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 interface AvatarProps {
-  name: string
+  name: string;
   /** Seat index; picks a stable colour. */
-  index: number
+  index: number;
   /** Set for ousted players: greyed out, crosshair, and their role in the role's colour. */
-  outRole?: Role
+  outRole?: Role;
   /** Ousted avatars show only the crosshair, for small sizes. */
-  compact?: boolean
-  className?: string
+  compact?: boolean;
+  className?: string;
 }
 
 /** Decorative: the player's name and role are always rendered as text next to it. */
@@ -27,7 +26,7 @@ const AvatarView: React.FC<AvatarProps> = ({
   compact = false,
   className,
 }) => {
-  const { t } = useTranslation()
+  const { t } = useTranslation();
 
   return (
     <div
@@ -55,7 +54,7 @@ const AvatarView: React.FC<AvatarProps> = ({
         name.trim().charAt(0).toLocaleUpperCase()
       )}
     </div>
-  )
-}
+  );
+};
 
-export const Avatar = React.memo(AvatarView)
+export const Avatar = React.memo(AvatarView);

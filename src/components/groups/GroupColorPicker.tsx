@@ -1,15 +1,14 @@
-import React from 'react'
-import { useTranslation } from 'react-i18next'
+import React from 'react';
 
-import { type Group } from '@/game/groups'
-import { GROUP_COLORS } from '@/const/groups'
-import { GROUP_COLOR_CLASS } from '@/const/groups'
-import { cn } from '@/helpers/utils'
+import { GROUP_COLOR_CLASS, GROUP_COLORS } from '@/const/groups';
+import { type Group } from '@/game/groups';
+import { cn } from '@/helpers/utils';
+import { useTranslation } from 'react-i18next';
 
 interface GroupColorPickerProps {
-  value: Group['color']
-  onChange: (color: Group['color']) => void
-  className?: string
+  value: Group['color'];
+  onChange: (color: Group['color']) => void;
+  className?: string;
 }
 
 export const GroupColorPicker: React.FC<GroupColorPickerProps> = ({
@@ -17,7 +16,7 @@ export const GroupColorPicker: React.FC<GroupColorPickerProps> = ({
   onChange,
   className,
 }) => {
-  const { t } = useTranslation()
+  const { t } = useTranslation();
 
   return (
     <fieldset
@@ -44,5 +43,5 @@ export const GroupColorPicker: React.FC<GroupColorPickerProps> = ({
         />
       ))}
     </fieldset>
-  )
-}
+  );
+};

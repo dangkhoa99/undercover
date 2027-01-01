@@ -1,4 +1,4 @@
-import { ROLE } from '@/const/roles'
+import { ROLE } from '@/const/roles';
 
 export const GAME = {
   MIN_PLAYERS: 3,
@@ -21,13 +21,13 @@ export const GAME = {
   CUSTOM_WORD_ID_PREFIX: 'custom-',
   CUSTOM_CATEGORY: 'custom',
   WORD_KEY_SEPARATOR: ':',
-} as const
+} as const;
 
 export const POINTS = {
   [ROLE.CIVILIAN]: 3,
   [ROLE.MR_WHITE]: 7,
   [ROLE.UNDERCOVER]: 9,
-} as const
+} as const;
 
 /** Default [undercover, mrWhite] for MIN_PLAYERS..MAX_PLAYERS players, index = players - MIN_PLAYERS. */
 export const DEFAULT_ROLES = [
@@ -49,4 +49,4 @@ export const DEFAULT_ROLES = [
   [3, 2],
   [4, 2],
   [4, 2],
-] as const
+] as const;

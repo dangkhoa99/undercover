@@ -1,27 +1,27 @@
-import React, { type ReactNode } from 'react'
+import React, { type ReactNode } from 'react';
 
-import { Avatar } from '@/components/game/Avatar'
-import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog'
-import type { Role } from '@/game/types'
-import { cn } from '@/helpers/utils'
+import { Avatar } from '@/components/game/Avatar';
+import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog';
+import type { Role } from '@/game/types';
+import { cn } from '@/helpers/utils';
 
 interface PlayerDialogProps {
-  open: boolean
+  open: boolean;
   /** Omit for dialogs that can only be left through their action buttons. */
-  onDismiss?: () => void
-  name: string
-  seat: number
+  onDismiss?: () => void;
+  name: string;
+  seat: number;
   /** Role of an ousted player; shows the greyed-out avatar. */
-  outRole?: Role
-  title: ReactNode
-  description?: ReactNode
+  outRole?: Role;
+  title: ReactNode;
+  description?: ReactNode;
   /** Fixed-height slot so switching steps never resizes the dialog. */
-  body?: ReactNode
+  body?: ReactNode;
   /** Override the body's minimum height (same value on every step of a flow). */
-  bodyClassName?: string
-  actions: ReactNode
+  bodyClassName?: string;
+  actions: ReactNode;
   /** Element focused when the dialog opens (e.g. the name field); defaults to the first control. */
-  initialFocus?: React.RefObject<HTMLElement | null>
+  initialFocus?: React.RefObject<HTMLElement | null>;
 }
 
 /** Shared layout for every dialog: avatar, title, description, body, buttons. */
@@ -69,5 +69,5 @@ export const PlayerDialog: React.FC<PlayerDialogProps> = ({
         <div className="grid w-full auto-cols-fr grid-flow-col gap-2">{actions}</div>
       </DialogContent>
     </Dialog>
-  )
-}
+  );
+};

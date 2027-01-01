@@ -1,17 +1,16 @@
-import React from 'react'
-import { useTranslation } from 'react-i18next'
+import React from 'react';
 
-import { Volume2, VolumeX } from 'lucide-react'
-
-import { SettingRow } from '@/components/settings/SettingRow'
-import { Button } from '@/components/ui/button'
-import { useSettingsStore } from '@/store/settingsStore'
+import { SettingRow } from '@/components/settings/SettingRow';
+import { Button } from '@/components/ui/button';
+import { useSettingsStore } from '@/store/settingsStore';
+import { Volume2, VolumeX } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 export const SoundSetting: React.FC = () => {
-  const { t } = useTranslation()
+  const { t } = useTranslation();
 
-  const sound = useSettingsStore((s) => s.sound)
-  const setSound = useSettingsStore((s) => s.setSound)
+  const sound = useSettingsStore((s) => s.sound);
+  const setSound = useSettingsStore((s) => s.setSound);
 
   return (
     <SettingRow label={t('settings.sound')}>
@@ -27,5 +26,5 @@ export const SoundSetting: React.FC = () => {
         {sound ? t('settings.on') : t('settings.off')}
       </Button>
     </SettingRow>
-  )
-}
+  );
+};

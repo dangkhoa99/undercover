@@ -1,27 +1,27 @@
-import React from 'react'
-import { useTranslation } from 'react-i18next'
+import React from 'react';
 
-import { SettingRow } from '@/components/settings/SettingRow'
+import { SettingRow } from '@/components/settings/SettingRow';
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from '@/components/ui/select'
-import { THEME, type Theme } from '@/const/theme'
-import { useSettingsStore } from '@/store/settingsStore'
+} from '@/components/ui/select';
+import { THEME, type Theme } from '@/const/theme';
+import { useSettingsStore } from '@/store/settingsStore';
+import { useTranslation } from 'react-i18next';
 
 export const ThemeSetting: React.FC = () => {
-  const { t } = useTranslation()
+  const { t } = useTranslation();
 
-  const theme = useSettingsStore((s) => s.theme)
-  const setTheme = useSettingsStore((s) => s.setTheme)
+  const theme = useSettingsStore((s) => s.theme);
+  const setTheme = useSettingsStore((s) => s.setTheme);
 
   const labels: Record<Theme, string> = {
     [THEME.DARK]: t('settings.theme.dark'),
     [THEME.LIGHT]: t('settings.theme.light'),
-  }
+  };
 
   return (
     <SettingRow label={t('settings.theme.label')}>
@@ -39,5 +39,5 @@ export const ThemeSetting: React.FC = () => {
         </SelectContent>
       </Select>
     </SettingRow>
-  )
-}
+  );
+};

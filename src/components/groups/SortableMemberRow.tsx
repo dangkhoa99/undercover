@@ -1,22 +1,21 @@
-import React from 'react'
-import { useTranslation } from 'react-i18next'
+import React from 'react';
 
-import { useSortable } from '@dnd-kit/sortable'
-import { CSS } from '@dnd-kit/utilities'
-import { GripVertical, Trash2 } from 'lucide-react'
-import { motion } from 'motion/react'
-
-import { Avatar } from '@/components/game/Avatar'
-import { Button } from '@/components/ui/button'
-import { MEMBER_ROW_MOTION } from '@/const/pages'
-import { cn } from '@/helpers/utils'
+import { Avatar } from '@/components/game/Avatar';
+import { Button } from '@/components/ui/button';
+import { MEMBER_ROW_MOTION } from '@/const/pages';
+import { cn } from '@/helpers/utils';
+import { useSortable } from '@dnd-kit/sortable';
+import { CSS } from '@dnd-kit/utilities';
+import { GripVertical, Trash2 } from 'lucide-react';
+import { motion } from 'motion/react';
+import { useTranslation } from 'react-i18next';
 
 interface SortableMemberRowProps {
-  member: string
+  member: string;
   /** Seat colour of the avatar; follows the member's current position. */
-  index: number
-  onRemove: (member: string) => void
-  className?: string
+  index: number;
+  onRemove: (member: string) => void;
+  className?: string;
 }
 
 /**
@@ -30,7 +29,7 @@ const SortableMemberRowView: React.FC<SortableMemberRowProps> = ({
   onRemove,
   className,
 }) => {
-  const { t } = useTranslation()
+  const { t } = useTranslation();
 
   const {
     attributes,
@@ -40,7 +39,7 @@ const SortableMemberRowView: React.FC<SortableMemberRowProps> = ({
     transform,
     transition,
     isDragging,
-  } = useSortable({ id: member })
+  } = useSortable({ id: member });
 
   return (
     <motion.li
@@ -89,7 +88,7 @@ const SortableMemberRowView: React.FC<SortableMemberRowProps> = ({
         </Button>
       </div>
     </motion.li>
-  )
-}
+  );
+};
 
-export const SortableMemberRow = React.memo(SortableMemberRowView)
+export const SortableMemberRow = React.memo(SortableMemberRowView);

@@ -1,26 +1,26 @@
-import React, { useState, type ReactNode } from 'react'
-import { useTranslation } from 'react-i18next'
-import { useNavigate } from 'react-router-dom'
+import React, { type ReactNode, useState } from 'react';
 
-import { ConfirmDialog } from '@/components/ConfirmDialog'
-import { Frame } from '@/components/Frame'
-import { Badge } from '@/components/ui/badge'
-import { Card, CardContent } from '@/components/ui/card'
-import { GAME_PHASE } from '@/const/gameUi'
-import { ROLE } from '@/const/roles'
-import { ROUTES } from '@/const/routes'
-import { remainingInfiltrators } from '@/game/engine'
-import { useGameStore } from '@/store/gameStore'
+import { ConfirmDialog } from '@/components/ConfirmDialog';
+import { Frame } from '@/components/Frame';
+import { Badge } from '@/components/ui/badge';
+import { Card, CardContent } from '@/components/ui/card';
+import { GAME_PHASE } from '@/const/gameUi';
+import { ROLE } from '@/const/roles';
+import { ROUTES } from '@/const/routes';
+import { remainingInfiltrators } from '@/game/engine';
+import { useGameStore } from '@/store/gameStore';
+import { useTranslation } from 'react-i18next';
+import { useNavigate } from 'react-router-dom';
 
 interface ScreenProps {
-  title: string
+  title: string;
   /** Rule / hint line; scrolls with the content so the pinned header stays small. */
-  subtitle?: string
+  subtitle?: string;
   /** Hide the "remaining infiltrators" panel (e.g. on the result screen). */
-  hideStatus?: boolean
+  hideStatus?: boolean;
   /** Pinned primary action(s). */
-  footer?: ReactNode
-  children: ReactNode
+  footer?: ReactNode;
+  children: ReactNode;
 }
 
 /**
@@ -34,20 +34,20 @@ export const Screen: React.FC<ScreenProps> = ({
   footer,
   children,
 }) => {
-  const { t } = useTranslation()
-  const navigate = useNavigate()
-  const game = useGameStore((s) => s.game)
-  const endGame = useGameStore((s) => s.endGame)
-  const [leaving, setLeaving] = useState(false)
+  const { t } = useTranslation();
+  const navigate = useNavigate();
+  const game = useGameStore((s) => s.game);
+  const endGame = useGameStore((s) => s.endGame);
+  const [leaving, setLeaving] = useState(false);
 
-  const remaining = game ? remainingInfiltrators(game) : null
+  const remaining = game ? remainingInfiltrators(game) : null;
   // Once the game is over, the result screen has its own Home button.
-  const canLeave = game !== null && game.phase !== GAME_PHASE.FINISHED
+  const canLeave = game !== null && game.phase !== GAME_PHASE.FINISHED;
 
   const handleLeave = () => {
-    endGame()
-    void navigate(ROUTES.SETUP, { replace: true })
-  }
+    endGame();
+    void navigate(ROUTES.SETUP, { replace: true });
+  };
 
   return (
     <Frame
@@ -95,5 +95,5 @@ export const Screen: React.FC<ScreenProps> = ({
         confirmLabel={t('play.leave.confirm')}
       />
     </Frame>
-  )
-}
+  );
+};

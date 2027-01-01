@@ -1,14 +1,14 @@
-import React, { type ReactNode } from 'react'
+import React, { type ReactNode } from 'react';
 
-import { BackButton } from '@/components/BackButton'
+import { BackButton } from '@/components/BackButton';
 
 interface AppHeaderProps {
   /** Shows the back arrow in the left slot. Omit on screens with nothing to go back to. */
-  onBack?: () => void
+  onBack?: () => void;
   /** Centred page title; truncates instead of wrapping so the bar never changes height. */
-  title?: ReactNode
+  title?: ReactNode;
   /** Right slot: badges, shortcuts, add buttons. */
-  actions?: ReactNode
+  actions?: ReactNode;
 }
 
 /**
@@ -28,5 +28,5 @@ export const AppHeader: React.FC<AppHeaderProps> = ({ onBack, title, actions }) 
 
       <div className="flex items-center justify-end gap-2">{actions}</div>
     </header>
-  )
-}
+  );
+};

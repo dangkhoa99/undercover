@@ -1,33 +1,32 @@
-import React, { useCallback, useMemo, useRef } from 'react'
-import { useTranslation } from 'react-i18next'
+import React, { useCallback, useMemo, useRef } from 'react';
 
+import { SortableMemberRow } from '@/components/groups/SortableMemberRow';
+import { cn } from '@/helpers/utils';
 import {
   closestCenter,
   DndContext,
+  type DragEndEvent,
   KeyboardSensor,
+  type Modifier,
   PointerSensor,
   useSensor,
   useSensors,
-  type DragEndEvent,
-  type Modifier,
-} from '@dnd-kit/core'
-import { restrictToVerticalAxis } from '@dnd-kit/modifiers'
+} from '@dnd-kit/core';
+import { restrictToVerticalAxis } from '@dnd-kit/modifiers';
 import {
   arrayMove,
   SortableContext,
   sortableKeyboardCoordinates,
   verticalListSortingStrategy,
-} from '@dnd-kit/sortable'
-import { AnimatePresence } from 'motion/react'
-
-import { SortableMemberRow } from '@/components/groups/SortableMemberRow'
-import { cn } from '@/helpers/utils'
+} from '@dnd-kit/sortable';
+import { AnimatePresence } from 'motion/react';
+import { useTranslation } from 'react-i18next';
 
 interface MemberListProps {
-  members: string[]
-  onReorder: (members: string[]) => void
-  onRemove: (member: string) => void
-  className?: string
+  members: string[];
+  onReorder: (members: string[]) => void;
+  onRemove: (member: string) => void;
+  className?: string;
 }
 
 /** Drag-sortable member list; drags are clamped to the list's vertical bounds. */
@@ -37,41 +36,41 @@ export const MemberList: React.FC<MemberListProps> = ({
   onRemove,
   className,
 }) => {
-  const { t } = useTranslation()
-  const listRef = useRef<HTMLUListElement>(null)
+  const { t } = useTranslation();
+  const listRef = useRef<HTMLUListElement>(null);
 
   const accessibility = useMemo(
     () => ({ screenReaderInstructions: { draggable: t('groups.dragInstructions') } }),
     [t],
-  )
+  );
 
   const sensors = useSensors(
     useSensor(PointerSensor),
     useSensor(KeyboardSensor, { coordinateGetter: sortableKeyboardCoordinates }),
-  )
+  );
 
   const keepInList: Modifier = useCallback(({ transform, draggingNodeRect }) => {
-    const list = listRef.current?.getBoundingClientRect()
+    const list = listRef.current?.getBoundingClientRect();
 
     if (!list || !draggingNodeRect) {
-      return transform
+      return transform;
     }
 
-    const min = list.top - draggingNodeRect.top
-    const max = list.bottom - draggingNodeRect.bottom
+    const min = list.top - draggingNodeRect.top;
+    const max = list.bottom - draggingNodeRect.bottom;
 
-    return { ...transform, y: Math.min(Math.max(transform.y, min), max) }
-  }, [])
+    return { ...transform, y: Math.min(Math.max(transform.y, min), max) };
+  }, []);
 
   const reorder = ({ active, over }: DragEndEvent) => {
     if (!over || active.id === over.id) {
-      return
+      return;
     }
 
     onReorder(
       arrayMove(members, members.indexOf(String(active.id)), members.indexOf(String(over.id))),
-    )
-  }
+    );
+  };
 
   return (
     <DndContext
@@ -91,5 +90,5 @@ export const MemberList: React.FC<MemberListProps> = ({
         </ul>
       </SortableContext>
     </DndContext>
-  )
-}
+  );
+};

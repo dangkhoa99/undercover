@@ -1,29 +1,29 @@
-import React from 'react'
-import { useTranslation } from 'react-i18next'
-import { useNavigate } from 'react-router-dom'
+import React from 'react';
 
-import { Frame } from '@/components/Frame'
-import { ROLE_COLOR } from '@/const/roleColor'
-import { RuleList } from '@/components/rules/RuleList'
-import { RuleSection } from '@/components/rules/RuleSection'
-import { RULE_KEYS } from '@/const/pages'
-import { ROLE } from '@/const/roles'
-import { ROUTES } from '@/const/routes'
+import { Frame } from '@/components/Frame';
+import { RuleList } from '@/components/rules/RuleList';
+import { RuleSection } from '@/components/rules/RuleSection';
+import { RULE_KEYS } from '@/const/pages';
+import { ROLE_COLOR } from '@/const/roleColor';
+import { ROLE } from '@/const/roles';
+import { ROUTES } from '@/const/routes';
+import { useTranslation } from 'react-i18next';
+import { useNavigate } from 'react-router-dom';
 
-const ROUND_STEPS = RULE_KEYS.ROUND.map((key) => ({ key }))
-const WIN_RULES = RULE_KEYS.WIN.map((key) => ({ key }))
-const TIPS = RULE_KEYS.TIPS.map((key) => ({ key }))
+const ROUND_STEPS = RULE_KEYS.ROUND.map((key) => ({ key }));
+const WIN_RULES = RULE_KEYS.WIN.map((key) => ({ key }));
+const TIPS = RULE_KEYS.TIPS.map((key) => ({ key }));
 
 /** Static explanation of the game, in the current language. */
 export const RulesPage: React.FC = () => {
-  const { t } = useTranslation()
-  const navigate = useNavigate()
+  const { t } = useTranslation();
+  const navigate = useNavigate();
 
   const roles = Object.values(ROLE).map((role) => ({
     key: `rules.roles.${role}`,
     label: t(`roles.${role}`),
     labelClass: ROLE_COLOR[role],
-  }))
+  }));
 
   return (
     <Frame onBack={() => void navigate(ROUTES.HOME)} title={t('rules.title')}>
@@ -49,5 +49,5 @@ export const RulesPage: React.FC = () => {
         <RuleList items={TIPS} />
       </RuleSection>
     </Frame>
-  )
-}
+  );
+};

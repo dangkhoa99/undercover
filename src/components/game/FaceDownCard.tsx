@@ -1,25 +1,25 @@
-import React, { useCallback } from 'react'
-import { useTranslation } from 'react-i18next'
+import React, { useCallback } from 'react';
 
-import { Button } from '@/components/ui/button'
-import type { Player } from '@/game/types'
-import { cn } from '@/helpers/utils'
+import { Button } from '@/components/ui/button';
+import type { Player } from '@/game/types';
+import { cn } from '@/helpers/utils';
+import { useTranslation } from 'react-i18next';
 
 interface FaceDownCardProps {
   /** Zero-based seat index; displayed as index + 1. */
-  index: number
-  player: Player
-  onPick: (player: Player) => void
-  className?: string
+  index: number;
+  player: Player;
+  onPick: (player: Player) => void;
+  className?: string;
 }
 
 /** A face-down card a player taps to take their seat. */
 const FaceDownCardView: React.FC<FaceDownCardProps> = ({ index, player, onPick, className }) => {
-  const { t } = useTranslation()
+  const { t } = useTranslation();
 
   const handleClick = useCallback(() => {
-    onPick(player)
-  }, [onPick, player])
+    onPick(player);
+  }, [onPick, player]);
 
   return (
     <Button
@@ -40,7 +40,7 @@ const FaceDownCardView: React.FC<FaceDownCardProps> = ({ index, player, onPick, 
         ?
       </span>
     </Button>
-  )
-}
+  );
+};
 
-export const FaceDownCard = React.memo(FaceDownCardView)
+export const FaceDownCard = React.memo(FaceDownCardView);

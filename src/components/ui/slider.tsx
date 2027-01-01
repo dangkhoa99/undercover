@@ -1,6 +1,7 @@
-import { Slider as SliderPrimitive } from '@base-ui/react/slider'
-import { cn } from 'cn'
-import React from 'react'
+import React from 'react';
+
+import { Slider as SliderPrimitive } from '@base-ui/react/slider';
+import { cn } from 'cn';
 
 const Slider: React.FC<SliderPrimitive.Root.Props> = ({
   className,
@@ -14,7 +15,7 @@ const Slider: React.FC<SliderPrimitive.Root.Props> = ({
     ? value
     : Array.isArray(defaultValue)
       ? defaultValue
-      : [min, max]
+      : [min, max];
 
   return (
     <SliderPrimitive.Root
@@ -62,7 +63,7 @@ const Slider: React.FC<SliderPrimitive.Root.Props> = ({
         ))}
       </SliderPrimitive.Control>
     </SliderPrimitive.Root>
-  )
-}
+  );
+};
 
-export { Slider }
+export { Slider };

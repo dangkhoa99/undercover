@@ -1,18 +1,17 @@
-import React, { useState } from 'react'
-import { useTranslation } from 'react-i18next'
+import React, { useState } from 'react';
 
-import { Trash2 } from 'lucide-react'
-
-import { ConfirmDialog } from '@/components/ConfirmDialog'
-import { Button } from '@/components/ui/button'
-import { Card, CardContent } from '@/components/ui/card'
-import { clearAppData } from '@/helpers/clearAppData'
+import { ConfirmDialog } from '@/components/ConfirmDialog';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent } from '@/components/ui/card';
+import { clearAppData } from '@/helpers/clearAppData';
+import { Trash2 } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 /** Lets players wipe every piece of data the app keeps on their device. */
 export const ClearDataSection: React.FC = () => {
-  const { t } = useTranslation()
+  const { t } = useTranslation();
 
-  const [confirming, setConfirming] = useState(false)
+  const [confirming, setConfirming] = useState(false);
 
   return (
     <Card>
@@ -39,5 +38,5 @@ export const ClearDataSection: React.FC = () => {
         confirmLabel={t('settings.data.confirm')}
       />
     </Card>
-  )
-}
+  );
+};

@@ -1,9 +1,8 @@
-import React from 'react'
+import React from 'react';
 
-import { motion, type HTMLMotionProps } from 'motion/react'
-
-import { PRESS_SCALE } from '@/const/motion'
-import { cn } from '@/helpers/utils'
+import { PRESS_SCALE } from '@/const/motion';
+import { cn } from '@/helpers/utils';
+import { type HTMLMotionProps, motion } from 'motion/react';
 
 /**
  * Round "liquid glass" icon button (see `.glass` in index.css). Like iOS it grows under the
@@ -25,5 +24,5 @@ export const GlassButton: React.FC<HTMLMotionProps<'button'>> = ({ className, ..
       )}
       {...props}
     />
-  )
-}
+  );
+};

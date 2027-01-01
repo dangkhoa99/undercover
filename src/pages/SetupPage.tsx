@@ -1,42 +1,41 @@
-import React from 'react'
-import { useTranslation } from 'react-i18next'
-import { useNavigate } from 'react-router-dom'
+import React from 'react';
 
-import { Users, X } from 'lucide-react'
-
-import { Frame } from '@/components/Frame'
-import { GlassButton } from '@/components/GlassButton'
-import { GroupCard } from '@/components/GroupCard'
-import { SettingsButton } from '@/components/SettingsButton'
-import { CustomWordsButton } from '@/components/setup/CustomWordsButton'
-import { RoleSettings } from '@/components/setup/RoleSettings'
-import { Button } from '@/components/ui/button'
-import { Slider } from '@/components/ui/slider'
-import { GAME } from '@/const/game'
-import { SETUP_PLAYER_STEP } from '@/const/pages'
-import { ROUTES } from '@/const/routes'
-import { defaultRoleConfig, validateRoleConfig } from '@/game/roles'
-import { groupLabel } from '@/helpers/groupLabel'
-import type { Language } from '@/i18n'
-import { useGameStore } from '@/store/gameStore'
+import { Frame } from '@/components/Frame';
+import { GlassButton } from '@/components/GlassButton';
+import { GroupCard } from '@/components/GroupCard';
+import { SettingsButton } from '@/components/SettingsButton';
+import { CustomWordsButton } from '@/components/setup/CustomWordsButton';
+import { RoleSettings } from '@/components/setup/RoleSettings';
+import { Button } from '@/components/ui/button';
+import { Slider } from '@/components/ui/slider';
+import { GAME } from '@/const/game';
+import { SETUP_PLAYER_STEP } from '@/const/pages';
+import { ROUTES } from '@/const/routes';
+import { defaultRoleConfig, validateRoleConfig } from '@/game/roles';
+import { groupLabel } from '@/helpers/groupLabel';
+import type { Language } from '@/i18n';
+import { useGameStore } from '@/store/gameStore';
+import { Users, X } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
+import { useNavigate } from 'react-router-dom';
 
 export const SetupPage: React.FC = () => {
-  const { t, i18n } = useTranslation()
-  const navigate = useNavigate()
+  const { t, i18n } = useTranslation();
+  const navigate = useNavigate();
 
-  const count = useGameStore((s) => s.playerCount)
-  const storedRoles = useGameStore((s) => s.roleConfig)
-  const setPlayerCount = useGameStore((s) => s.setPlayerCount)
-  const startGame = useGameStore((s) => s.startGame)
-  const group = useGameStore((s) => s.groups.find((g) => g.id === s.groupId))
-  const selectGroup = useGameStore((s) => s.selectGroup)
+  const count = useGameStore((s) => s.playerCount);
+  const storedRoles = useGameStore((s) => s.roleConfig);
+  const setPlayerCount = useGameStore((s) => s.setPlayerCount);
+  const startGame = useGameStore((s) => s.startGame);
+  const group = useGameStore((s) => s.groups.find((g) => g.id === s.groupId));
+  const selectGroup = useGameStore((s) => s.selectGroup);
 
-  const error = validateRoleConfig(count, storedRoles ?? defaultRoleConfig(count))
+  const error = validateRoleConfig(count, storedRoles ?? defaultRoleConfig(count));
 
   const start = () => {
-    startGame(i18n.resolvedLanguage as Language)
-    void navigate(ROUTES.PLAY)
-  }
+    startGame(i18n.resolvedLanguage as Language);
+    void navigate(ROUTES.PLAY);
+  };
 
   return (
     <Frame
@@ -100,5 +99,5 @@ export const SetupPage: React.FC = () => {
 
       <CustomWordsButton />
     </Frame>
-  )
-}
+  );
+};

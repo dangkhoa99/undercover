@@ -1,21 +1,20 @@
-import React from 'react'
-import { useTranslation } from 'react-i18next'
+import React from 'react';
 
-import { motion } from 'motion/react'
-
-import { TURN_BADGE } from '@/const/gameUi'
-import { cn } from '@/helpers/utils'
+import { TURN_BADGE } from '@/const/gameUi';
+import { cn } from '@/helpers/utils';
+import { motion } from 'motion/react';
+import { useTranslation } from 'react-i18next';
 
 interface TurnBadgeProps {
   /** Zero-based speaking turn; displayed as turn + 1. */
-  turn: number
+  turn: number;
   /** Highlights the player currently speaking. */
-  active: boolean
+  active: boolean;
 }
 
 /** Numbered badge on an avatar showing the player's speaking turn. */
 const TurnBadgeView: React.FC<TurnBadgeProps> = ({ turn, active }) => {
-  const { t } = useTranslation()
+  const { t } = useTranslation();
 
   return (
     <motion.span
@@ -33,7 +32,7 @@ const TurnBadgeView: React.FC<TurnBadgeProps> = ({ turn, active }) => {
 
       <span aria-hidden>{turn + 1}</span>
     </motion.span>
-  )
-}
+  );
+};
 
-export const TurnBadge = React.memo(TurnBadgeView)
+export const TurnBadge = React.memo(TurnBadgeView);

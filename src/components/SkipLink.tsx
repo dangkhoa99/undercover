@@ -1,12 +1,12 @@
-import React from 'react'
-import { useTranslation } from 'react-i18next'
+import React from 'react';
 
-import { MAIN_CONTENT_ID } from '@/const/ui'
-import { cn } from '@/helpers/utils'
+import { MAIN_CONTENT_ID } from '@/const/ui';
+import { cn } from '@/helpers/utils';
+import { useTranslation } from 'react-i18next';
 
 /** First focusable element: hidden until focused, then jumps past the header to `<main>`. */
 export const SkipLink: React.FC = () => {
-  const { t } = useTranslation()
+  const { t } = useTranslation();
 
   return (
     <a
@@ -19,5 +19,5 @@ export const SkipLink: React.FC = () => {
     >
       {t('a11y.skipToContent')}
     </a>
-  )
-}
+  );
+};

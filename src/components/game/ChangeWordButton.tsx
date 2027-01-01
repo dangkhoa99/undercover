@@ -1,26 +1,25 @@
-import React, { useState } from 'react'
-import { useTranslation } from 'react-i18next'
+import React, { useState } from 'react';
 
-import { RefreshCw } from 'lucide-react'
-
-import { ConfirmDialog } from '@/components/ConfirmDialog'
-import { Button } from '@/components/ui/button'
-import { cn } from '@/helpers/utils'
+import { ConfirmDialog } from '@/components/ConfirmDialog';
+import { Button } from '@/components/ui/button';
+import { cn } from '@/helpers/utils';
+import { RefreshCw } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 interface ChangeWordButtonProps {
-  onConfirm: () => void
-  className?: string
+  onConfirm: () => void;
+  className?: string;
 }
 
 /** Button that asks for confirmation before drawing a new word pair. */
 export const ChangeWordButton: React.FC<ChangeWordButtonProps> = ({ onConfirm, className }) => {
-  const { t } = useTranslation()
-  const [open, setOpen] = useState(false)
+  const { t } = useTranslation();
+  const [open, setOpen] = useState(false);
 
   const handleConfirm = () => {
-    setOpen(false)
-    onConfirm()
-  }
+    setOpen(false);
+    onConfirm();
+  };
 
   return (
     <>
@@ -43,5 +42,5 @@ export const ChangeWordButton: React.FC<ChangeWordButtonProps> = ({ onConfirm, c
         confirmLabel={t('play.cards.changeWordConfirm')}
       />
     </>
-  )
-}
+  );
+};

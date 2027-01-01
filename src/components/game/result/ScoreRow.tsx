@@ -1,31 +1,30 @@
-import React from 'react'
-import { useTranslation } from 'react-i18next'
+import React from 'react';
 
-import { motion } from 'motion/react'
-
-import { Avatar } from '@/components/game/Avatar'
-import { Badge } from '@/components/ui/badge'
-import { PERCENT } from '@/const/app'
-import { SCORE_ROW } from '@/const/gameUi'
-import { ROLE_COLOR } from '@/const/roleColor'
-import type { Player } from '@/game/types'
-import { cn } from '@/helpers/utils'
+import { Avatar } from '@/components/game/Avatar';
+import { Badge } from '@/components/ui/badge';
+import { PERCENT } from '@/const/app';
+import { SCORE_ROW } from '@/const/gameUi';
+import { ROLE_COLOR } from '@/const/roleColor';
+import type { Player } from '@/game/types';
+import { cn } from '@/helpers/utils';
+import { motion } from 'motion/react';
+import { useTranslation } from 'react-i18next';
 
 interface ScoreRowProps {
-  player: Player
+  player: Player;
   /** Seat index, used for the avatar colour. */
-  index: number
+  index: number;
   /** Position in the ranking; staggers the entrance animation. */
-  rank: number
-  total: number
-  gain: number
+  rank: number;
+  total: number;
+  gain: number;
   /** Highest total on the board; the bar is scaled against it. */
-  best: number
+  best: number;
   /** Round the player was voted out, if any. */
-  outRound?: number
+  outRound?: number;
   /** While true the row stays hidden (splash still showing). */
-  hidden: boolean
-  className?: string
+  hidden: boolean;
+  className?: string;
 }
 
 const ScoreRowView: React.FC<ScoreRowProps> = ({
@@ -39,9 +38,9 @@ const ScoreRowView: React.FC<ScoreRowProps> = ({
   hidden,
   className,
 }) => {
-  const { t } = useTranslation()
+  const { t } = useTranslation();
 
-  const hiddenState = { opacity: 0, y: SCORE_ROW.HIDDEN_Y }
+  const hiddenState = { opacity: 0, y: SCORE_ROW.HIDDEN_Y };
 
   return (
     // Rows rise in one after another once the splash is dismissed.
@@ -104,7 +103,7 @@ const ScoreRowView: React.FC<ScoreRowProps> = ({
         </span>
       </div>
     </motion.li>
-  )
-}
+  );
+};
 
-export const ScoreRow = React.memo(ScoreRowView)
+export const ScoreRow = React.memo(ScoreRowView);

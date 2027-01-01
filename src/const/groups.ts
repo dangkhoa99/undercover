@@ -5,9 +5,9 @@ export const GROUP_COLOR = {
   SKY: 'sky',
   MINT: 'mint',
   ROSE: 'rose',
-} as const
+} as const;
 
-export const GROUP_COLORS = Object.values(GROUP_COLOR)
+export const GROUP_COLORS = Object.values(GROUP_COLOR);
 
 /** Background utility class per group colour (tokens live in index.css). */
 export const GROUP_COLOR_CLASS: Record<(typeof GROUP_COLOR)[keyof typeof GROUP_COLOR], string> = {
@@ -17,4 +17,4 @@ export const GROUP_COLOR_CLASS: Record<(typeof GROUP_COLOR)[keyof typeof GROUP_C
   [GROUP_COLOR.SKY]: 'bg-group-sky',
   [GROUP_COLOR.MINT]: 'bg-group-mint',
   [GROUP_COLOR.ROSE]: 'bg-group-rose',
-}
+};

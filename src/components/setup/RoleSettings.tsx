@@ -1,30 +1,30 @@
-import React from 'react'
-import { useTranslation } from 'react-i18next'
+import React from 'react';
 
-import { Stepper } from '@/components/setup/Stepper'
-import { Button } from '@/components/ui/button'
-import { Card, CardContent } from '@/components/ui/card'
-import { ROLE } from '@/const/roles'
-import { defaultRoleConfig, roleLimits } from '@/game/roles'
-import { useGameStore } from '@/store/gameStore'
+import { Stepper } from '@/components/setup/Stepper';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent } from '@/components/ui/card';
+import { ROLE } from '@/const/roles';
+import { defaultRoleConfig, roleLimits } from '@/game/roles';
+import { useGameStore } from '@/store/gameStore';
+import { useTranslation } from 'react-i18next';
 
 interface RoleSettingsProps {
-  className?: string
+  className?: string;
 }
 
 export const RoleSettings: React.FC<RoleSettingsProps> = ({ className }) => {
-  const { t } = useTranslation()
+  const { t } = useTranslation();
 
-  const count = useGameStore((s) => s.playerCount)
-  const storedRoles = useGameStore((s) => s.roleConfig)
-  const setRoleConfig = useGameStore((s) => s.setRoleConfig)
+  const count = useGameStore((s) => s.playerCount);
+  const storedRoles = useGameStore((s) => s.roleConfig);
+  const setRoleConfig = useGameStore((s) => s.setRoleConfig);
 
-  const roles = storedRoles ?? defaultRoleConfig(count)
-  const limits = roleLimits(count)
+  const roles = storedRoles ?? defaultRoleConfig(count);
+  const limits = roleLimits(count);
   // "+" is disabled once either the per-role cap or the shared infiltrator cap is reached.
-  const maxUndercover = Math.min(limits.perRole, limits.infiltrators - roles.mrWhite)
-  const maxMrWhite = Math.min(limits.perRole, limits.infiltrators - roles.undercover)
-  const civilians = count - roles.undercover - roles.mrWhite
+  const maxUndercover = Math.min(limits.perRole, limits.infiltrators - roles.mrWhite);
+  const maxMrWhite = Math.min(limits.perRole, limits.infiltrators - roles.undercover);
+  const civilians = count - roles.undercover - roles.mrWhite;
 
   return (
     <Card className={className}>
@@ -58,5 +58,5 @@ export const RoleSettings: React.FC<RoleSettingsProps> = ({ className }) => {
         )}
       </CardContent>
     </Card>
-  )
-}
+  );
+};

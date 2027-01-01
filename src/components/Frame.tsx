@@ -1,22 +1,22 @@
-import React, { type ReactNode } from 'react'
+import React, { type ReactNode } from 'react';
 
-import { AppHeader } from '@/components/AppHeader'
-import { ScrollArea } from '@/components/ui/scroll-area'
-import { MAIN_CONTENT_ID } from '@/const/ui'
+import { AppHeader } from '@/components/AppHeader';
+import { ScrollArea } from '@/components/ui/scroll-area';
+import { MAIN_CONTENT_ID } from '@/const/ui';
 
 interface FrameProps {
   /** Back arrow in the top bar. */
-  onBack?: () => void
+  onBack?: () => void;
   /** Title in the top bar. */
-  title?: ReactNode
+  title?: ReactNode;
   /** Top-bar actions, right-aligned. */
-  actions?: ReactNode
+  actions?: ReactNode;
   /** Extra pinned block under the bar (status panels, name field…). */
-  header?: ReactNode
+  header?: ReactNode;
   /** Stays pinned at the bottom: the primary action is never scrolled out of reach. */
-  footer?: ReactNode
+  footer?: ReactNode;
   /** Scrolls when it does not fit between header and footer. */
-  children: ReactNode
+  children: ReactNode;
 }
 
 /** Full-height page: fixed-height top bar, optional pinned header/footer, scrolling middle. */
@@ -42,5 +42,5 @@ export const Frame: React.FC<FrameProps> = ({
 
       {footer && <footer className="shrink-0 px-5 pt-3 pb-5">{footer}</footer>}
     </main>
-  )
-}
+  );
+};

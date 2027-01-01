@@ -1,16 +1,16 @@
-import React, { useState } from 'react'
-import { useTranslation } from 'react-i18next'
+import React, { useState } from 'react';
 
-import { NameInput } from '@/components/game/NameInput'
-import { PlayerDialog } from '@/components/game/PlayerDialog'
-import { Button } from '@/components/ui/button'
-import { validatePlayerName } from '@/game/names'
+import { NameInput } from '@/components/game/NameInput';
+import { PlayerDialog } from '@/components/game/PlayerDialog';
+import { Button } from '@/components/ui/button';
+import { validatePlayerName } from '@/game/names';
+import { useTranslation } from 'react-i18next';
 
 interface AddMemberDialogProps {
-  open: boolean
-  members: string[]
-  onAdd: (name: string) => void
-  onClose: () => void
+  open: boolean;
+  members: string[];
+  onAdd: (name: string) => void;
+  onClose: () => void;
 }
 
 export const AddMemberDialog: React.FC<AddMemberDialogProps> = ({
@@ -19,24 +19,24 @@ export const AddMemberDialog: React.FC<AddMemberDialogProps> = ({
   onAdd,
   onClose,
 }) => {
-  const { t } = useTranslation()
-  const [newMember, setNewMember] = useState('')
+  const { t } = useTranslation();
+  const [newMember, setNewMember] = useState('');
 
-  const memberError = validatePlayerName(newMember, members)
+  const memberError = validatePlayerName(newMember, members);
 
   const close = () => {
-    onClose()
-    setNewMember('')
-  }
+    onClose();
+    setNewMember('');
+  };
 
   const add = () => {
     if (memberError) {
-      return
+      return;
     }
 
-    onAdd(newMember)
-    close()
-  }
+    onAdd(newMember);
+    close();
+  };
 
   return (
     <PlayerDialog
@@ -61,5 +61,5 @@ export const AddMemberDialog: React.FC<AddMemberDialogProps> = ({
         </>
       }
     />
-  )
-}
+  );
+};

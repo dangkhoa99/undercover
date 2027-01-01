@@ -1,24 +1,24 @@
-import React, { type ReactNode } from 'react'
-import { useTranslation } from 'react-i18next'
+import React, { type ReactNode } from 'react';
 
-import { Avatar } from '@/components/game/Avatar'
-import { WORDS } from '@/data/words'
-import type { Group } from '@/game/groups'
-import { usedIdsFor } from '@/game/words'
-import { GROUP_COLOR_CLASS } from '@/const/groups'
-import { cn } from '@/helpers/utils'
-import type { Language } from '@/i18n'
-import { useGameStore } from '@/store/gameStore'
+import { Avatar } from '@/components/game/Avatar';
+import { GROUP_COLOR_CLASS } from '@/const/groups';
+import { WORDS } from '@/data/words';
+import type { Group } from '@/game/groups';
+import { usedIdsFor } from '@/game/words';
+import { cn } from '@/helpers/utils';
+import type { Language } from '@/i18n';
+import { useGameStore } from '@/store/gameStore';
+import { useTranslation } from 'react-i18next';
 
 interface GroupCardProps {
-  group: Group
-  label: string
-  subtitle: string
+  group: Group;
+  label: string;
+  subtitle: string;
   /** Top-right control in the coloured header (edit / deselect). */
-  headerAction?: ReactNode
+  headerAction?: ReactNode;
   /** Members scroll sideways in a single row instead of wrapping into a grid. */
-  scroll?: boolean
-  children?: ReactNode
+  scroll?: boolean;
+  children?: ReactNode;
 }
 
 /** Coloured header + member avatars, shared by the group list and the setup page. */
@@ -30,12 +30,12 @@ export const GroupCard: React.FC<GroupCardProps> = ({
   scroll = false,
   children,
 }) => {
-  const { t, i18n } = useTranslation()
-  const language = i18n.resolvedLanguage as Language
-  const customCount = useGameStore((s) => s.customWords[language].length)
+  const { t, i18n } = useTranslation();
+  const language = i18n.resolvedLanguage as Language;
+  const customCount = useGameStore((s) => s.customWords[language].length);
 
-  const total = WORDS[language].length + customCount
-  const used = usedIdsFor(group.usedWords, language).length
+  const total = WORDS[language].length + customCount;
+  const used = usedIdsFor(group.usedWords, language).length;
 
   return (
     <article className="overflow-hidden rounded-2xl glass">
@@ -76,5 +76,5 @@ export const GroupCard: React.FC<GroupCardProps> = ({
 
       {children}
     </article>
-  )
-}
+  );
+};

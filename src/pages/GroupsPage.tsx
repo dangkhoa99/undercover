@@ -1,39 +1,38 @@
-import React, { useState } from 'react'
-import { useTranslation } from 'react-i18next'
-import { useNavigate } from 'react-router-dom'
+import React, { useState } from 'react';
 
-import { Pencil, Plus, Trash2 } from 'lucide-react'
-import { motion } from 'motion/react'
-
-import { ConfirmDialog } from '@/components/ConfirmDialog'
-import { Frame } from '@/components/Frame'
-import { GlassButton } from '@/components/GlassButton'
-import { GroupCard } from '@/components/GroupCard'
-import { Button } from '@/components/ui/button'
-import { GROUP_ITEM_MOTION } from '@/const/pages'
-import { groupEditPath, ROUTES } from '@/const/routes'
-import { groupLabel } from '@/helpers/groupLabel'
-import { useGameStore } from '@/store/gameStore'
+import { ConfirmDialog } from '@/components/ConfirmDialog';
+import { Frame } from '@/components/Frame';
+import { GlassButton } from '@/components/GlassButton';
+import { GroupCard } from '@/components/GroupCard';
+import { Button } from '@/components/ui/button';
+import { GROUP_ITEM_MOTION } from '@/const/pages';
+import { groupEditPath, ROUTES } from '@/const/routes';
+import { groupLabel } from '@/helpers/groupLabel';
+import { useGameStore } from '@/store/gameStore';
+import { Pencil, Plus, Trash2 } from 'lucide-react';
+import { motion } from 'motion/react';
+import { useTranslation } from 'react-i18next';
+import { useNavigate } from 'react-router-dom';
 
 export const GroupsPage: React.FC = () => {
-  const { t, i18n } = useTranslation()
-  const navigate = useNavigate()
+  const { t, i18n } = useTranslation();
+  const navigate = useNavigate();
 
-  const groups = useGameStore((s) => s.groups)
-  const selectGroup = useGameStore((s) => s.selectGroup)
-  const deleteGroup = useGameStore((s) => s.deleteGroup)
-  const [deleteId, setDeleteId] = useState<string | null>(null)
+  const groups = useGameStore((s) => s.groups);
+  const selectGroup = useGameStore((s) => s.selectGroup);
+  const deleteGroup = useGameStore((s) => s.deleteGroup);
+  const [deleteId, setDeleteId] = useState<string | null>(null);
 
-  const doomed = groups.find((g) => g.id === deleteId)
-  const dateFormat = new Intl.DateTimeFormat(i18n.resolvedLanguage, { dateStyle: 'medium' })
+  const doomed = groups.find((g) => g.id === deleteId);
+  const dateFormat = new Intl.DateTimeFormat(i18n.resolvedLanguage, { dateStyle: 'medium' });
 
   const confirmDelete = () => {
     if (doomed) {
-      deleteGroup(doomed.id)
+      deleteGroup(doomed.id);
     }
 
-    setDeleteId(null)
-  }
+    setDeleteId(null);
+  };
 
   return (
     <Frame
@@ -100,8 +99,8 @@ export const GroupsPage: React.FC = () => {
                     size="lg"
                     className="h-10 rounded-full px-6"
                     onClick={() => {
-                      selectGroup(g.id)
-                      void navigate(ROUTES.SETUP)
+                      selectGroup(g.id);
+                      void navigate(ROUTES.SETUP);
                     }}
                   >
                     {t('groups.choose')}
@@ -121,5 +120,5 @@ export const GroupsPage: React.FC = () => {
           ))}
       </ul>
     </Frame>
-  )
-}
+  );
+};

@@ -1,8 +1,8 @@
-import React, { type ReactNode } from 'react'
+import React, { type ReactNode } from 'react';
 
 interface SettingRowProps {
-  label: string
-  children: ReactNode
+  label: string;
+  children: ReactNode;
 }
 
 export const SettingRow: React.FC<SettingRowProps> = ({ label, children }) => {
@@ -12,5 +12,5 @@ export const SettingRow: React.FC<SettingRowProps> = ({ label, children }) => {
 
       {children}
     </div>
-  )
-}
+  );
+};

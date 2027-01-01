@@ -8,7 +8,7 @@ export const ROUTES = {
   WORDS: '/words',
   RULES: '/rules',
   SETTINGS: '/settings',
-} as const
+} as const;
 
 /** Path of the edit page for one group. */
-export const groupEditPath = (id: string) => `/groups/${id}`
+export const groupEditPath = (id: string) => `/groups/${id}`;

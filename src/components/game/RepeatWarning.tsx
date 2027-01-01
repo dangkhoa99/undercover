@@ -1,13 +1,12 @@
-import React from 'react'
-import { useTranslation } from 'react-i18next'
+import React from 'react';
 
-import { TriangleAlert } from 'lucide-react'
-
-import { cn } from '@/helpers/utils'
+import { cn } from '@/helpers/utils';
+import { TriangleAlert } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 /** Alert shown when the new word pair repeats a recent one. */
 export const RepeatWarning: React.FC = () => {
-  const { t } = useTranslation()
+  const { t } = useTranslation();
 
   return (
     <p
@@ -22,5 +21,5 @@ export const RepeatWarning: React.FC = () => {
 
       {t('play.cards.wordRepeated')}
     </p>
-  )
-}
+  );
+};

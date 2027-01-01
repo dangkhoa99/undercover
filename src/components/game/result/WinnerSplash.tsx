@@ -1,14 +1,13 @@
-import React, { type ReactNode } from 'react'
-import { useTranslation } from 'react-i18next'
+import React, { type ReactNode } from 'react';
 
-import { Ghost, Trophy, Users, VenetianMask } from 'lucide-react'
-import { motion } from 'motion/react'
-
-import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog'
-import { SPLASH_BG, SPLASH_TROPHY } from '@/const/gameUi'
-import { TEAM } from '@/const/phases'
-import type { Team } from '@/game/types'
-import { cn } from '@/helpers/utils'
+import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog';
+import { SPLASH_BG, SPLASH_TROPHY } from '@/const/gameUi';
+import { TEAM } from '@/const/phases';
+import type { Team } from '@/game/types';
+import { cn } from '@/helpers/utils';
+import { Ghost, Trophy, Users, VenetianMask } from 'lucide-react';
+import { motion } from 'motion/react';
+import { useTranslation } from 'react-i18next';
 
 const SPLASH_ICONS: Record<Team, ReactNode> = {
   [TEAM.CIVILIANS]: <Users aria-hidden className="size-20" />,
@@ -19,13 +18,13 @@ const SPLASH_ICONS: Record<Team, ReactNode> = {
     </>
   ),
   [TEAM.MR_WHITE]: <Ghost aria-hidden className="size-20" />,
-}
+};
 
 interface WinnerSplashProps {
-  winner: Team
-  title: string
-  open: boolean
-  onOpenChange: (open: boolean) => void
+  winner: Team;
+  title: string;
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
 }
 
 export const WinnerSplash: React.FC<WinnerSplashProps> = ({
@@ -34,7 +33,7 @@ export const WinnerSplash: React.FC<WinnerSplashProps> = ({
   open,
   onOpenChange,
 }) => {
-  const { t } = useTranslation()
+  const { t } = useTranslation();
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -74,5 +73,5 @@ export const WinnerSplash: React.FC<WinnerSplashProps> = ({
         </button>
       </DialogContent>
     </Dialog>
-  )
-}
+  );
+};

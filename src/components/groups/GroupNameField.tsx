@@ -1,18 +1,18 @@
-import React from 'react'
-import { useTranslation } from 'react-i18next'
+import React from 'react';
 
-import { Input } from '@/components/ui/input'
-import { INPUT_LIMIT } from '@/const/pages'
-import { cn } from '@/helpers/utils'
+import { Input } from '@/components/ui/input';
+import { INPUT_LIMIT } from '@/const/pages';
+import { cn } from '@/helpers/utils';
+import { useTranslation } from 'react-i18next';
 
 interface GroupNameFieldProps {
-  value: string
-  onChange: (value: string) => void
-  className?: string
+  value: string;
+  onChange: (value: string) => void;
+  className?: string;
 }
 
 export const GroupNameField: React.FC<GroupNameFieldProps> = ({ value, onChange, className }) => {
-  const { t } = useTranslation()
+  const { t } = useTranslation();
 
   return (
     <Input
@@ -25,5 +25,5 @@ export const GroupNameField: React.FC<GroupNameFieldProps> = ({ value, onChange,
       onChange={(e) => onChange(e.target.value)}
       className={cn('h-12 text-center text-2xl font-bold', className)}
     />
-  )
-}
+  );
+};

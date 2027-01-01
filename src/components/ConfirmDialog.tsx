@@ -1,24 +1,24 @@
-import React, { type ReactNode } from 'react'
-import { useTranslation } from 'react-i18next'
+import React, { type ReactNode } from 'react';
 
-import { Button } from '@/components/ui/button'
+import { Button } from '@/components/ui/button';
 import {
   Dialog,
   DialogContent,
   DialogDescription,
   DialogFooter,
   DialogTitle,
-} from '@/components/ui/dialog'
+} from '@/components/ui/dialog';
+import { useTranslation } from 'react-i18next';
 
 interface ConfirmDialogProps {
-  open: boolean
+  open: boolean;
   /** Cancel button, Escape and outside click. */
-  onCancel: () => void
-  onConfirm: () => void
-  title: ReactNode
+  onCancel: () => void;
+  onConfirm: () => void;
+  title: ReactNode;
   /** Warning about what the confirmed action throws away. */
-  description?: ReactNode
-  confirmLabel: string
+  description?: ReactNode;
+  confirmLabel: string;
 }
 
 /** Cancel / destructive-confirm dialog for actions that lose progress. */
@@ -30,15 +30,15 @@ export const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
   description,
   confirmLabel,
 }) => {
-  const { t } = useTranslation()
+  const { t } = useTranslation();
 
   const handleOpenChange = (next: boolean) => {
     if (next) {
-      return
+      return;
     }
 
-    onCancel()
-  }
+    onCancel();
+  };
 
   return (
     <Dialog open={open} onOpenChange={handleOpenChange}>
@@ -58,5 +58,5 @@ export const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
         </DialogFooter>
       </DialogContent>
     </Dialog>
-  )
-}
+  );
+};

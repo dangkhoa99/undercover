@@ -1,8 +1,9 @@
-import { mergeProps } from '@base-ui/react/merge-props'
-import { useRender } from '@base-ui/react/use-render'
-import { cva, type VariantProps } from 'class-variance-authority'
-import { cn } from 'cn'
-import React from 'react'
+import React from 'react';
+
+import { mergeProps } from '@base-ui/react/merge-props';
+import { useRender } from '@base-ui/react/use-render';
+import { cva, type VariantProps } from 'class-variance-authority';
+import { cn } from 'cn';
 
 const badgeVariants = cva(
   cn(
@@ -35,9 +36,9 @@ const badgeVariants = cva(
       variant: 'default',
     },
   },
-)
+);
 
-type BadgeProps = useRender.ComponentProps<'span'> & VariantProps<typeof badgeVariants>
+type BadgeProps = useRender.ComponentProps<'span'> & VariantProps<typeof badgeVariants>;
 
 const Badge: React.FC<BadgeProps> = ({ className, variant = 'default', render, ...props }) => {
   return useRender({
@@ -48,7 +49,7 @@ const Badge: React.FC<BadgeProps> = ({ className, variant = 'default', render, .
       slot: 'badge',
       variant,
     },
-  })
-}
+  });
+};
 
-export { Badge, badgeVariants }
+export { Badge, badgeVariants };

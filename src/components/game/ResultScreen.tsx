@@ -1,42 +1,41 @@
-import React, { useState } from 'react'
-import { useTranslation } from 'react-i18next'
-import { useNavigate } from 'react-router-dom'
+import React, { useState } from 'react';
 
-import { ArrowRight, House } from 'lucide-react'
-
-import { ScoreBoard } from '@/components/game/result/ScoreBoard'
-import { WinnerSplash } from '@/components/game/result/WinnerSplash'
-import { Screen } from '@/components/game/Screen'
-import { Button } from '@/components/ui/button'
-import { Card, CardContent } from '@/components/ui/card'
-import { ROUTES } from '@/const/routes'
-import type { GameState, Team } from '@/game/types'
-import type { Language } from '@/i18n'
-import { useGameStore } from '@/store/gameStore'
+import { ScoreBoard } from '@/components/game/result/ScoreBoard';
+import { WinnerSplash } from '@/components/game/result/WinnerSplash';
+import { Screen } from '@/components/game/Screen';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent } from '@/components/ui/card';
+import { ROUTES } from '@/const/routes';
+import type { GameState, Team } from '@/game/types';
+import type { Language } from '@/i18n';
+import { useGameStore } from '@/store/gameStore';
+import { ArrowRight, House } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
+import { useNavigate } from 'react-router-dom';
 
 interface ResultScreenContentProps {
-  game: GameState
-  winner: Team
+  game: GameState;
+  winner: Team;
 }
 
 const ResultScreenContent: React.FC<ResultScreenContentProps> = ({ game, winner }) => {
-  const { t, i18n } = useTranslation()
-  const navigate = useNavigate()
-  const group = useGameStore((s) => s.groups.find((g) => g.id === s.groupId))
-  const startGame = useGameStore((s) => s.startGame)
-  const endGame = useGameStore((s) => s.endGame)
-  const [splash, setSplash] = useState(true)
+  const { t, i18n } = useTranslation();
+  const navigate = useNavigate();
+  const group = useGameStore((s) => s.groups.find((g) => g.id === s.groupId));
+  const startGame = useGameStore((s) => s.startGame);
+  const endGame = useGameStore((s) => s.endGame);
+  const [splash, setSplash] = useState(true);
 
-  const title = t(`play.result.${winner}`)
+  const title = t(`play.result.${winner}`);
 
   const handleHome = () => {
-    endGame()
-    void navigate(ROUTES.HOME)
-  }
+    endGame();
+    void navigate(ROUTES.HOME);
+  };
 
   const handlePlayAgain = () => {
-    startGame(i18n.resolvedLanguage as Language)
-  }
+    startGame(i18n.resolvedLanguage as Language);
+  };
 
   return (
     <Screen
@@ -76,15 +75,15 @@ const ResultScreenContent: React.FC<ResultScreenContentProps> = ({ game, winner 
 
       <WinnerSplash winner={winner} title={title} open={splash} onOpenChange={setSplash} />
     </Screen>
-  )
-}
+  );
+};
 
 export const ResultScreen: React.FC = () => {
-  const game = useGameStore((s) => s.game)
+  const game = useGameStore((s) => s.game);
 
   if (!game?.winner) {
-    return null
+    return null;
   }
 
-  return <ResultScreenContent game={game} winner={game.winner} />
-}
+  return <ResultScreenContent game={game} winner={game.winner} />;
+};

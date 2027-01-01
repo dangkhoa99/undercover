@@ -10,14 +10,14 @@ export const PHASE = {
   /** Announces who was ousted; the game goes on. */
   ELIMINATION: 'elimination',
   FINISHED: 'finished',
-} as const
+} as const;
 
 /** Winning side. `MR_WHITE` means Mr. White guessed the civilian word. */
 export const TEAM = {
   CIVILIANS: 'civilians',
   INFILTRATORS: 'infiltrators',
   MR_WHITE: 'mrWhite',
-} as const
+} as const;
 
 export const ACTION = {
   /** Commit a card pick once the player has seen their word. */
@@ -28,4 +28,4 @@ export const ACTION = {
   ELIMINATE: 'ELIMINATE',
   SUBMIT_GUESS: 'SUBMIT_GUESS',
   NEXT_ROUND: 'NEXT_ROUND',
-} as const
+} as const;

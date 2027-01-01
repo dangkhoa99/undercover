@@ -1,14 +1,14 @@
-import React from 'react'
+import React from 'react';
 
-import { Avatar } from '@/components/game/Avatar'
-import { FaceDownCard } from '@/components/game/FaceDownCard'
-import type { Player } from '@/game/types'
-import { cn } from '@/helpers/utils'
+import { Avatar } from '@/components/game/Avatar';
+import { FaceDownCard } from '@/components/game/FaceDownCard';
+import type { Player } from '@/game/types';
+import { cn } from '@/helpers/utils';
 
 interface CardGridProps {
-  players: Player[]
-  onPick: (player: Player) => void
-  className?: string
+  players: Player[];
+  onPick: (player: Player) => void;
+  className?: string;
 }
 
 /** Grid of seats: revealed players show avatar and name, others a face-down card. */
@@ -36,5 +36,5 @@ export const CardGrid: React.FC<CardGridProps> = ({ players, onPick, className }
         </li>
       ))}
     </ul>
-  )
-}
+  );
+};

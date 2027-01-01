@@ -6,4 +6,4 @@ export const ROLE = {
   CIVILIAN: '000_CIVILIAN',
   UNDERCOVER: '100_UNDERCOVER',
   MR_WHITE: '200_MR_WHITE',
-} as const
+} as const;

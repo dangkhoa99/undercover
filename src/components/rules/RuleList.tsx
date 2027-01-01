@@ -1,27 +1,27 @@
-import React from 'react'
-import { useTranslation } from 'react-i18next'
+import React from 'react';
 
-import { RULE_BULLET } from '@/const/pages'
-import { cn } from '@/helpers/utils'
+import { RULE_BULLET } from '@/const/pages';
+import { cn } from '@/helpers/utils';
+import { useTranslation } from 'react-i18next';
 
 interface RuleItem {
   /** i18n key of the text. */
-  key: string
+  key: string;
   /** Optional lead-in label (role name) shown before the text. */
-  label?: string
+  label?: string;
   /** Colour class for the label. */
-  labelClass?: string
+  labelClass?: string;
 }
 
 interface RuleListProps {
-  items: RuleItem[]
+  items: RuleItem[];
   /** Numbered steps instead of bullets. */
-  ordered?: boolean
+  ordered?: boolean;
 }
 
 /** Bulleted or numbered list of translated rule lines. */
 export const RuleList: React.FC<RuleListProps> = ({ items, ordered = false }) => {
-  const { t } = useTranslation()
+  const { t } = useTranslation();
 
   return (
     <ul className="flex flex-col gap-2 text-sm text-muted-foreground">
@@ -40,5 +40,5 @@ export const RuleList: React.FC<RuleListProps> = ({ items, ordered = false }) =>
         </li>
       ))}
     </ul>
-  )
-}
+  );
+};

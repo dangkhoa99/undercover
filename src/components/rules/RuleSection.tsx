@@ -1,10 +1,10 @@
-import React from 'react'
+import React from 'react';
 
-import { Card, CardContent } from '@/components/ui/card'
+import { Card, CardContent } from '@/components/ui/card';
 
 interface RuleSectionProps {
-  title: string
-  children: React.ReactNode
+  title: string;
+  children: React.ReactNode;
 }
 
 /** Titled glass card holding one block of the rules. */
@@ -17,5 +17,5 @@ export const RuleSection: React.FC<RuleSectionProps> = ({ title, children }) => 
         {children}
       </CardContent>
     </Card>
-  )
-}
+  );
+};

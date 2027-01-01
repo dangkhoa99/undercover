@@ -1,5 +1,4 @@
-import React from 'react'
-import { useTranslation } from 'react-i18next'
+import React from 'react';
 
 import {
   Select,
@@ -7,12 +6,13 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from '@/components/ui/select'
-import { type Language } from '@/i18n'
-import { LANGUAGE_LABELS, SUPPORTED_LANGUAGES } from '@/const/languages'
+} from '@/components/ui/select';
+import { LANGUAGE_LABELS, SUPPORTED_LANGUAGES } from '@/const/languages';
+import { type Language } from '@/i18n';
+import { useTranslation } from 'react-i18next';
 
 export const LanguageSwitcher: React.FC = () => {
-  const { t, i18n } = useTranslation()
+  const { t, i18n } = useTranslation();
 
   return (
     <Select
@@ -32,5 +32,5 @@ export const LanguageSwitcher: React.FC = () => {
         ))}
       </SelectContent>
     </Select>
-  )
-}
+  );
+};
