@@ -11,11 +11,8 @@ ignorePatterns = [
   "src/components/ui/**",
 
   "src/pages/**",
-  "src/components/AppLogo.tsx",
   "src/components/game/**",
   "src/components/groups/**",
-  "src/components/rules/**",
-  "src/components/settings/**",
   "src/components/setup/**",
   "src/components/words/**",
 ]

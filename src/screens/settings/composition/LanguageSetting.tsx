@@ -1,8 +1,8 @@
 import React from 'react';
 
 import { LanguageSwitcher } from '@/components/language-switcher';
-import { SettingRow } from '@/components/settings/SettingRow';
 import { useTranslation } from 'react-i18next';
+import { SettingRow } from './SettingRow';
 
 export const LanguageSetting: React.FC = () => {
   const { t } = useTranslation();

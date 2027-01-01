@@ -2,17 +2,17 @@ import React from 'react';
 
 import { IconButton } from '@/components/icon-button';
 import { AppRoutes } from '@/constants';
+import { useGo } from '@/hooks';
 import { Settings } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import { useNavigate } from 'react-router-dom';
 
-/** Header shortcut to the settings page. */
+/** Header shortcut to the settings screen. */
 export const Root: React.FC = () => {
   const { t } = useTranslation();
-  const navigate = useNavigate();
+  const go = useGo();
 
   const handleOpen = () => {
-    Promise.resolve(navigate(AppRoutes.SETTINGS)).catch(reportError);
+    go({ to: AppRoutes.SETTINGS });
   };
 
   return (

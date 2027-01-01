@@ -1,6 +1,5 @@
 import React from 'react';
 
-import { SettingRow } from '@/components/settings/SettingRow';
 import {
   Select,
   SelectContent,
@@ -11,12 +10,16 @@ import {
 import { Themes, type TTheme } from '@/constants';
 import { useSettingsStore } from '@/stores';
 import { useTranslation } from 'react-i18next';
+import { SettingRow } from './SettingRow';
 
 export const ThemeSetting: React.FC = () => {
   const { t } = useTranslation();
-
-  const theme = useSettingsStore((s) => s.theme);
-  const setTheme = useSettingsStore((s) => s.setTheme);
+  const theme = useSettingsStore((state) => {
+    return state.theme;
+  });
+  const setTheme = useSettingsStore((state) => {
+    return state.setTheme;
+  });
 
   const labels: Record<TTheme, string> = {
     [Themes.DARK]: t('settings.theme.dark'),
@@ -37,11 +40,13 @@ export const ThemeSetting: React.FC = () => {
         </SelectTrigger>
 
         <SelectContent>
-          {Themes.values().map((value) => (
-            <SelectItem key={value} value={value}>
-              {labels[value]}
-            </SelectItem>
-          ))}
+          {Themes.values().map((value) => {
+            return (
+              <SelectItem key={value} value={value}>
+                {labels[value]}
+              </SelectItem>
+            );
+          })}
         </SelectContent>
       </Select>
     </SettingRow>

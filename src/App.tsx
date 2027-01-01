@@ -6,12 +6,12 @@ import { AppRoutes } from '@/constants';
 import { useTheme } from '@/hooks';
 import { GroupEditPage } from '@/pages/GroupEditPage';
 import { GroupsPage } from '@/pages/GroupsPage';
-import { HomePage } from '@/pages/HomePage';
 import { PlayPage } from '@/pages/PlayPage';
-import { RulesPage } from '@/pages/RulesPage';
-import { SettingsPage } from '@/pages/SettingsPage';
 import { SetupPage } from '@/pages/SetupPage';
 import { WordsPage } from '@/pages/WordsPage';
+import { HomeScreen } from '@/screens/home';
+import { RulesScreen } from '@/screens/rules';
+import { SettingsScreen } from '@/screens/settings';
 import { useGameStore } from '@/stores';
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
 
@@ -24,7 +24,7 @@ const Screens: React.FC = () => {
 
       <ScreenTransition path={location.pathname}>
         <Routes location={location}>
-          <Route path={AppRoutes.HOME} element={<HomePage />} />
+          <Route path={AppRoutes.HOME} element={<HomeScreen />} />
 
           <Route path={AppRoutes.SETUP} element={<SetupPage />} />
 
@@ -36,9 +36,9 @@ const Screens: React.FC = () => {
 
           <Route path={AppRoutes.WORDS} element={<WordsPage />} />
 
-          <Route path={AppRoutes.SETTINGS} element={<SettingsPage />} />
+          <Route path={AppRoutes.SETTINGS} element={<SettingsScreen />} />
 
-          <Route path={AppRoutes.RULES} element={<RulesPage />} />
+          <Route path={AppRoutes.RULES} element={<RulesScreen />} />
         </Routes>
       </ScreenTransition>
     </>

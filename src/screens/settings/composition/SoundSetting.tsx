@@ -1,16 +1,23 @@
 import React from 'react';
 
-import { SettingRow } from '@/components/settings/SettingRow';
 import { Button } from '@/components/ui/button';
 import { useSettingsStore } from '@/stores';
 import { Volume2, VolumeX } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import { SettingRow } from './SettingRow';
 
 export const SoundSetting: React.FC = () => {
   const { t } = useTranslation();
+  const sound = useSettingsStore((state) => {
+    return state.sound;
+  });
+  const setSound = useSettingsStore((state) => {
+    return state.setSound;
+  });
 
-  const sound = useSettingsStore((s) => s.sound);
-  const setSound = useSettingsStore((s) => s.setSound);
+  const handleToggle = () => {
+    setSound({ isOn: !sound });
+  };
 
   return (
     <SettingRow label={t('settings.sound')}>
@@ -19,7 +26,7 @@ export const SoundSetting: React.FC = () => {
         size="lg"
         aria-pressed={sound}
         aria-label={t('settings.sound')}
-        onClick={() => setSound({ isOn: !sound })}
+        onClick={handleToggle}
       >
         {sound ? <Volume2 aria-hidden="true" /> : <VolumeX aria-hidden="true" />}
 
