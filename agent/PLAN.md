@@ -104,7 +104,7 @@ Quyết định: làm (1) hoàn chỉnh trước; viết game engine là **reduc
 - shadcn/ui (preset `nova`) trên **Base UI** (`components.json`, `style: base-nova`). Thêm component bằng `bunx --bun shadcn@latest add <name>`. Code component nằm trong `src/components/ui/` (của mình, sửa tự do). Giao diện luôn dark (`class="dark"` ở `index.html`); màu vai (`civilian`, `undercover`, `mrwhite`) là token riêng trong `src/index.css`.
 - Zustand (state). Lưu ván đang chơi, từ đã dùng, bộ từ tùy chỉnh bằng **IndexedDB** (`idb-keyval` qua `persist` + custom async storage) để F5 không mất ván. Riêng ngôn ngữ giữ ở localStorage vì i18next cần đọc đồng bộ lúc khởi động.
 - react-i18next + language detector (EN/VI, lưu `undercover:lang`).
-- react-router-dom, Vitest (test engine), oxlint, Prettier (+ plugin sắp xếp class Tailwind).
+- react-router-dom; test, lint, format và kiểm tra kiểu đều dùng công cụ của Bun.
 
 ### D. Dữ liệu từ khóa
 
@@ -128,26 +128,11 @@ Quyết định: làm (1) hoàn chỉnh trước; viết game engine là **reduc
 
 ## 4. Cấu trúc thư mục
 
-```
-src/
-  game/        engine thuần TS (không import React) + *.test.ts   [Phase 1]
-  data/words/  en.json, vi.json                                    [Phase 3]
-  store/       Zustand store bọc engine                            [Phase 2]
-  pages/       HomePage, Setup, Play, Rules...
-  components/  UI dùng chung; setup/, groups/, game/ (+ result/), ui/ (shadcn)
-  i18n/        index.ts + locales/{en,vi}.json
-agent/         PLAN.md + quy tắc cho agent (rules/*.md), nằm ngoài src
-```
+Xem mục 14 và [rules/structure.md](rules/structure.md).
 
 ## 5. Lệnh
 
-```
-bun dev          # chạy local
-bun run build    # tsc -b + vite build
-bun run test     # vitest
-bun run lint     # oxlint
-bun run format   # prettier --write
-```
+Xem bảng Scripts trong [README.md](../README.md).
 
 ### Quyết định trong engine (Phase 1)
 
@@ -160,7 +145,7 @@ bun run format   # prettier --write
 - Người nói đầu mỗi vòng được chọn ngẫu nhiên trong số người còn sống; sau đó theo thứ tự chỗ ngồi.
 - Nhóm (`src/game/groups.ts`, lưu IndexedDB cùng store, store version 5): nhóm = số thứ tự tự đặt (tên mặc định "Nhóm Mới N", đổi tên được) + màu + danh sách tên + điểm cộng dồn theo thành viên + ngày chơi cuối. Ván đầu của bàn mới (chưa chọn nhóm) kết thúc thì tự tạo nhóm và chọn luôn; mọi ván kết thúc đều cộng điểm vào nhóm (`applyGameResult`, khớp tên không phân biệt hoa/thường). Trang `/groups` (danh sách, chọn, xóa, tạo) và `/groups/:id` (đổi tên, màu, thêm/xóa/đổi thứ tự thành viên, "Lưu lại thay đổi" mới ghi). Trang thiết lập hiện thẻ nhóm đã chọn (nút X bỏ chọn) và đặt số người = số thành viên. Ván có nhóm: mỗi ván bốc ngẫu nhiên thứ tự thành viên (`pickQueue`); hộp thoại gọi tên người kế tiếp ("Hãy chọn một lá bài" + OK), họ chọn thẻ là vào thẳng màn xem từ, không nhập tên. Thiếu tên trong hàng đợi thì nhập tay và tên mới tự thêm vào nhóm.
 - Màn kết thúc: hộp thoại chúc mừng (cúp + biểu tượng phe thắng + dải tiêu đề), chạm để vào bảng điểm: hàng người còn sống nền xanh, người bị loại có tâm ngắm, thanh điểm theo tổng cộng dồn, huy hiệu "+điểm ván này", nút Trang chủ / Chơi lại.
-- Lịch sử từ: mỗi nhóm giữ danh sách cặp từ đã chơi (`Group.usedWords`, khóa `ngôn ngữ:id`); bàn chưa có nhóm dùng `usedWords` chung và khi tự tạo nhóm thì nhóm kế thừa danh sách đó. Thẻ nhóm hiện "đã dùng / còn lại" theo ngôn ngữ đang chọn. Chỉ khi mọi cặp đã dùng hết (lịch sử xóa và bốc lại) ván được đánh dấu `wordRepeated`, và màn chọn thẻ hiện cảnh báo cho tới khi người đầu tiên chọn xong. Nút "Đổi từ khác" (có hộp xác nhận) ở màn chọn thẻ bắt đầu ván mới với từ mới; cặp cũ vẫn tính là đã dùng.
+- Lịch sử từ: mỗi nhóm giữ danh sách cặp từ đã chơi (`Group.usedWords`, khóa `ngôn ngữ:id`); bàn chưa có nhóm dùng `usedWords` chung và khi tự tạo nhóm thì nhóm kế thừa danh sách đó. Thẻ nhóm hiện "đã dùng / còn lại" theo ngôn ngữ đang chọn. Chỉ khi mọi cặp đã dùng hết (lịch sử xóa và bốc lại) ván được đánh dấu `wordRepeated`, và màn chọn thẻ hiện cảnh báo cho tới khi người đầu tiên chọn xong. Nút "Đổi từ khác" (có hộp xác nhận) ở màn chọn thẻ bắt đầu ván mới với từ mới; cặp bị bỏ không tính là đã dùng (từ chỉ tính khi ván kết thúc), chỉ tránh bốc lại ngay ở lần kế tiếp.
 - Bố cục: `Frame` (header ghim, vùng giữa cuộn bằng `ScrollArea`, footer ghim) dùng cho mọi màn game, thiết lập, danh sách nhóm, sửa nhóm. Nút Quay lại trên header màn game hỏi xác nhận rồi kết thúc ván (`ConfirmDialog`). Huy hiệu thứ tự nói lớn (36px) đặt đè lên viền avatar. Sửa nhóm: kéo thả bằng `@dnd-kit` (tay nắm trước avatar), `motion` cho hiệu ứng thêm/xóa dòng; thêm người chơi dùng `PlayerDialog` + `NameInput` như lúc chọn thẻ. Mọi `Input` tắt autofill/spellcheck/autocorrect mặc định.
 - Giao diện "liquid glass": nền `app-bg` (2 vệt pastel: hồng `#e8a3a3` góc trên trái, xanh xám `#a9b8e0` góc dưới phải, trên nền `#17141b`) + các utility `glass`, `glass-heavy` (dialog, menu), `glass-prominent` (nút chính), `glass-inset` (ô nhập) trong `src/index.css`. `Button`/`Card`/`Dialog`/`Select`/`Input` đã dùng sẵn; nút tròn dùng `GlassButton` (motion), nhấn thì phóng to như iOS. Mọi màn dùng `AppHeader` (kể cả trang chủ), chọn ngôn ngữ bằng shadcn `Select`. Chuyển trang kiểu iOS (push trượt từ phải, pop trượt ra, trang dưới parallax -28% + phủ tối) ở `AnimatedRoutes`; hướng suy từ độ sâu route nên mọi cách quay lại đều ra hiệu ứng "back".
 - Từ khóa (Phase 3): 120 cặp mỗi ngôn ngữ, 10 chủ đề × 12 (chủ đề chỉ là nhãn, không lọc). Cặp tự thêm lưu theo ngôn ngữ trong store (`customWords`), thêm/xóa ở trang `/words` (`WordsPage`), được gộp vào kho từ khi bốc. Chống lặp dùng lịch sử từ của nhóm như trên.
@@ -233,7 +218,7 @@ bun run format   # prettier --write
 
 ## 14. Cấu trúc lại source theo bộ quy ước chung với avalon (2027-01-01)
 
-Mục này thay cho các quy ước code ở mục 4, 8, 10 và 12. Chủ đã duyệt: giữ nguyên luật chơi, chữ và giao diện; đổi toàn bộ source theo `agent/rules/` dùng chung với `avalon-game`; chấp nhận mất dữ liệu đã lưu miễn là app không hỏng.
+Mục này thay cho các quy ước code ở mục 8, 10 và 12; tên file và component ở các mục 1 đến 12 là tên cũ, trước khi cấu trúc lại. Chủ đã duyệt: giữ nguyên luật chơi, chữ và giao diện; đổi toàn bộ source theo `agent/rules/` dùng chung với `avalon-game`; chấp nhận mất dữ liệu đã lưu miễn là app không hỏng.
 
 ### Cấu trúc đích
 
@@ -263,8 +248,8 @@ src/
 | Bước | Việc | Xong khi |
 | --- | --- | --- |
 | 1 ✅ | Nâng mọi dependency lên bản mới nhất; `bun test`, `bun lint`, `bun fmt`, `bun check` thay Vitest, oxlint, Prettier, tsc; hook commit; CI chạy `bun run verify` | `verify` đạt |
-| 2 | Kịch bản chơi thử và mốc của bản cũ; test DOM khóa hành vi hiện tại | Test đạt trên code cũ |
-| 3 | `constants`, `game`, `stores` mới | Test luật đạt, giá trị mong đợi lấy từ mục 1 |
-| 4 | Chuyển mọi nơi dùng sang lớp mới, xóa `const/`, `store/` và file `game/` cũ | Không còn import cũ |
-| 5 | Từng màn sang `screens/`, phần chung sang `components/<tên>/`; `play` cuối cùng | Mỗi màn một commit |
+| 2 ✅ | Kịch bản chơi thử và mốc của bản cũ; test DOM khóa hành vi hiện tại | Test đạt trên code cũ |
+| 3 ✅ | `constants`, `game`, `stores` mới | Test luật đạt, giá trị mong đợi lấy từ mục 1 |
+| 4 ✅ | Chuyển mọi nơi dùng sang lớp mới, xóa `const/`, `store/` và file `game/` cũ | Không còn import cũ |
+| 5 ✅ | Từng màn sang `screens/`, phần chung sang `components/<tên>/`; `play` cuối cùng | Mỗi màn một commit |
 | 6 | Chơi lại toàn bộ kịch bản, so với bản cũ, mở PR vào `main` | Mọi kịch bản đạt |
