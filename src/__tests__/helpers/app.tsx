@@ -4,6 +4,7 @@ import { useGameStore } from '@/store/gameStore';
 import { useSettingsStore } from '@/store/settingsStore';
 import { render } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { reloadStorage } from './seed';
 
 export const resetApp = async () => {
   await i18n.changeLanguage('en');
@@ -18,4 +19,11 @@ export const openApp = (opts: { path: string }) => {
   render(<App />);
 
   return { user };
+};
+
+/** A browser reload: same address, everything read back from storage. */
+export const reloadApp = async () => {
+  await reloadStorage();
+
+  return openApp({ path: window.location.pathname });
 };
