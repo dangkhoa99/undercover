@@ -1,0 +1,12 @@
+[lint]
+config = ".configs/linters/oxlint.config.ts"
+# components/ui is kept as `shadcn add` writes it.
+ignorePatterns = [
+  "**/*.d.ts",
+  "dist/**",
+  "dev-dist/**",
+  "public/**",
+  "agent/local/**",
+  "agent/design/**",
+  "src/components/ui/**",
+]

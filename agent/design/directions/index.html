@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="vi" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Undercover: ba hướng hình ảnh</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --page: #161618;
+        --text: #eeedeb;
+        --dim: #b9b7bb;
+        --line: #515056;
+      }
+      [data-theme='light'] {
+        color-scheme: light;
+        --page: #fafafa;
+        --text: #1c1b1f;
+        --dim: #56545b;
+        --line: #b3b1b8;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+      body {
+        background: var(--page);
+        color: var(--text);
+        font:
+          16px/1.5 system-ui,
+          sans-serif;
+        padding: 20px 24px 56px;
+      }
+      h1 {
+        font-size: 24px;
+      }
+      h2 {
+        font-size: 20px;
+        line-height: 1.3;
+        margin-bottom: 10px;
+      }
+      .wide-text {
+        max-width: 78ch;
+      }
+      form {
+        position: sticky;
+        top: 0;
+        z-index: 1;
+        background: var(--page);
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0 24px;
+        padding: 4px 0;
+        border-bottom: 1px solid var(--line);
+        margin: 12px 0 20px;
+      }
+      fieldset {
+        border: 0;
+        padding: 0;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+      legend {
+        float: left;
+        padding: 10px 6px 10px 0;
+        color: var(--dim);
+      }
+      label {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        min-height: 44px;
+        padding: 0 7px;
+      }
+      main {
+        display: flex;
+        gap: 32px;
+        align-items: flex-start;
+        overflow-x: auto;
+        padding-bottom: 12px;
+        --w: 390px;
+        --h: 844px;
+        --zoom: 1;
+      }
+      main.small {
+        --w: 360px;
+        --h: 640px;
+      }
+      main.desk {
+        --w: 1280px;
+        --h: 800px;
+        --zoom: 0.72;
+        flex-direction: column;
+      }
+      article {
+        flex: none;
+        width: 390px;
+      }
+      .desk article {
+        width: calc(1280px * 0.72);
+      }
+      .frame {
+        width: calc(var(--w) * var(--zoom));
+        height: calc(var(--h) * var(--zoom));
+      }
+      iframe {
+        display: block;
+        border: 0;
+        width: var(--w);
+        height: var(--h);
+        transform: scale(var(--zoom));
+        transform-origin: 0 0;
+      }
+      dl {
+        margin-top: 14px;
+        max-width: 78ch;
+      }
+      dt {
+        font-weight: 700;
+        margin-top: 8px;
+      }
+      dd {
+        margin: 0;
+        color: var(--dim);
+      }
+      section {
+        margin-top: 32px;
+      }
+      section ul {
+        padding-left: 20px;
+      }
+      section li {
+        margin-top: 6px;
+      }
+      a {
+        color: inherit;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Undercover: ba hướng hình ảnh</h1>
+    <p class="wide-text">
+      Bấm được ngay trong từng máy: Ván mới, chọn thẻ, nhập tên, giữ để xem từ, mô tả, loại người,
+      kết quả. Thanh dưới đây đổi cả ba máy cùng lúc.
+    </p>
+    <form>
+      <fieldset>
+        <legend>Màn</legend>
+        <label><input type="radio" name="screen" value="home" checked />Trang chủ</label>
+        <label><input type="radio" name="screen" value="cards" />Chọn thẻ</label>
+        <label><input type="radio" name="screen" value="name" />Nhập tên</label>
+        <label><input type="radio" name="screen" value="word" />Từ bí mật</label>
+        <label><input type="radio" name="screen" value="white" />Mũ trắng</label>
+        <label><input type="radio" name="screen" value="describe" />Mô tả</label>
+        <label><input type="radio" name="screen" value="vote" />Loại người</label>
+        <label><input type="radio" name="screen" value="out" />Bị loại</label>
+        <label><input type="radio" name="screen" value="result" />Kết quả</label>
+      </fieldset>
+      <fieldset>
+        <legend>Người chơi</legend>
+        <label><input type="radio" name="n" value="5" checked />5</label>
+        <label><input type="radio" name="n" value="20" />20</label>
+      </fieldset>
+      <fieldset>
+        <legend>Nền</legend>
+        <label><input type="radio" name="theme" value="dark" checked />Tối</label>
+        <label><input type="radio" name="theme" value="light" />Sáng</label>
+      </fieldset>
+      <fieldset>
+        <legend>Chữ</legend>
+        <label><input type="radio" name="lang" value="vi" checked />Tiếng Việt</label>
+        <label><input type="radio" name="lang" value="en" />English</label>
+      </fieldset>
+      <fieldset>
+        <legend>Cỡ máy</legend>
+        <label><input type="radio" name="size" value="" checked />390 x 844</label>
+        <label><input type="radio" name="size" value="small" />360 x 640</label>
+        <label><input type="radio" name="size" value="desk" />Máy tính 1280 x 800</label>
+      </fieldset>
+    </form>
+    <main>
+      <article>
+        <h2>A. Tấm kính đội mũ</h2>
+        <div class="frame"><iframe data-file="a-glass.html" title="Hướng A"></iframe></div>
+        <dl>
+          <dt>Ý tưởng</dt>
+          <dd>
+            Giữ liquid glass, nhưng cho nó nghĩa: kính mờ là bí mật, kính trong là công khai. Cả app
+            chỉ có một chiếc mũ, mũ nằm trên tấm kính nào thì lượt ở đó.
+          </dd>
+          <dt>Giải quyết</dt>
+          <dd>
+            Ghế chỉ còn số lượt, hết màu dễ nhầm với vai. Ánh sáng nền xanh là nói, cam là loại
+            người. Tên, đồng hồ, số kẻ xâm nhập và điểm đều to hơn.
+          </dd>
+          <dt>Công làm</dt>
+          <dd>Thấp nhất. Dùng lại font và các lớp kính đang có, thêm một hình mũ.</dd>
+          <dt>Rủi ro</dt>
+          <dd>
+            Vẫn là kiểu kính nhiều app khác có, nên ít được nhớ tới nhất. Kính mờ vẽ nặng trên máy
+            yếu.
+          </dd>
+        </dl>
+      </article>
+      <article>
+        <h2>B. Giá treo mũ</h2>
+        <div class="frame"><iframe data-file="b-hat-rack.html" title="Hướng B"></iframe></div>
+        <dl>
+          <dt>Ý tưởng</dt>
+          <dd>
+            Mỗi người là một chiếc mũ trên giá: nón lá, mũ cao bồi, mũ đầu bếp... Từ bí mật nằm dưới
+            mũ, giữ nút thì mũ nhấc lên. Ai bị loại thì mũ rơi, lộ mặt nạ hoặc mũ trắng.
+          </dd>
+          <dt>Giải quyết</dt>
+          <dd>
+            20 người là 20 dáng mũ, nhận ra không cần màu. Cả màn đổi màu theo việc: tím là nói, đỏ
+            cam là loại người, nhìn từ đầu bàn kia cũng biết. Bàn ít người thì mũ to ra, không còn
+            nửa màn trống.
+          </dd>
+          <dt>Công làm</dt>
+          <dd>
+            Cao nhất ở phần vẽ: 20 mũ cần vẽ kỹ lại, hai font mới, gần như mọi màn đổi kiểu. Chuyển
+            động thì đơn giản, chỉ nhấc và rơi.
+          </dd>
+          <dt>Rủi ro</dt>
+          <dd>
+            Màu mạnh, có người sẽ thấy trẻ con. Với 20 người, mũ nhỏ và phải cuộn trên máy thấp.
+            Không chiếc mũ nào được màu trắng trước khi lộ vai.
+          </dd>
+        </dl>
+      </article>
+      <article>
+        <h2>C. Đôi mắt sau mặt nạ</h2>
+        <div class="frame"><iframe data-file="c-eyes.html" title="Hướng C"></iframe></div>
+        <dl>
+          <dt>Ý tưởng</dt>
+          <dd>
+            Phần trên màn hình là chiếc mặt nạ, hai mắt diễn lại ván chơi: hai con ngươi là số giây,
+            nhắm khi có người xem từ, lườm khi loại người, cười khi thắng.
+          </dd>
+          <dt>Giải quyết</dt>
+          <dd>
+            Tên là chữ rất to, xếp thành hàng, dễ đọc nhất từ xa. Không có avatar nên không có màu
+            gây hiểu lầm. Mắt nhắm nhắc cả bàn đừng nhìn.
+          </dd>
+          <dt>Công làm</dt>
+          <dd>Vừa. Ít hình vẽ, nhưng đôi mắt cần làm chuyển động kỹ mới có hồn.</dd>
+          <dt>Rủi ro</dt>
+          <dd>
+            Đôi mắt chiếm khoảng 15% chiều cao, 20 người phải cuộn nhiều hơn. Mô tả và loại người
+            cùng nền xanh, chỉ khác mắt và khối tên, nên phân biệt từ xa kém B.
+          </dd>
+        </dl>
+      </article>
+    </main>
+    <section class="wide-text">
+      <h2>Ba bước đổi, đề xuất cho cả ba hướng</h2>
+      <p>
+        Luật chơi giữ nguyên. Không thích bước nào thì bỏ bước đó, hướng hình ảnh vẫn dùng được.
+      </p>
+      <ul>
+        <li>
+          <b>Giữ để xem từ.</b> Hiện nay từ nằm giữa màn cho tới khi bấm OK. Ở đây từ cỡ 20 px, gần
+          ngón tay, thả tay là che. Phải xem một lần thì OK mới bấm được.
+        </li>
+        <li>
+          <b>Chọn người rồi bấm "Loại An" ở dưới.</b> Thay hộp hỏi lại. Vẫn là hai lần chạm, và đổi
+          người chỉ cần chạm người khác.
+        </li>
+        <li><b>Phe thắng nằm ngay trên bảng điểm.</b> Bỏ màn chúc mừng phải chạm để qua.</li>
+      </ul>
+      <p>Riêng hướng B đổi chữ "lá bài" thành "mũ".</p>
+    </section>
+    <section class="wide-text">
+      <h2>Nên chọn: B</h2>
+      <p>
+        B là hướng duy nhất mà chiếc mũ vừa là hình nhận diện vừa làm việc trong ván: cho biết ai là
+        ai, giấu từ, và báo người bị loại. Nó cũng khớp với tên vai "Mũ trắng" đang có. Đổi lại là
+        công vẽ 20 chiếc mũ. Nếu muốn ra mắt nhanh, chọn A. Có thể lấy đồng hồ trong mắt của C cho
+        bất kỳ hướng nào.
+      </p>
+    </section>
+    <section class="wide-text">
+      <h2>Ghi chú</h2>
+      <ul>
+        <li>
+          Bản vẽ bỏ qua màn Thiết lập. Nút Luật chơi, Cài đặt và Đổi từ khác chưa dẫn tới đâu.
+        </li>
+        <li>
+          Font đều có dấu tiếng Việt và giấy phép OFL 1.1: Geist (A), Dela Gothic One và Be Vietnam
+          Pro (B), Big Shoulders và Be Vietnam Pro (C). Xem
+          <a href="fonts/LICENSES.txt">giấy phép</a>.
+        </li>
+        <li>Mọi hình đều tự vẽ.</li>
+      </ul>
+    </section>
+    <script>
+      const form = document.querySelector('form');
+      const frames = [...document.querySelectorAll('iframe')];
+
+      const update = () => {
+        const { screen, n, theme, lang, size } = Object.fromEntries(new FormData(form));
+        document.documentElement.dataset.theme = theme;
+        document.querySelector('main').className = size;
+        const view = screen === 'white' ? 'word&who=white' : screen;
+        for (const frame of frames) {
+          // A new query value every time: the same hash twice would not redraw after clicks inside.
+          frame.src = `${frame.dataset.file}#n=${n}&theme=${theme}&lang=${lang}&at=${Date.now()}&screen=${view}`;
+        }
+      };
+
+      form.addEventListener('change', update);
+      update();
+    </script>
+  </body>
+</html>

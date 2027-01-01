@@ -1,82 +1,70 @@
 # Code style
 
-## Components
+Lint (`bun run lint`, preset `@venizia/dev-configs`) enforces the rules marked **(lint)**. Fix the code, never disable a rule.
 
-- Components are **const arrow components typed with `React.FC`**. **Every** function (components, hooks, helpers, engine/store functions, tests) is a `const` arrow function; `function` declarations are banned (`func-style: expression` in oxlint). Define a const before its first use.
+## Work order
 
-  ```tsx
-  export const ScoreRow: React.FC<ScoreRowProps> = ({ player, total }) => {
-    return <li>{player.name}</li>
-  }
-  ```
+- **Simple first.** The simplest design and the least code that is correct. No option, wrapper or state for a need nobody has yet.
+- **Delete first, then write.** In every file you touch, remove what nothing needs: an unused option, a wrapper that only forwards, a state that can be computed, a second copy, a comment that repeats the code.
+- Reuse before writing. One job is written one way: same role, same shape.
 
-- Use `import React from 'react'` (plus any hooks) so `React.FC` resolves. Props get an `interface <Name>Props`.
-- Keep named exports (`export const Name: React.FC<…>`); the project does not use default exports for components (route/App entry files excepted).
-- **No non-null assertions** (`!`): lint-enforced (`typescript/no-non-null-assertion`). Narrow with an early return, a guard, or a typed lookup instead.
-- `React.memo`: write a plain component first, then wrap it at the end of the file. Keep the inner name meaningful (`<Name>View`), export the memoised one under the public name, add a custom equality function only when needed:
+## Functions
 
-  ```tsx
-  const ScoreRowView: React.FC<ScoreRowProps> = (props) => { … }
-
-  export const ScoreRow = React.memo(ScoreRowView)
-  // or React.memo(ScoreRowView, areEqual)
-  ```
-
-- Split a component when it re-renders for reasons that do not concern all of its JSX: move fast-changing state (timers, inputs, drag) into the smallest child, and use `React.memo` for list rows and other children that receive stable props.
-
-## Import blocks
-
-Three blocks, separated by one blank line, in this order:
-
-1. React-related (`react`, `react-dom`, `react-router-dom`, `react-i18next`)
-2. Third-party libraries (`motion/react`, `lucide-react`, `zustand`, `@dnd-kit/*`, …)
-3. In-repo modules (`@/…`, `./…`), and `import type` of repo modules
-
-```tsx
-import React, { useState } from 'react'
-import { useTranslation } from 'react-i18next'
-
-import { motion } from 'motion/react'
-
-import { ROLE } from '@/const/roles'
-import { useGameStore } from '@/store/gameStore'
-```
-
-## Flow and readability
-
-- **Early return**: handle guards and error cases first and return; avoid nested `else`.
-- Logic always sits inside **braces**: `if`/`else`/`for`/`while` bodies and every `switch` `case` (`curly: all` in oxlint). Prefer a `Record` lookup over `switch`; never leave a brace-less one-liner body.
-- Separate logical blocks with a blank line: hooks, derived values, handlers, effects, return.
-- Separate big sections of a long file with a divider comment of exactly 50 dashes:
+- Arrow functions only, always with a block body and an explicit `return` **(lint)**.
 
   ```ts
-  // --------------------------------------------------
+  const names = players.map((player) => {
+    return player.name;
+  });
   ```
 
-- Blank lines between sibling JSX blocks (header, list, footer, dialogs) for readability.
-- Every `useEffect` **returns a cleanup function**, even when there is nothing to clean (`return () => {}`).
+- **One options object**, named `opts`, also for a single parameter: `findPlayer({ playerId })`. Exceptions: a type guard takes its value, and callbacks follow the library that calls them.
+- An exported function is a **static method** of a class named for what it is: `WinRules.getWinner({ ... })`. Hooks, components and stores stay plain exports.
+- A name opens with its verb: `get`, `build`, `resolve`, `to`. `is` and `has` return a boolean, `assert` throws and returns nothing.
+- Early return; at most 3 levels of nesting. Always braces **(lint)**.
+- The head of a loop holds a name, never a call **(lint)**.
+
+## Classes
+
+- No `Utility`, `utils` or `util`, neither as a class nor as a file or folder. Name the thing: `Shuffle`, `WinRules`.
+- A class of static functions has a singular noun; a list of values has a plural one. A member does not repeat the class name: `Shuffle.run`, not `Shuffle.runShuffle`.
+
+## Values
+
+- A fixed set of strings is a class that extends `ConstClass` from `@/common`, never a union of strings or an enum. Keys and new values are `UPPER_CASE`:
+
+  ```ts
+  export class Teams extends ConstClass {
+    static readonly CIVILIANS = 'CIVILIANS';
+    static readonly INFILTRATORS = 'INFILTRATORS';
+  }
+
+  export type TTeam = TConstValue<typeof Teams>;
+  ```
+
+  `Teams.values()` lists them, `Teams.isValid(value)` checks a value from outside (storage, a library).
+- Every number except `0`, `1` and `-1` **(lint)** and every string with a meaning is a `static readonly` of the class that owns it.
+- Lookups use a `Record`, not an `if` or `switch` chain.
+
+## Types
+
+- `interface` starts with `I`, `type` with `T` **(lint)**: `IPlayer`, `TTeam`.
+- No cast (`as X`) and no `!` in product code **(lint)**. Fix the type, or check the value. `as const` and `satisfies` are fine.
+- Derive a type from its source (`typeof`, `ReturnType`) instead of writing a copy.
+- Names are never abbreviated. Acronyms are upper case inside a name (`baseURL`); `Id` stays `Id`.
+
+## Errors and async
+
+- `throw ApplicationError.getError({ message })`, never `new Error` **(lint)**. The message reads `[where] what happened | what to do`.
+- A caught error is handled or passed on, never swallowed **(lint)**.
+- `await` stands alone on its line **(lint)**. Independent calls run together with `Promise.all`.
+- No `async` or `await` inside a hook callback **(lint)**: chain `.then` and `.catch`, and cancel in the cleanup.
+- No floating promise and no `void` in front of one **(lint)**.
 
 ## Comments
 
-- Remove comments that restate the code. Keep only the important ones: why a decision was taken, a non-obvious constraint, a gotcha, or a public contract (short JSDoc on exported helpers and hooks).
+- English. One to three lines, for a lasting fact the code cannot show: a constraint, an outside contract, a gotcha. No history, no issue numbers.
 
-## Tailwind classes
+## Imports
 
-- Do not pile every class into one string. Group them with `cn()` by concern (layout, spacing, typography, color, state), one argument per concern, and conditional parts as separate arguments.
-
-  ```tsx
-  className={cn(
-    'flex items-center gap-3',
-    'rounded-lg px-3 py-2',
-    'text-sm font-semibold',
-    alive ? 'bg-alive/25' : 'bg-black/30',
-    className,
-  )}
-  ```
-
-## Magic values
-
-- Enforced by oxlint `no-magic-numbers` (allowed: 0, 1, -1, 2; off in `src/const`, tests and `src/data`).
-- String unions are never typed by hand. Declare a const object in `src/const/` (`TITLE_CASE` keys, `as const`) and derive the type: `type Phase = (typeof PHASE)[keyof typeof PHASE]`. Code uses the const (`PHASE.VOTE`), never the literal `'vote'`.
-- No magic numbers or magic strings in logic or JSX. Name them in `src/const/` (see `structure.md`): durations, sizes, limits, storage keys, routes, ids, class lookups.
-- Tailwind scale classes are fine; repeated pixel values, timings, thresholds, storage keys and paths are not.
+`bun run fmt` sorts them: `react`, a blank line, then `@/…`, packages, relative paths. Types use `import { type X }` **(lint)**.

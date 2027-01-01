@@ -1,0 +1,763 @@
+<!doctype html>
+<html lang="vi" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>Undercover C</title>
+    <link rel="stylesheet" href="kit.css" />
+    <style>
+      :root {
+        --text: 'Be Vietnam Pro', sans-serif;
+        --show: 'Big Shoulders', sans-serif;
+        --bg: #1b2178;
+        --mask: #0f1350;
+        --face: #323bb5;
+        --block: #2b33a3;
+        --fg: #f6f5ff;
+        --dim: #c3c7f5;
+        --ball: #fffdf4;
+        --iris: #ffd44d;
+        --ink: #0b0e3a;
+        --main: #ffd44d;
+        --on-main: #0b0e3a;
+        --danger: #ff9d8a;
+        --on-danger: #3a0a04;
+        --ring: #fff;
+      }
+      [data-theme='light'] {
+        --bg: #dfe4ff;
+        --mask: #2a33b0;
+        --face: #2a33b0;
+        --block: #c3ccff;
+        --fg: #10154f;
+        --dim: #3d4488;
+        --main: #10154f;
+        --on-main: #fff;
+        --danger: #a82a14;
+        --on-danger: #fff;
+        --ring: #10154f;
+      }
+      h1,
+      h2,
+      .round,
+      .btn,
+      .show,
+      .counts b {
+        font-family: var(--show);
+        font-weight: 800;
+      }
+      h1 {
+        font-size: 30px;
+        line-height: 1.05;
+      }
+      .btn {
+        font-size: 24px;
+        background: var(--block);
+        border-radius: 8px;
+      }
+      .ib,
+      .pill {
+        border-radius: 8px;
+      }
+      .pill {
+        min-height: 48px;
+        padding: 0 10px;
+        font-weight: 700;
+      }
+      .btn.main,
+      .btn.hold {
+        background: var(--main);
+        color: var(--on-main);
+      }
+      .btn.danger {
+        background: var(--danger);
+        color: var(--on-danger);
+      }
+      .btn:disabled {
+        background: none;
+        color: var(--dim);
+        box-shadow: inset 0 0 0 2px var(--block);
+      }
+
+      /* The upper part of every screen is the mask. Its eyes show the state of the game. */
+      .mask {
+        margin: 0 -12px;
+        padding: 6px 20px 18px;
+        background: var(--mask);
+        border-radius: 0 0 50% 50% / 0 0 44px 44px;
+        display: flex;
+        justify-content: center;
+        gap: 7%;
+      }
+      .top {
+        margin: -8px -12px -10px;
+        padding: 8px 12px 0;
+        background: var(--mask);
+        color: #f6f5ff;
+      }
+      .eye {
+        position: relative;
+        width: 41%;
+        max-width: 190px;
+        aspect-ratio: 1.55;
+        border-radius: 50%;
+        background: var(--ball);
+        overflow: hidden;
+        flex: none;
+      }
+      .iris {
+        position: absolute;
+        inset: 0;
+        margin: auto;
+        height: 86%;
+        aspect-ratio: 1;
+        border-radius: 50%;
+        background: var(--iris);
+        display: grid;
+        place-items: center;
+        transition: transform 0.25s ease-out;
+        transform: translate(calc(var(--look-x, 0) * 24%), calc(var(--look-y, 0) * 16%));
+        container-type: size;
+      }
+      .pupil {
+        width: 78%;
+        height: 78%;
+        border-radius: 50%;
+        background: var(--ink);
+        color: #fff;
+        display: grid;
+        place-items: center;
+        font: 800 62cqh/1 var(--show);
+      }
+      .lid {
+        position: absolute;
+        inset: -2px;
+        background: color-mix(in srgb, var(--mask) 72%, #8d95ff);
+        transform-origin: top;
+        transform: scaleY(var(--shut, 0));
+        transition: transform 1s linear;
+      }
+      .late .iris {
+        background: #ff8d78;
+      }
+      /* The lids come down with the clock and never cover the digits completely. */
+      .s-describe .lid {
+        --shut: calc(var(--gone, 0) * 0.2);
+      }
+      .s-vote .lid {
+        inset: -60% -30% 10%;
+        transform: translateY(-46%) rotate(13deg);
+        transition: none;
+      }
+      .s-vote .eye:last-child .lid {
+        transform: translateY(-46%) rotate(-13deg);
+      }
+      .s-vote .eye {
+        --look-y: 0.9;
+      }
+      .shut .eye {
+        background: color-mix(in srgb, var(--mask) 72%, #8d95ff);
+      }
+      .shut .eye::after {
+        content: '';
+        position: absolute;
+        inset: -46% 0 42%;
+        border-radius: 50%;
+        border: 7px solid var(--ball);
+        border-color: transparent transparent var(--ball);
+      }
+      .shut .iris,
+      .shut .lid {
+        display: none;
+      }
+      .glad .eye {
+        background: none;
+      }
+      .glad .eye::after {
+        content: '';
+        position: absolute;
+        inset: 12% 4% -90%;
+        border-radius: 50%;
+        border: 13px solid var(--iris);
+      }
+      .glad .iris,
+      .glad .lid {
+        display: none;
+      }
+      .dead .iris {
+        background: none;
+      }
+      .dead .pupil {
+        background: none;
+        color: var(--ink);
+        font-size: 120cqh;
+        line-height: 0.5;
+        align-content: center;
+        padding-bottom: 18cqh;
+      }
+
+      .s-home .top {
+        justify-content: space-between;
+        position: relative;
+        z-index: 2;
+        background: none;
+      }
+      .s-home .body {
+        overflow: visible;
+        justify-content: flex-end;
+        gap: 10px;
+      }
+      .face {
+        flex: 1;
+        min-height: 0;
+        margin: -66px -12px 0;
+        background: var(--face);
+        border-radius: 0 0 50% 50% / 0 0 110px 110px;
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 5%;
+        padding-top: 120px;
+      }
+      .face .brim {
+        position: absolute;
+        width: 150%;
+        left: -25%;
+        top: -60px;
+        height: min(230px, 29vh);
+        border-radius: 0 0 50% 50%;
+        background: var(--ink);
+      }
+      .face .eye {
+        width: 43%;
+        max-width: none;
+        aspect-ratio: 1.35;
+      }
+      .face .lid {
+        animation: blink 5s infinite;
+      }
+      @keyframes blink {
+        0%,
+        94%,
+        100% {
+          transform: scaleY(0);
+        }
+        97% {
+          transform: scaleY(1);
+        }
+      }
+      .s-home h1 {
+        font-size: min(19.6vw, 104px);
+        line-height: 0.95;
+        text-align: center;
+        letter-spacing: -0.01em;
+        font-weight: 900;
+      }
+
+      .lids {
+        flex: 1;
+        display: grid;
+        gap: 8px;
+        align-content: center;
+      }
+      .few .lids {
+        grid-auto-rows: minmax(56px, 1fr);
+        max-height: 560px;
+        margin-block: auto;
+      }
+      .many .lids {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        grid-auto-rows: minmax(68px, 1fr);
+      }
+      .lidcard {
+        width: 100%;
+        height: 100%;
+        border-radius: 8px;
+        background: var(--block);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 6px 18px;
+        font-size: 38px;
+        container-type: inline-size;
+      }
+      .lidcard svg {
+        width: 74px;
+        height: 30px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 6;
+        stroke-linecap: round;
+      }
+      .many .lidcard {
+        flex-direction: column;
+        justify-content: center;
+        gap: 0;
+        padding: 4px;
+        font-size: 27px;
+      }
+      .many .lidcard svg {
+        width: 44px;
+        height: 18px;
+      }
+      .lidcard:disabled {
+        background: none;
+        box-shadow: inset 0 0 0 2px var(--block);
+      }
+      .lidcard .nm {
+        font-size: min(34px, calc(100cqi / (var(--ch) * 0.5)));
+        text-align: left;
+      }
+      h2.ask {
+        font-size: 28px;
+        text-align: center;
+        margin-top: 8px;
+      }
+
+      .s-name .body,
+      .s-word .body {
+        justify-content: flex-end;
+      }
+      .s-name .body {
+        text-align: center;
+        gap: 12px;
+      }
+      .s-name h2 {
+        font-size: 30px;
+      }
+      input {
+        width: 100%;
+        min-height: 64px;
+        border: 0;
+        border-bottom: 4px solid var(--fg);
+        border-radius: 8px 8px 0 0;
+        background: var(--block);
+        text-align: center;
+        font-size: 22px;
+        font-weight: 700;
+        padding: 0 12px;
+      }
+      .s-word .hero .mask {
+        margin-top: -18px;
+        padding-top: 20px;
+      }
+      .who .nm {
+        font: 800 min(64px, calc((100vw - 32px) / (var(--len) * 0.48))) / 1.1 var(--show);
+        margin-top: 12px;
+      }
+      .who {
+        text-align: center;
+      }
+      /* One eye of the mask opens under the thumb: a slit wide enough for one reader. */
+      .slit {
+        min-height: 124px;
+        border-radius: 50%;
+        background: var(--block);
+        display: grid;
+        place-content: center;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+        padding: 12px 34px;
+      }
+      .slit .s-cap {
+        color: var(--dim);
+      }
+      .slit::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: color-mix(in srgb, var(--mask) 72%, #8d95ff);
+        transform-origin: top;
+        transition: transform 0.18s ease-out;
+      }
+      .holding .slit::after {
+        transform: scaleY(0);
+      }
+
+      .s-describe .hero,
+      .s-vote .hero {
+        display: grid;
+        gap: 8px;
+      }
+      .now {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 12px;
+        align-items: center;
+      }
+      .now > div {
+        container-type: inline-size;
+      }
+      .now .nm {
+        font: 800 min(54px, calc(100cqi / (var(--ch) * 0.5))) / 1.05 var(--show);
+        min-height: 57px;
+        align-content: center;
+      }
+      .now .btn {
+        padding: 0 22px;
+      }
+      .lines {
+        flex: 1;
+        display: grid;
+        gap: 2px 16px;
+        align-content: center;
+      }
+      .few .lines {
+        grid-auto-rows: minmax(36px, 1fr);
+        max-height: 370px;
+        margin-block: auto;
+      }
+      .many .lines {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-auto-rows: minmax(44px, 1fr);
+      }
+      .line {
+        display: grid;
+        grid-template-columns: 1.5em minmax(0, 1fr) auto;
+        align-items: center;
+        gap: 6px;
+        padding: 0 10px;
+        border-radius: 8px;
+        font-size: 30px;
+      }
+      .line .show {
+        color: var(--dim);
+      }
+      .line .cell {
+        container-type: inline-size;
+      }
+      .line .nm {
+        font: 700 min(34px, calc(100cqi / (var(--len) * 0.48))) / 1.1 var(--show);
+      }
+      .many .line {
+        font-size: 22px;
+        padding: 0 6px;
+      }
+      .many .line .nm {
+        line-height: 1.02;
+        font-size: min(24px, calc(100cqi / (var(--ch) * 0.5)));
+      }
+      .line.on {
+        background: var(--main);
+        color: var(--on-main);
+      }
+      .line.on .show {
+        color: inherit;
+      }
+      .line.out .nm,
+      .gone .nm {
+        text-decoration: line-through;
+        text-decoration-thickness: 2px;
+      }
+      .line small {
+        font-size: 15px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .many .line.out {
+        grid-column: 1 / -1;
+      }
+
+      .blocks {
+        flex: 1;
+        display: grid;
+        gap: 8px;
+        align-content: center;
+      }
+      .few .blocks {
+        grid-auto-rows: minmax(56px, 1fr);
+        max-height: 460px;
+        margin-block: auto;
+      }
+      .many .blocks {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-auto-rows: minmax(50px, 1fr);
+      }
+      .block {
+        width: 100%;
+        height: 100%;
+        border-radius: 8px;
+        background: var(--block);
+        padding: 2px 16px;
+        container-type: inline-size;
+        display: grid;
+        align-content: center;
+        text-align: left;
+      }
+      .block .nm {
+        font: 800 min(44px, calc(100cqi / (var(--len) * 0.49))) / 1.1 var(--show);
+      }
+      .many .block {
+        padding: 2px 10px;
+      }
+      .many .block .nm {
+        line-height: 1.02;
+        font-size: min(28px, calc(100cqi / (var(--ch) * 0.5)));
+      }
+      .block[aria-pressed='true'] {
+        background: var(--danger);
+        color: var(--on-danger);
+      }
+      .gone {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-height: 48px;
+        padding: 0 10px;
+      }
+      .gone .nm {
+        flex: 1;
+        font: 700 24px/1.05 var(--show);
+      }
+
+      .s-out .hero .mask,
+      .s-result .hero .mask {
+        margin-top: -18px;
+        padding: 26px 20px 24px;
+      }
+      .s-out .body {
+        justify-content: center;
+        text-align: center;
+        gap: 12px;
+      }
+      .s-out .body .glyph {
+        width: min(150px, 20vh);
+        height: min(150px, 20vh);
+        margin: 0 auto;
+      }
+      .s-out h1 {
+        font-size: 40px;
+      }
+      .s-out .nm {
+        font: 800 min(60px, calc((100vw - 32px) / (var(--len) * 0.48))) / 1.1 var(--show);
+      }
+      .s-result .mask .eye {
+        aspect-ratio: 2.3;
+        width: 34%;
+      }
+      .s-result .hero {
+        text-align: center;
+      }
+      .s-result h1 {
+        font-size: min(46px, 11.4vw);
+        margin: 10px 0 8px;
+      }
+      .words {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+      .words b {
+        display: block;
+        font: 800 30px/1.05 var(--show);
+        overflow-wrap: anywhere;
+      }
+      .rows {
+        display: grid;
+        gap: 2px;
+      }
+      .row {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr) auto;
+        align-items: center;
+        gap: 12px;
+        min-height: 64px;
+        padding: 6px 8px;
+        border-bottom: 2px solid var(--block);
+      }
+      .row .glyph {
+        width: 32px;
+        height: 32px;
+      }
+      .row .nm {
+        font: 800 27px/1.05 var(--show);
+      }
+      .row small {
+        font-size: 15px;
+        line-height: 1.2;
+      }
+      .sum {
+        font: 800 38px/0.95 var(--show);
+        text-align: right;
+      }
+      .sum small {
+        display: block;
+        font-family: var(--text);
+        font-weight: 700;
+      }
+      @media (max-height: 700px) {
+        .s-describe .eye,
+        .s-vote .eye,
+        .s-name .eye,
+        .s-cards .eye {
+          width: 30%;
+        }
+        .now .nm {
+          min-height: 42px;
+          font-size: min(40px, calc(100cqi / (var(--ch) * 0.5)));
+        }
+        .few .blocks {
+          grid-auto-rows: minmax(48px, 1fr);
+        }
+        .few .line .nm {
+          font-size: min(27px, calc(100cqi / (var(--len) * 0.48)));
+        }
+      }
+      .many .mask .eye {
+        width: 29%;
+      }
+      @media (min-width: 800px) {
+        .top,
+        .mask {
+          margin-left: 0;
+          margin-right: 0;
+        }
+        .top {
+          border-radius: 20px 20px 0 0;
+          margin-bottom: -20px;
+        }
+        .mask .eye,
+        .many .mask .eye {
+          width: 41%;
+        }
+        .face {
+          margin: 0;
+          border-radius: 20px 20px 50% 50% / 20px 20px 110px 110px;
+        }
+        .few .lines,
+        .few .blocks {
+          grid-auto-rows: minmax(56px, 1fr);
+          max-height: 680px;
+        }
+        .few .line {
+          font-size: 60px;
+        }
+        .few .line .nm,
+        .few .block .nm {
+          font-size: min(76px, calc(100cqi / (var(--len) * 0.49)));
+        }
+        .s-home h1 {
+          font-size: 104px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <script src="kit.js"></script>
+    <script>
+      (() => {
+        const eyes = (first = '', second = '', attrs = ['', '']) => {
+          return [first, second]
+            .map((mark, index) => {
+              return `<span class="eye"><span class="iris"><span class="pupil num" ${attrs[index]}>${mark}</span></span><span class="lid"></span></span>`;
+            })
+            .join('');
+        };
+        const mask = (kind, inner = eyes()) => {
+          return `<div class="mask ${kind}" aria-hidden="true">${inner}</div>`;
+        };
+        const LID =
+          '<svg viewBox="0 0 74 30" aria-hidden="true"><path d="M5 6q32 24 64 0M18 17l-5 8M37 21v7M56 17l5 8"/></svg>';
+
+        // On the home screen the eyes follow the finger.
+        addEventListener('pointermove', (event) => {
+          const x = (event.clientX / innerWidth) * 2 - 1;
+          const y = (event.clientY / innerHeight) * 2 - 1;
+          for (const eye of document.querySelectorAll('.face .eye')) {
+            eye.style.setProperty('--look-x', x.toFixed(2));
+            eye.style.setProperty('--look-y', y.toFixed(2));
+          }
+        });
+
+        window.DIRECTION = {
+          home: (c) => {
+            return `<header class="top"><button class="pill" data-lang="">${c.t('language')}</button><button class="ib" aria-label="${c.t('settings')}">${c.icon('gear')}</button></header>
+            <main class="body"><div class="face" aria-hidden="true">${eyes()}<span class="brim"></span></div><h1>${c.t('title')}</h1>${[
+              'resume:describe:main',
+              'play:cards:',
+              'rules::',
+            ]
+              .map((item) => {
+                const [key, screen, kind] = item.split(':');
+
+                return `<div class="acts" style="grid-area:auto">${c.btn(c.t(key), screen ? `data-go="${screen}"` : '', kind)}</div>`;
+              })
+              .join('')}</main>`;
+          },
+          cards: (c) => {
+            return `${c.top(c.t('player', { n: 2 }))}<section class="hero">${c.n > 8 ? '' : mask('shut')}<h2 class="ask">${c.t('pick')}</h2></section>
+            <main class="body"><ol class="lids">${c.players
+              .map((player, seat) => {
+                return seat === 0
+                  ? `<li><button class="lidcard show" disabled>${c.name(player)}</button></li>`
+                  : `<li><button class="lidcard show num" data-go="name" aria-label="${c.t('card', { n: seat + 1 })}"><span>${seat + 1}</span>${LID}</button></li>`;
+              })
+              .join('')}</ol></main>
+            <footer class="acts">${c.btn(c.t('change'), '')}</footer>`;
+          },
+          name: (c) => {
+            return `${c.top(c.t('card', { n: 2 }))}<section class="hero">${mask('shut')}</section>
+            <main class="body"><h2>${c.t('enter')}</h2><p class="hint">${c.t('alone')}</p>
+            <input aria-label="${c.t('placeholder')}" value="${c.players[1].name}" maxlength="20" autocomplete="off" spellcheck="false" /></main>
+            <footer class="acts">${c.btn(c.t('get'), 'data-go="word"', 'main')}</footer>`;
+          },
+          word: (c) => {
+            return `<header class="hero who">${mask('shut')}${c.name(c.players[1], 'h1')}<p class="hint">${c.t('alone')}</p></header>
+            <main class="body"><div class="slit" aria-live="polite">${c.secret()}</div></main>${c.holdActs()}`;
+          },
+          describe: (c) => {
+            return `${c.top(c.t('describe'))}
+            <section class="hero">${mask('', eyes('', '', ['data-time="0"', 'data-time="1"']))}<span class="sr" role="timer" data-time="all"></span>${c.facts()}
+            <div class="now"><div><span class="cap">${c.t('speaking')}</span>${c.name(c.speaking)}</div><button class="btn" data-next><span>${c.t('next')}</span></button></div></section>
+            <main class="body"><p class="hint">${c.t('rule')}</p><ol class="lines">${c.alive
+              .map((player, index) => {
+                const isOn = player === c.speaking;
+
+                return `<li class="line ${isOn ? 'on' : ''}" ${isOn ? 'aria-current="true"' : ''}><span class="show num">${index + 1}</span><div class="cell">${c.name(player)}</div></li>`;
+              })
+              .join('')}${c.out
+              .map((player) => {
+                return `<li class="line out"><span></span><div class="cell">${c.name(player)}</div><small>${c.glyph(player.role)}${c.t(player.role)}</small></li>`;
+              })
+              .join('')}</ol></main>
+            <footer class="acts">${c.btn(c.t('toVote'), 'data-go="vote"', 'main')}</footer>`;
+          },
+          vote: (c) => {
+            return `${c.top(c.t('vote'))}<section class="hero">${mask('')}${c.facts()}</section>
+            <main class="body"><p class="hint">${c.t('voteHint')}</p><ul class="blocks">${c.alive
+              .map((player) => {
+                return `<li><button class="block" data-pick="${player.seat}" aria-pressed="${player === c.picked}">${c.name(player)}</button></li>`;
+              })
+              .join('')}</ul>${c.out
+              .map((player) => {
+                return `<p class="gone">${c.glyph(player.role)}${c.name(player)}<span>${c.t(player.role)}</span></p>`;
+              })
+              .join('')}</main>${c.voteActs()}`;
+          },
+          out: (c) => {
+            const player = c.picked ?? c.players[2];
+            const role = player.role;
+
+            return `<section class="hero">${mask('dead', eyes('×', '×'))}</section><main class="body">${c.glyph(role)}<h1>${c.t(`out${role[0].toUpperCase()}${role.slice(1)}`)}</h1>${c.name(player, 'p')}</main>
+            <footer class="acts">${c.btn(c.t('ok'), 'data-go="result"', 'main')}</footer>`;
+          },
+          result: (c) => {
+            return `<section class="hero">${mask('glad')}<h1>${c.t('win')}</h1><div class="words"><p><span class="cap">${c.t('civilianWord')}</span><b>${c.t('wordA')}</b></p><p><span class="cap">${c.t('undercoverWord')}</span><b>${c.t('wordB')}</b></p></div></section>
+            <main class="body"><ol class="rows">${c
+              .results()
+              .map((player) => {
+                return `<li class="row">${c.glyph(player.role)}<div>${c.name(player)}<small>${c.t(player.role)}${player.round ? `, ${c.t('outRound', { n: player.round })}` : ''}</small></div><p class="sum num">${player.total}<small>${player.gain ? `+${player.gain}` : c.t('points')}</small></p></li>`;
+              })
+              .join('')}</ol></main>
+            <footer class="acts">${c.btn(c.t('home'), 'data-go="home"')}${c.btn(c.t('replay'), 'data-go="cards"', 'main')}</footer>`;
+          },
+        };
+      })();
+    </script>
+  </body>
+</html>

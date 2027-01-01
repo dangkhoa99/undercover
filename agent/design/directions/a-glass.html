@@ -1,0 +1,675 @@
+<!doctype html>
+<html lang="vi" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>Undercover A</title>
+    <link rel="stylesheet" href="kit.css" />
+    <style>
+      :root {
+        --text: 'Geist', sans-serif;
+        --page: #1b1b1f;
+        --fg: #f7f5f2;
+        --dim: #dcd9e0;
+        --ring: #ffe9b8;
+        --glow: #80561f;
+        --g1: rgb(255 255 255 / 0.12);
+        --g2: rgb(255 255 255 / 0.05);
+        --rim: rgb(255 255 255 / 0.16);
+        --rim-top: rgb(255 255 255 / 0.38);
+        --drop: rgb(0 0 0 / 0.3);
+        --main: linear-gradient(135deg, #fffdf9, #d9d5d0);
+        --on-main: #1d1b21;
+        --danger: #ffb294;
+        --on-danger: #33120a;
+        --civilian: #a5ecd7;
+        --undercover: #ffc0cb;
+        --mrwhite: #eef2f7;
+        --fog: rgb(255 255 255 / 0.16);
+        --track: rgb(255 255 255 / 0.18);
+      }
+      [data-theme='light'] {
+        --page: #f0eef1;
+        --fg: #1d1b21;
+        --dim: #55515c;
+        --ring: #1d1b21;
+        --glow: #f0c27e;
+        --g1: rgb(255 255 255 / 0.86);
+        --g2: rgb(255 255 255 / 0.56);
+        --rim: rgb(29 27 33 / 0.14);
+        --rim-top: #fff;
+        --drop: rgb(29 27 33 / 0.12);
+        --main: linear-gradient(135deg, #3b3841, #1d1b21);
+        --on-main: #fff;
+        --danger: #a3311a;
+        --on-danger: #fff;
+        --civilian: #12624f;
+        --undercover: #a32743;
+        --mrwhite: #3d4a5c;
+        --fog: rgb(29 27 33 / 0.1);
+        --track: rgb(29 27 33 / 0.15);
+      }
+      /* The light tells the phase from across the table: blue to talk, orange to vote. */
+      .s-describe {
+        --glow: #3a51ab;
+      }
+      .s-vote,
+      .s-out {
+        --glow: #9a3a15;
+      }
+      [data-theme='light'] .s-describe {
+        --glow: #9db2f2;
+      }
+      [data-theme='light'] .s-vote,
+      [data-theme='light'] .s-out {
+        --glow: #f5a27e;
+      }
+      body {
+        background:
+          radial-gradient(
+            120% 52% at 50% 0%,
+            color-mix(in oklab, var(--glow) 62%, transparent),
+            transparent
+          ),
+          var(--page);
+      }
+      .glass,
+      .btn,
+      .ib,
+      .pill {
+        background: linear-gradient(135deg, var(--g1), var(--g2));
+        box-shadow:
+          inset 0 0 0 1px var(--rim),
+          inset 0 1px 0 var(--rim-top),
+          0 4px 16px var(--drop);
+      }
+      .ib,
+      .btn,
+      .pill {
+        border-radius: 99px;
+      }
+      .pill {
+        min-height: 48px;
+        padding: 0 18px;
+        font-weight: 600;
+      }
+      .btn.main {
+        background: var(--main);
+        color: var(--on-main);
+      }
+      .btn.danger {
+        background: var(--danger);
+        color: var(--on-danger);
+      }
+      .btn:disabled {
+        background: none;
+        color: var(--dim);
+        box-shadow: inset 0 0 0 1px var(--rim);
+      }
+      .btn:active:not(:disabled),
+      .tile:active {
+        transform: scale(0.97);
+      }
+
+      /* One hat in the whole app. It sits on the pane of whoever has the turn. */
+      .onehat {
+        display: block;
+        filter: drop-shadow(0 6px 10px var(--drop));
+      }
+      .pane {
+        border-radius: 28px;
+        padding: 16px;
+        position: relative;
+      }
+
+      .s-home {
+        --hat-w: min(64vw, 34vh, 270px);
+      }
+      .s-home .top {
+        justify-content: flex-end;
+      }
+      .s-home .body {
+        justify-content: center;
+        overflow: hidden;
+        padding: 4px 12px 24px;
+      }
+      .s-home .onehat {
+        width: var(--hat-w);
+        margin: 0 auto calc(var(--hat-w) * -0.12);
+        position: relative;
+        z-index: 1;
+        flex: none;
+      }
+      .s-home .pane {
+        display: grid;
+        gap: 10px;
+        padding: 26px 18px 18px;
+        text-align: center;
+      }
+      .s-home .mask {
+        width: calc(var(--hat-w) * 0.62);
+        margin: 0 auto;
+        display: block;
+      }
+      .s-home h1 {
+        font-size: 46px;
+        letter-spacing: -0.03em;
+        margin-bottom: 8px;
+      }
+      .s-home .quiet {
+        background: none;
+        box-shadow: none;
+      }
+
+      .grid {
+        flex: 1;
+        display: grid;
+        gap: 10px;
+        align-content: center;
+      }
+      .few .grid {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        grid-auto-rows: minmax(88px, 1fr);
+        max-height: 330px;
+        margin-block: auto;
+      }
+      .few .grid > * {
+        grid-column: span 2;
+      }
+      .few .grid > :nth-child(4):nth-last-child(2) {
+        grid-column: 2 / span 2;
+      }
+      .many .grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        grid-auto-rows: minmax(84px, 1fr);
+        gap: 8px;
+      }
+      .few.s-cards .grid {
+        max-height: 410px;
+      }
+      .card {
+        width: 100%;
+        height: 100%;
+        border-radius: 20px;
+        font-size: 34px;
+        font-weight: 700;
+        position: relative;
+        overflow: hidden;
+        container-type: inline-size;
+        display: grid;
+        place-items: center;
+        background:
+          repeating-linear-gradient(115deg, var(--fog) 0 2px, transparent 2px 7px),
+          linear-gradient(135deg, var(--g1), var(--g2));
+      }
+      .card:disabled {
+        background: none;
+        box-shadow: inset 0 0 0 1px var(--rim);
+        font-weight: 600;
+      }
+      .card .nm {
+        font-size: min(22px, calc((100cqi - 12px) / (var(--ch) * 0.62)));
+      }
+      h2.ask {
+        text-align: center;
+      }
+
+      .s-name .body,
+      .s-word .body {
+        justify-content: flex-end;
+      }
+      .s-name .pane,
+      .peek {
+        display: grid;
+        gap: 12px;
+        text-align: center;
+        margin-top: 96px;
+      }
+      .s-name .onehat,
+      .s-word .onehat {
+        width: 230px;
+        position: absolute;
+        left: calc(50% - 115px);
+        top: -86px;
+        z-index: 1;
+      }
+      .s-name .pane {
+        padding-top: 34px;
+      }
+      input {
+        width: 100%;
+        min-height: 56px;
+        border-radius: 99px;
+        text-align: center;
+        font-size: 20px;
+        border: 1px solid var(--dim);
+        background: var(--fog);
+        padding: 0 16px;
+      }
+      .who .nm {
+        font-size: min(56px, calc((100vw - 32px) / (var(--len) * 0.6)));
+        font-weight: 700;
+        letter-spacing: -0.02em;
+      }
+      .peek {
+        border-radius: 28px;
+        min-height: 128px;
+        place-content: center;
+        position: relative;
+        padding: 30px 16px 16px;
+      }
+      .peek::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        background:
+          repeating-linear-gradient(115deg, var(--fog) 0 2px, transparent 2px 7px), var(--fog);
+        transition: opacity 0.18s;
+      }
+      .holding .peek::after {
+        opacity: 0;
+      }
+
+      .s-describe .pane {
+        margin-top: 44px;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 4px 12px;
+        align-items: center;
+        padding-top: 20px;
+      }
+      .s-describe .onehat {
+        width: 124px;
+        position: absolute;
+        left: 12px;
+        top: -46px;
+      }
+      .now {
+        container-type: inline-size;
+      }
+      .now .nm {
+        font-size: min(38px, calc(100cqi / (var(--ch) * 0.64)));
+        font-weight: 700;
+        min-height: 44px;
+        align-content: center;
+      }
+      .clock {
+        font-size: 60px;
+        line-height: 1;
+        font-weight: 700;
+        letter-spacing: -0.03em;
+      }
+      .late .clock {
+        color: var(--danger);
+      }
+      .bar {
+        height: 8px;
+        border-radius: 8px;
+        background: var(--track);
+        overflow: hidden;
+      }
+      .bar::after {
+        content: '';
+        display: block;
+        height: 100%;
+        background: var(--fg);
+        transform-origin: left;
+        transform: scaleX(calc(1 - var(--gone, 0)));
+        transition: transform 1s linear;
+      }
+      .pane .btn {
+        min-height: 48px;
+        padding: 0 22px;
+        flex: none;
+      }
+
+      .seat {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+        text-align: center;
+        container-type: inline-size;
+        border-radius: 20px;
+      }
+      .seat > b {
+        width: 52px;
+        height: 52px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        font-size: 24px;
+      }
+      .many .seat > b {
+        width: 40px;
+        height: 40px;
+        font-size: 19px;
+      }
+      .seat.on > b {
+        background: var(--main);
+        color: var(--on-main);
+      }
+      .seat .nm {
+        width: 100%;
+        font-weight: 600;
+        font-size: clamp(13px, calc(100cqi / (var(--ch) * 0.6)), 20px);
+      }
+      .many .seat .nm {
+        font-size: clamp(12px, calc(100cqi / (var(--ch) * 0.64)), 17px);
+      }
+      .seat.out > b {
+        background: none;
+        box-shadow: none;
+      }
+      .seat.out .glyph {
+        width: 34px;
+        height: 34px;
+      }
+      .seat.out .nm {
+        text-decoration: line-through;
+        color: var(--dim);
+      }
+      .seat small {
+        font-size: 14px;
+        line-height: 1.1;
+      }
+
+      .tiles {
+        flex: 1;
+        display: grid;
+        gap: 10px;
+        align-content: center;
+      }
+      .few .tiles {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-auto-rows: minmax(76px, 1fr);
+        max-height: 350px;
+        margin-block: auto;
+      }
+      .many .tiles {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-auto-rows: minmax(54px, 1fr);
+        gap: 8px;
+      }
+      .tile {
+        border-radius: 22px;
+        padding: 6px 8px;
+        width: 100%;
+        height: 100%;
+        container-type: inline-size;
+        display: grid;
+        align-content: center;
+        text-align: center;
+        font-weight: 700;
+      }
+      .tile .nm {
+        font-size: clamp(14px, calc(100cqi / (var(--ch) * 0.64)), 30px);
+      }
+      .many .tile {
+        border-radius: 16px;
+        padding: 4px 6px;
+      }
+      .many .tile .nm {
+        font-size: clamp(13px, calc(100cqi / (var(--ch) * 0.66)), 20px);
+      }
+      .tile[aria-pressed='true'] {
+        background: var(--danger);
+        color: var(--on-danger);
+      }
+      .gone {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-height: 52px;
+        padding: 6px 14px;
+        border-radius: 18px;
+        box-shadow: inset 0 0 0 1px var(--rim);
+      }
+      .gone .nm {
+        flex: 1;
+        text-decoration: line-through;
+        color: var(--dim);
+        font-size: 18px;
+      }
+      .civilian {
+        color: var(--civilian);
+      }
+      .undercover {
+        color: var(--undercover);
+      }
+      .mrwhite {
+        color: var(--mrwhite);
+      }
+
+      .s-out .body {
+        justify-content: center;
+        text-align: center;
+      }
+      .s-out .pane {
+        display: grid;
+        justify-items: center;
+        gap: 12px;
+        padding: 32px 16px;
+      }
+      .s-out .pane .glyph {
+        width: 112px;
+        height: 112px;
+      }
+      .s-out .onehat {
+        width: 150px;
+        margin: 8px auto 0;
+        transform: rotate(158deg);
+      }
+      .s-out h1 {
+        font-size: 30px;
+      }
+      .s-out .nm {
+        font-size: min(40px, calc((100vw - 64px) / (var(--len) * 0.6)));
+        font-weight: 700;
+      }
+
+      .s-result .hero {
+        margin-top: 46px;
+        text-align: center;
+      }
+      .s-result .hero .onehat {
+        width: 136px;
+        position: absolute;
+        left: calc(50% - 68px);
+        top: -52px;
+      }
+      .s-result h1 {
+        font-size: 34px;
+        letter-spacing: -0.02em;
+        margin: 12px 0;
+      }
+      .words {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+      .words b {
+        display: block;
+        font-size: 22px;
+        line-height: 1.2;
+        overflow-wrap: anywhere;
+      }
+      .row {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr) auto;
+        align-items: center;
+        gap: 2px 12px;
+        padding: 8px 14px;
+        min-height: 64px;
+        border-radius: 20px;
+      }
+      .rows {
+        display: grid;
+        gap: 8px;
+      }
+      .row .glyph {
+        width: 34px;
+        height: 34px;
+      }
+      .row .nm {
+        font-size: 19px;
+        font-weight: 700;
+      }
+      .row small {
+        font-size: 15px;
+        line-height: 1.2;
+      }
+      .row .sum {
+        text-align: right;
+        font-size: 28px;
+        line-height: 1;
+        font-weight: 700;
+      }
+      .row .sum small {
+        display: block;
+        font-weight: 600;
+        color: var(--dim);
+        margin-top: 3px;
+      }
+      @media (max-height: 700px) {
+        .s-describe .pane {
+          margin-top: 34px;
+          padding: 14px 16px 12px;
+        }
+        .s-describe .onehat {
+          width: 96px;
+          top: -37px;
+        }
+        .now .nm {
+          min-height: 0;
+          font-size: min(32px, calc(100cqi / (var(--ch) * 0.64)));
+        }
+        .clock {
+          font-size: 48px;
+        }
+        .few.s-describe .grid {
+          grid-auto-rows: minmax(72px, 1fr);
+          gap: 6px;
+        }
+        .few .seat > b {
+          width: 40px;
+          height: 40px;
+          font-size: 20px;
+        }
+        .few .seat .nm {
+          font-size: clamp(13px, calc(100cqi / (var(--ch) * 0.6)), 17px);
+        }
+      }
+      @media (min-width: 800px) {
+        .s-describe .clock {
+          font-size: 96px;
+        }
+        .few .tile .nm {
+          font-size: clamp(14px, calc(100cqi / (var(--ch) * 0.64)), 48px);
+        }
+        .few .seat > b {
+          width: 88px;
+          height: 88px;
+          font-size: 40px;
+        }
+        .few .seat .nm {
+          font-size: clamp(13px, calc(100cqi / (var(--ch) * 0.6)), 32px);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <script src="kit.js"></script>
+    <script>
+      (() => {
+        const HAT = `<svg class="onehat" viewBox="84 132 344 154" aria-hidden="true">
+          <defs><linearGradient id="straw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbeee0"/><stop offset="1" stop-color="#e2b988"/></linearGradient></defs>
+          <path d="M170 250c0-70 32-110 86-110s86 40 86 110z" fill="url(#straw)"/>
+          <path d="M170 218h172v26H170z" fill="#d98f8f"/>
+          <ellipse cx="256" cy="252" rx="170" ry="30" fill="url(#straw)"/></svg>`;
+        const MASK = `<svg class="mask" viewBox="116 316 280 112" aria-hidden="true">
+          <path d="M120 320h272c0 62-52 104-136 104S120 382 120 320z" fill="#a9b8e0"/>
+          <ellipse cx="206" cy="352" rx="30" ry="22" fill="#17141b"/><ellipse cx="306" cy="352" rx="30" ry="22" fill="#17141b"/>
+          <circle cx="214" cy="348" r="8" fill="#fbeee0"/><circle cx="314" cy="348" r="8" fill="#fbeee0"/></svg>`;
+
+        window.DIRECTION = {
+          home: (c) => {
+            return `<header class="top"><button class="pill" data-lang="">${c.t('language')}</button><button class="ib" aria-label="${c.t('settings')}">${c.icon('gear')}</button></header>
+            <main class="body">${HAT}<div class="pane glass">${MASK}<h1>${c.t('title')}</h1>${c.btn(c.t('resume'), 'data-go="describe"', 'main')}${c.btn(c.t('play'), 'data-go="cards"')}${c.btn(c.t('rules'), '', 'quiet')}</div></main>`;
+          },
+          cards: (c) => {
+            return `${c.top(c.t('player', { n: 2 }))}<h2 class="hero ask">${c.t('pick')}</h2>
+            <main class="body"><ol class="grid">${c.players
+              .map((player, seat) => {
+                return seat === 0
+                  ? `<li><button class="card glass" disabled>${c.name(player)}</button></li>`
+                  : `<li><button class="card glass num" data-go="name" aria-label="${c.t('card', { n: seat + 1 })}">${seat + 1}</button></li>`;
+              })
+              .join('')}</ol></main>
+            <footer class="acts">${c.btn(c.t('change'), '')}</footer>`;
+          },
+          name: (c) => {
+            return `${c.top(c.t('card', { n: 2 }))}
+            <main class="body"><div class="pane glass">${HAT}<h2>${c.t('enter')}</h2><p class="hint">${c.t('alone')}</p>
+            <input aria-label="${c.t('placeholder')}" value="${c.players[1].name}" maxlength="20" autocomplete="off" spellcheck="false" /></div></main>
+            <footer class="acts">${c.btn(c.t('get'), 'data-go="word"', 'main')}</footer>`;
+          },
+          word: (c) => {
+            return `<header class="hero who">${c.name(c.players[1], 'h1')}<p class="hint">${c.t('alone')}</p></header>
+            <main class="body"><div class="peek glass" aria-live="polite">${HAT}${c.secret()}</div></main>${c.holdActs()}`;
+          },
+          describe: (c) => {
+            return `${c.top(c.t('describe'))}
+            <section class="hero">${c.facts()}<div class="pane glass">${HAT}
+              <div class="now"><span class="cap">${c.t('speaking')}</span>${c.name(c.speaking)}</div>
+              <span class="clock num" data-time="all" role="timer" aria-label="${c.t('seconds')}"></span>
+              <span class="bar"></span><button class="btn" data-next><span>${c.t('next')}</span></button></div></section>
+            <main class="body"><p class="hint">${c.t('rule')}</p><ol class="grid">${c.alive
+              .map((player, index) => {
+                const isOn = player === c.speaking;
+
+                return `<li class="seat ${isOn ? 'on' : ''}" ${isOn ? 'aria-current="true"' : ''}><b class="glass num">${index + 1}</b>${c.name(player)}</li>`;
+              })
+              .join('')}${c.out
+              .map((player) => {
+                return `<li class="seat out"><b class="${player.role}">${c.glyph(player.role)}</b>${c.name(player)}<small class="${player.role}">${c.t(player.role)}</small></li>`;
+              })
+              .join('')}</ol></main>
+            <footer class="acts">${c.btn(c.t('toVote'), 'data-go="vote"', 'main')}</footer>`;
+          },
+          vote: (c) => {
+            return `${c.top(c.t('vote'))}<section class="hero">${c.facts()}</section>
+            <main class="body"><p class="hint">${c.t('voteHint')}</p><ul class="tiles">${c.alive
+              .map((player) => {
+                return `<li><button class="tile glass" data-pick="${player.seat}" aria-pressed="${player === c.picked}">${c.name(player)}</button></li>`;
+              })
+              .join('')}</ul>${c.out
+              .map((player) => {
+                return `<p class="gone"><span class="${player.role}">${c.glyph(player.role)}</span>${c.name(player)}<span class="${player.role}">${c.t(player.role)}</span></p>`;
+              })
+              .join('')}</main>${c.voteActs()}`;
+          },
+          out: (c) => {
+            const player = c.picked ?? c.players[2];
+            const role = player.role;
+
+            return `<main class="body">${HAT}<div class="pane glass"><span class="${role}">${c.glyph(role)}</span><h1>${c.t(`out${role[0].toUpperCase()}${role.slice(1)}`)}</h1>${c.name(player, 'p')}</div></main>
+            <footer class="acts">${c.btn(c.t('ok'), 'data-go="result"', 'main')}</footer>`;
+          },
+          result: (c) => {
+            return `<section class="hero pane glass">${HAT}<h1>${c.t('win')}</h1><div class="words"><p><span class="cap">${c.t('civilianWord')}</span><b class="civilian">${c.t('wordA')}</b></p><p><span class="cap">${c.t('undercoverWord')}</span><b class="undercover">${c.t('wordB')}</b></p></div></section>
+            <main class="body"><ol class="rows">${c
+              .results()
+              .map((player) => {
+                return `<li class="row glass"><span class="${player.role}">${c.glyph(player.role)}</span><div>${c.name(player)}<small><span class="${player.role}">${c.t(player.role)}</span>${player.round ? `, ${c.t('outRound', { n: player.round })}` : ''}</small></div><p class="sum num">${player.total}<small>${player.gain ? `+${player.gain}` : c.t('points')}</small></p></li>`;
+              })
+              .join('')}</ol></main>
+            <footer class="acts">${c.btn(c.t('home'), 'data-go="home"')}${c.btn(c.t('replay'), 'data-go="cards"', 'main')}</footer>`;
+          },
+        };
+      })();
+    </script>
+  </body>
+</html>

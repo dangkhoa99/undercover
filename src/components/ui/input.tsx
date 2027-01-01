@@ -1,6 +1,7 @@
-import { Input as InputPrimitive } from '@base-ui/react/input'
-import { cn } from 'cn'
-import React from 'react'
+import React from 'react';
+
+import { Input as InputPrimitive } from '@base-ui/react/input';
+import { cn } from 'cn';
 
 /**
  * Text inputs here are names and guesses: browser autofill, spell-check and autocorrect only get
@@ -30,7 +31,7 @@ const Input: React.FC<React.ComponentProps<'input'>> = ({ className, type, ...pr
       )}
       {...props}
     />
-  )
-}
+  );
+};
 
-export { Input }
+export { Input };

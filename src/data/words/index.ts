@@ -1,40 +1,40 @@
-import { DIFFICULTY } from '@/const/words'
-import type { Difficulty, WordEntry } from '@/game/words'
-import type { Language } from '@/i18n'
+import { ApplicationError } from '@/common';
+import { Difficulties, Languages, type TLanguage, WordCategories } from '@/constants';
+import { type IWordEntry } from '@/game';
 
-interface RawPair {
-  id: string
-  a: string
-  b: string
-}
+const FILES = import.meta.glob<Pick<IWordEntry, 'id' | 'a' | 'b'>[]>('./*/*/*.json', {
+  eager: true,
+  import: 'default',
+});
 
-const modules = import.meta.glob<RawPair[]>('./*/*/*.json', { eager: true, import: 'default' })
+export class BuiltInWords {
+  private static readonly PATH = /^\.\/([^/]+)\/([^/]+)\/([^/]+)\.json$/;
 
-const isDifficulty = (value: string): value is Difficulty =>
-  (Object.values(DIFFICULTY) as string[]).includes(value)
+  /** Every built-in pair per language; category and difficulty come from the file path. */
+  static readonly BY_LANGUAGE: Record<TLanguage, IWordEntry[]> = this.collect();
 
-const PATH_PARTS = /^\.\/([^/]+)\/([^/]+)\/([^/]+)\.json$/
+  private static collect(): Record<TLanguage, IWordEntry[]> {
+    const words: Record<TLanguage, IWordEntry[]> = { [Languages.EN]: [], [Languages.VI]: [] };
+    const files = Object.entries(FILES);
 
-const collect = () => {
-  const words: Record<string, WordEntry[]> = {}
+    for (const [path, pairs] of files) {
+      const [, language, category, difficulty] = this.PATH.exec(path) ?? [];
 
-  for (const [path, pairs] of Object.entries(modules)) {
-    const match = PATH_PARTS.exec(path)
+      if (
+        !Languages.isValid(language) ||
+        !WordCategories.isValid(category) ||
+        !Difficulties.isValid(difficulty)
+      ) {
+        throw ApplicationError.getError({
+          message: `[BuiltInWords][collect] unknown word file ${path} | name it <language>/<category>/<difficulty>.json`,
+        });
+      }
 
-    if (!match || !isDifficulty(match[3])) {
-      continue
+      for (const pair of pairs) {
+        words[language].push({ ...pair, category, difficulty });
+      }
     }
 
-    const [, language, category, difficulty] = match
-    const target = (words[language] ??= [])
-
-    for (const pair of pairs) {
-      target.push({ ...pair, category, difficulty })
-    }
+    return words;
   }
-
-  return words as Record<Language, WordEntry[]>
 }
-
-/** Every built-in pair per language; category and difficulty come from the file path. */
-export const WORDS = collect()

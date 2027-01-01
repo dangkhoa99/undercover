@@ -1,26 +1,26 @@
-import { Dialog as DialogPrimitive } from '@base-ui/react/dialog'
-import { cn } from 'cn'
-import { XIcon } from 'lucide-react'
-import React from 'react'
-import { useTranslation } from 'react-i18next'
+import React from 'react';
 
-import { Button } from '@/components/ui/button'
+import { Button } from '@/components/ui/button';
+import { Dialog as DialogPrimitive } from '@base-ui/react/dialog';
+import { cn } from 'cn';
+import { XIcon } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 const Dialog: React.FC<DialogPrimitive.Root.Props> = ({ ...props }) => {
-  return <DialogPrimitive.Root data-slot="dialog" {...props} />
-}
+  return <DialogPrimitive.Root data-slot="dialog" {...props} />;
+};
 
 const DialogTrigger: React.FC<DialogPrimitive.Trigger.Props> = ({ ...props }) => {
-  return <DialogPrimitive.Trigger data-slot="dialog-trigger" {...props} />
-}
+  return <DialogPrimitive.Trigger data-slot="dialog-trigger" {...props} />;
+};
 
 const DialogPortal: React.FC<DialogPrimitive.Portal.Props> = ({ ...props }) => {
-  return <DialogPrimitive.Portal data-slot="dialog-portal" {...props} />
-}
+  return <DialogPrimitive.Portal data-slot="dialog-portal" {...props} />;
+};
 
 const DialogClose: React.FC<DialogPrimitive.Close.Props> = ({ ...props }) => {
-  return <DialogPrimitive.Close data-slot="dialog-close" {...props} />
-}
+  return <DialogPrimitive.Close data-slot="dialog-close" {...props} />;
+};
 
 const DialogOverlay: React.FC<DialogPrimitive.Backdrop.Props> = ({ className, ...props }) => {
   return (
@@ -35,12 +35,12 @@ const DialogOverlay: React.FC<DialogPrimitive.Backdrop.Props> = ({ className, ..
       )}
       {...props}
     />
-  )
-}
+  );
+};
 
 type DialogContentProps = DialogPrimitive.Popup.Props & {
-  showCloseButton?: boolean
-}
+  showCloseButton?: boolean;
+};
 
 const DialogContent: React.FC<DialogContentProps> = ({
   className,
@@ -48,7 +48,7 @@ const DialogContent: React.FC<DialogContentProps> = ({
   showCloseButton = true,
   ...props
 }) => {
-  const { t } = useTranslation()
+  const { t } = useTranslation();
 
   return (
     <DialogPortal>
@@ -79,18 +79,18 @@ const DialogContent: React.FC<DialogContentProps> = ({
         )}
       </DialogPrimitive.Popup>
     </DialogPortal>
-  )
-}
+  );
+};
 
 const DialogHeader: React.FC<React.ComponentProps<'div'>> = ({ className, ...props }) => {
   return (
     <div data-slot="dialog-header" className={cn('flex flex-col gap-2', className)} {...props} />
-  )
-}
+  );
+};
 
 type DialogFooterProps = React.ComponentProps<'div'> & {
-  showCloseButton?: boolean
-}
+  showCloseButton?: boolean;
+};
 
 const DialogFooter: React.FC<DialogFooterProps> = ({
   className,
@@ -98,7 +98,7 @@ const DialogFooter: React.FC<DialogFooterProps> = ({
   children,
   ...props
 }) => {
-  const { t } = useTranslation()
+  const { t } = useTranslation();
 
   return (
     <div
@@ -118,8 +118,8 @@ const DialogFooter: React.FC<DialogFooterProps> = ({
         </DialogPrimitive.Close>
       )}
     </div>
-  )
-}
+  );
+};
 
 const DialogTitle: React.FC<DialogPrimitive.Title.Props> = ({ className, ...props }) => {
   return (
@@ -128,8 +128,8 @@ const DialogTitle: React.FC<DialogPrimitive.Title.Props> = ({ className, ...prop
       className={cn('font-heading text-base leading-none font-medium', className)}
       {...props}
     />
-  )
-}
+  );
+};
 
 const DialogDescription: React.FC<DialogPrimitive.Description.Props> = ({
   className,
@@ -145,8 +145,8 @@ const DialogDescription: React.FC<DialogPrimitive.Description.Props> = ({
       )}
       {...props}
     />
-  )
-}
+  );
+};
 
 export {
   Dialog,
@@ -159,4 +159,4 @@ export {
   DialogPortal,
   DialogTitle,
   DialogTrigger,
-}
+};

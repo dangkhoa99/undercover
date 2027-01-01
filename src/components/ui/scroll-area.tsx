@@ -1,6 +1,7 @@
-import { ScrollArea as ScrollAreaPrimitive } from '@base-ui/react/scroll-area'
-import { cn } from 'cn'
-import React from 'react'
+import React from 'react';
+
+import { ScrollArea as ScrollAreaPrimitive } from '@base-ui/react/scroll-area';
+import { cn } from 'cn';
 
 const ScrollArea: React.FC<ScrollAreaPrimitive.Root.Props> = ({
   className,
@@ -27,8 +28,8 @@ const ScrollArea: React.FC<ScrollAreaPrimitive.Root.Props> = ({
 
       <ScrollAreaPrimitive.Corner />
     </ScrollAreaPrimitive.Root>
-  )
-}
+  );
+};
 
 const ScrollBar: React.FC<ScrollAreaPrimitive.Scrollbar.Props> = ({
   className,
@@ -55,7 +56,7 @@ const ScrollBar: React.FC<ScrollAreaPrimitive.Scrollbar.Props> = ({
         className="relative flex-1 rounded-full bg-border"
       />
     </ScrollAreaPrimitive.Scrollbar>
-  )
-}
+  );
+};
 
-export { ScrollArea, ScrollBar }
+export { ScrollArea, ScrollBar };

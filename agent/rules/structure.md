@@ -1,23 +1,26 @@
 # Folder structure
 
-| Folder            | Holds                                                                                         |
-| ----------------- | --------------------------------------------------------------------------------------------- |
-| `src/const/`      | Constants, one file per topic: `roles.ts`, `routes.ts`, `game.ts`, `storage.ts`, `motion.ts`… |
-| `src/data/`       | Static data (word lists, see `words.md`)                                                      |
-| `src/hooks/`      | Every custom hook (`use*.ts`), none inside component folders                                  |
-| `src/helpers/`    | Utilities and helpers: `utils.ts` (`cn`), `groupLabel.ts`, `sound.ts`…                        |
-| `src/game/`       | Pure game rules (no React), with tests                                                        |
-| `src/store/`      | Zustand stores and storage adapters                                                           |
-| `src/components/` | UI, see `components.md`                                                                       |
-| `src/pages/`      | Route pages that only compose                                                                 |
+| Folder            | Holds                                                                     |
+| ----------------- | ------------------------------------------------------------------------- |
+| `src/common/`     | Small shared base: `ConstClass`, `TConstValue`, `ApplicationError`        |
+| `src/constants/`  | Classes of values used in several places, one file per topic              |
+| `src/game/`       | Pure game rules: no React, no DOM, no store                               |
+| `src/data/`       | Static data: the word lists, see `words.md`                               |
+| `src/stores/`     | Zustand stores `<name>.store.ts` and storage adapters                     |
+| `src/hooks/`      | Hooks used by several components, `useXxx.ts`                             |
+| `src/helpers/`    | Helpers named for what they do: `class-name.ts` (`cn`)                    |
+| `src/i18n/`       | Language setup and locale files                                           |
+| `src/components/` | Shared components, see `components.md`                                    |
+| `src/screens/`    | One folder per screen, see `components.md`                                |
+| `src/__tests__/`  | Every test, see `testing.md`                                              |
+| `scripts/`        | Scripts of the repo, run with Bun                                         |
 
 ## Rules
 
-- **Every** module-level constant (`TITLE_CASE` lookups, class maps, option lists, re-exports of `GAME.*`) lives in `src/const/`, never next to the component, hook or store that uses it. A constant used in more than one file, or any magic number/string, belongs in `src/const/<topic>.ts`. Constant objects use `TITLE_CASE` keys and `as const`.
-- Routes come from `ROUTES` in `src/const/routes.ts`; never type a path literal.
-- Hooks are imported from `@/hooks/*`; helpers from `@/helpers/*`. Do not create `lib/` or `utils/` folders.
-- The shadcn alias `utils` points to `@/helpers/utils`.
-
-## Lint
-
-`bun run lint` must pass with zero errors: `curly`, `func-style` (expression only), `no-magic-numbers`, `react/rules-of-hooks`. Fix, do not disable.
+- Every folder has an `index.ts` that only re-exports. Exceptions: `helpers/`, `components/` and `screens/` themselves, `components/ui/`, tests.
+- Folders and files are kebab-case: `<name>.<role>.ts` (`settings.store.ts`), or a plain plural for shared declarations (`types.ts`, `classes.ts`). Component files are PascalCase, hooks `useXxx.ts`.
+- One exported class per file, named like the file. Small classes of values on one topic may share a file with their types.
+- A file and a folder in the same place never share a name.
+- A constant used by one component stays in its `common/constants.ts`; from the second user on it moves to `src/constants/`.
+- Imports go one way: `common` -> `constants` -> `game` -> `data` -> `stores` -> `hooks` -> `components` -> `screens`. `helpers` may use `common`, `constants` and `game`; `i18n` only `constants`. Never upward, and never a folder's own `index.ts` from inside it.
+- Routes come from `AppRoutes`, storage keys from `LocalStorageKeys`; never type the literal.

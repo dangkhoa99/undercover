@@ -7,8 +7,8 @@ src/data/words/<language>/<category>/<difficulty>.json
 ```
 
 - `<language>`: `en`, `vi` (same folder name as the i18n language code).
-- `<category>`: one of `WORD_CATEGORY` in `src/const/words.ts` (20 categories).
-- `<difficulty>`: `easy`, `medium`, `hard` (`DIFFICULTY` in `src/const/words.ts`).
+- `<category>`: one of `WordCategories` in `src/constants/words.ts` (20 categories).
+- `<difficulty>`: `easy`, `medium`, `hard` (`Difficulties` in `src/constants/words.ts`).
 - Each file is a JSON array of `{ "id": "...", "a": "...", "b": "..." }`. Category and difficulty come from the path (`src/data/words/index.ts` reads them via `import.meta.glob`), so they are never written inside the entries.
 - Empty files are allowed (`[]`), so an agent can fill a bucket later. Every bucket file exists for every category and language.
 
@@ -23,12 +23,12 @@ src/data/words/<language>/<category>/<difficulty>.json
 
 ## Checks
 
-`bun run test` runs `src/data/words/words.test.ts` (unique ids and pairs, word reuse cap, length, known categories and difficulties). Fix data, do not loosen the test.
+`bun run test:unit word` runs the word list tests in `src/__tests__/unit/` (unique ids and pairs, word reuse cap, length, known categories and difficulties). Fix data, do not loosen the test.
 
 ## Adding a category or language
 
-- Category: add it to `WORD_CATEGORY`, create the three files in every language folder.
-- Language: add the code to `SUPPORTED_LANGUAGES` (`src/const/languages.ts`), locale file, and a full folder tree.
+- Category: add it to `WordCategories`, create the three files in every language folder.
+- Language: add the code to `Languages` (`src/constants/languages.ts`), locale file, and a full folder tree.
 
 ## Category scope
 

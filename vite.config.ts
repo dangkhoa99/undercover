@@ -1,8 +1,8 @@
-import tailwindcss from '@tailwindcss/vite'
-import react from '@vitejs/plugin-react'
-import { fileURLToPath } from 'node:url'
-import { VitePWA } from 'vite-plugin-pwa'
-import { defineConfig } from 'vitest/config'
+import tailwindcss from '@tailwindcss/vite';
+import react from '@vitejs/plugin-react';
+import { fileURLToPath } from 'node:url';
+import { defineConfig } from 'vite';
+import { VitePWA } from 'vite-plugin-pwa';
 
 export default defineConfig({
   plugins: [
@@ -15,7 +15,7 @@ export default defineConfig({
       manifest: {
         name: 'Undercover',
         short_name: 'Undercover',
-        description: 'A social deduction word game for 3–20 players.',
+        description: 'A social deduction word game for 3-20 players.',
         lang: 'en',
         start_url: '/',
         scope: '/',
@@ -45,8 +45,4 @@ export default defineConfig({
   resolve: {
     alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },
   },
-  test: {
-    environment: 'node',
-    include: ['src/**/*.test.ts'],
-  },
-})
+});

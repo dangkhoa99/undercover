@@ -10,9 +10,9 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon-180x180.png" />
     <script>
       try {
-        var s = JSON.parse(localStorage.getItem('undercover:settings'))
+        var s = JSON.parse(localStorage.getItem('undercover:settings'));
         if (s && s.state && s.state.theme === 'light') {
-          document.documentElement.classList.remove('dark')
+          document.documentElement.classList.remove('dark');
         }
       } catch (e) {}
     </script>

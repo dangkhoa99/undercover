@@ -1,7 +1,8 @@
-import { Button as ButtonPrimitive } from '@base-ui/react/button'
-import { cva, type VariantProps } from 'class-variance-authority'
-import { cn } from 'cn'
-import React from 'react'
+import React from 'react';
+
+import { Button as ButtonPrimitive } from '@base-ui/react/button';
+import { cva, type VariantProps } from 'class-variance-authority';
+import { cn } from 'cn';
 
 /**
  * Capsule "liquid glass" buttons. Like iOS, a pressed button grows (springy overshoot easing)
@@ -22,11 +23,11 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: 'glass-prominent text-primary-foreground',
+        default: 'text-primary-foreground glass-prominent',
         outline: 'glass',
-        secondary: 'glass text-secondary-foreground',
+        secondary: 'text-secondary-foreground glass',
         ghost: 'hover:bg-subtle hover:text-foreground aria-expanded:bg-subtle',
-        destructive: 'glass-destructive text-destructive focus-visible:ring-destructive/40',
+        destructive: 'text-destructive glass-destructive focus-visible:ring-destructive/40',
         link: 'text-primary underline-offset-4 hover:underline',
       },
       size: {
@@ -59,9 +60,9 @@ const buttonVariants = cva(
       size: 'default',
     },
   },
-)
+);
 
-type ButtonProps = ButtonPrimitive.Props & VariantProps<typeof buttonVariants>
+type ButtonProps = ButtonPrimitive.Props & VariantProps<typeof buttonVariants>;
 
 const Button: React.FC<ButtonProps> = ({
   className,
@@ -75,7 +76,7 @@ const Button: React.FC<ButtonProps> = ({
       className={cn(buttonVariants({ variant, size, className }))}
       {...props}
     />
-  )
-}
+  );
+};
 
-export { Button, buttonVariants }
+export { Button, buttonVariants };

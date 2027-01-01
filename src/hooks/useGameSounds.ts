@@ -1,33 +1,40 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef } from 'react';
 
-import { SOUND } from '@/const/audio'
-import { PHASE } from '@/const/phases'
-import { playSound } from '@/helpers/sound'
-import { useGameStore } from '@/store/gameStore'
+import { Phases, Sounds } from '@/constants';
+import { useGameStore } from '@/stores';
+import { useSound } from './useSound';
 
 /** Plays a sound when a card is revealed, when someone is voted out and when the game ends. */
 export const useGameSounds = () => {
-  const phase = useGameStore((s) => s.game?.phase)
-  const revealed = useGameStore((s) => s.game?.players.filter((p) => p.revealed).length ?? 0)
-  const previous = useRef({ phase, revealed })
+  const play = useSound();
+  const phase = useGameStore((state) => {
+    return state.game?.phase;
+  });
+  const revealed = useGameStore((state) => {
+    const players = state.game?.players ?? [];
+
+    return players.filter((player) => {
+      return player.revealed;
+    }).length;
+  });
+  const previous = useRef({ phase, revealed });
 
   useEffect(() => {
-    const before = previous.current
-    previous.current = { phase, revealed }
+    const before = previous.current;
+    previous.current = { phase, revealed };
 
     if (revealed > before.revealed) {
-      playSound(SOUND.FLIP)
-    }
-    if (phase === before.phase) {
-      return () => {}
-    }
-    if (phase === PHASE.ELIMINATION) {
-      playSound(SOUND.ELIMINATE)
-    }
-    if (phase === PHASE.FINISHED) {
-      playSound(SOUND.WIN)
+      play({ sound: Sounds.FLIP });
     }
 
-    return () => {}
-  }, [phase, revealed])
-}
+    if (phase !== before.phase && phase === Phases.ELIMINATION) {
+      play({ sound: Sounds.ELIMINATE });
+    }
+
+    if (phase !== before.phase && phase === Phases.FINISHED) {
+      play({ sound: Sounds.WIN });
+    }
+
+    return () => {};
+  }, [phase, revealed, play]);
+};

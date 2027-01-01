@@ -1,7 +1,8 @@
-import { cn } from 'cn'
-import React from 'react'
+import React from 'react';
 
-type CardProps = React.ComponentProps<'div'> & { size?: 'default' | 'sm' }
+import { cn } from 'cn';
+
+type CardProps = React.ComponentProps<'div'> & { size?: 'default' | 'sm' };
 
 const Card: React.FC<CardProps> = ({ className, size = 'default', ...props }) => {
   return (
@@ -19,8 +20,8 @@ const Card: React.FC<CardProps> = ({ className, size = 'default', ...props }) =>
       )}
       {...props}
     />
-  )
-}
+  );
+};
 
 const CardHeader: React.FC<React.ComponentProps<'div'>> = ({ className, ...props }) => {
   return (
@@ -36,8 +37,8 @@ const CardHeader: React.FC<React.ComponentProps<'div'>> = ({ className, ...props
       )}
       {...props}
     />
-  )
-}
+  );
+};
 
 const CardTitle: React.FC<React.ComponentProps<'div'>> = ({ className, ...props }) => {
   return (
@@ -49,8 +50,8 @@ const CardTitle: React.FC<React.ComponentProps<'div'>> = ({ className, ...props 
       )}
       {...props}
     />
-  )
-}
+  );
+};
 
 const CardDescription: React.FC<React.ComponentProps<'div'>> = ({ className, ...props }) => {
   return (
@@ -59,8 +60,8 @@ const CardDescription: React.FC<React.ComponentProps<'div'>> = ({ className, ...
       className={cn('text-sm text-muted-foreground', className)}
       {...props}
     />
-  )
-}
+  );
+};
 
 const CardAction: React.FC<React.ComponentProps<'div'>> = ({ className, ...props }) => {
   return (
@@ -69,14 +70,14 @@ const CardAction: React.FC<React.ComponentProps<'div'>> = ({ className, ...props
       className={cn('col-start-2 row-span-2 row-start-1 self-start justify-self-end', className)}
       {...props}
     />
-  )
-}
+  );
+};
 
 const CardContent: React.FC<React.ComponentProps<'div'>> = ({ className, ...props }) => {
   return (
     <div data-slot="card-content" className={cn('px-(--card-spacing)', className)} {...props} />
-  )
-}
+  );
+};
 
 const CardFooter: React.FC<React.ComponentProps<'div'>> = ({ className, ...props }) => {
   return (
@@ -88,7 +89,7 @@ const CardFooter: React.FC<React.ComponentProps<'div'>> = ({ className, ...props
       )}
       {...props}
     />
-  )
-}
+  );
+};
 
-export { Card, CardHeader, CardFooter, CardTitle, CardAction, CardDescription, CardContent }
+export { Card, CardHeader, CardFooter, CardTitle, CardAction, CardDescription, CardContent };

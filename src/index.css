@@ -40,6 +40,11 @@
   --color-on-eliminate: #5a3a2a;
   --color-alive: #a9b8e0;
   --color-trophy: #b8863c;
+  --color-scrim: #000;
+
+  /* Turn badge of a player who is waiting, and the text on the winner splash. */
+  --color-turn-waiting: oklch(37% 0.013 285.805);
+  --color-on-splash: oklch(21% 0.006 285.885);
 
   /* Winner splash gradients (top to bottom). */
   --color-splash-civilians-top: #c4ebdc;
@@ -364,19 +369,4 @@ body,
       scroll-behavior: auto !important;
     }
   }
-}
-
-@utility skip-link {
-  position: absolute;
-  left: 0.5rem;
-  top: 0.5rem;
-  z-index: 100;
-  transform: translateY(-200%);
-  &:focus-visible {
-    transform: translateY(0);
-  }
-}
-
-@utility overscroll-contain-all {
-  overscroll-behavior: contain;
 }
