@@ -24,7 +24,7 @@
    <div className="bg-card-front text-on-card" />
    ```
 
-3. Complex styles (gradients, layered shadows) become a `@utility` in `src/index.css`, like `glass`, `glass-heavy`, `app-bg`. Components only reference the utility name.
+3. Complex styles (gradients, layered shadows) become a `@utility` in `src/index.css`. Components only reference the utility name (`glass`, `glass-heavy`, `app-bg`).
 
 ## Naming
 
@@ -39,4 +39,4 @@
 
 ## Check
 
-Searching `src/**/*.tsx` for `\[#` and `oklch(` must return nothing.
+`bun run lint` refuses palette colors (`bg-red-500`), color literals and `text-[13px]` outside `src/components/ui/`.

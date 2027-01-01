@@ -230,3 +230,41 @@ bun run format   # prettier --write
 
 - Nhánh: `develop` (làm việc, Vercel preview), `main` (chỉ production, bảo vệ, merge PR từ `develop` khi phát hành). CI GitHub Actions `.github/workflows/ci.yml` (job `ci`: format:check, lint, test, build) chạy trên PR vào `main`/`develop` và push `develop`.
 - Việc còn lại phải làm tay: push `main` rồi `develop`, bật protect `main` (yêu cầu PR + check `ci`), import repo vào Vercel, đặt Production Branch = `main`.
+
+## 14. Cấu trúc lại source theo bộ quy ước chung với avalon (2027-01-01)
+
+Mục này thay cho các quy ước code ở mục 4, 8, 10 và 12. Chủ đã duyệt: giữ nguyên luật chơi, chữ và giao diện; đổi toàn bộ source theo `agent/rules/` dùng chung với `avalon-game`; chấp nhận mất dữ liệu đã lưu miễn là app không hỏng.
+
+### Cấu trúc đích
+
+```
+src/
+  common/       ConstClass, ApplicationError
+  constants/    mỗi chủ đề một file (bỏ const/gameUi.ts và const/pages.ts)
+  game/         game-creator, game-engine, round-rules, win-rules, score-rules, guess-rules,
+                role-setup, name-rules, group-rules, word-picker, shuffle
+  data/words/   120 file JSON giữ nguyên
+  stores/       game.store (ghép từ các slice), settings.store, database.storage
+  hooks/        useLanguage thay cho `as Language`
+  helpers/      class-name, sound-player, app-data
+  components/   phần dùng từ hai màn trở lên, ui/ là code shadcn
+  screens/      home, setup, play, groups, group-edit, words, rules, settings
+  __tests__/    unit/, dom/, helpers/
+```
+
+### Giá trị và dữ liệu đã lưu
+
+- Giá trị hằng số đổi sang chữ hoa: pha, phe, màu nhóm, mã lỗi. `000_CIVILIAN`, `100_UNDERCOVER`, `200_MR_WHITE` giữ nguyên vì đã chữ hoa và tiền tố là thứ tự ưu tiên. Theme, ngôn ngữ, chủ đề và độ khó giữ chữ thường vì trùng với class CSS, mã i18n và tên file.
+- Đổi giá trị mà không tăng version thì app trắng trang: ván cũ có pha `vote` không khớp màn nào. Vì vậy store `undercover:game` lên version 2, zustand bỏ dữ liệu version 1 và bắt đầu sạch. Mất: ván đang chơi, nhóm và điểm, từ tự thêm. Còn: theme, ngôn ngữ, âm thanh, đồng hồ.
+- Đọc IndexedDB lỗi hoặc dữ liệu hỏng thì app vẫn mở, bắt đầu sạch.
+
+### Các bước
+
+| Bước | Việc | Xong khi |
+| --- | --- | --- |
+| 1 ✅ | Nâng mọi dependency lên bản mới nhất; `bun test`, `bun lint`, `bun fmt`, `bun check` thay Vitest, oxlint, Prettier, tsc; hook commit; CI chạy `bun run verify` | `verify` đạt |
+| 2 | Kịch bản chơi thử và mốc của bản cũ; test DOM khóa hành vi hiện tại | Test đạt trên code cũ |
+| 3 | `constants`, `game`, `stores` mới | Test luật đạt, giá trị mong đợi lấy từ mục 1 |
+| 4 | Chuyển mọi nơi dùng sang lớp mới, xóa `const/`, `store/` và file `game/` cũ | Không còn import cũ |
+| 5 | Từng màn sang `screens/`, phần chung sang `components/<tên>/`; `play` cuối cùng | Mỗi màn một commit |
+| 6 | Chơi lại toàn bộ kịch bản, so với bản cũ, mở PR vào `main` | Mọi kịch bản đạt |
