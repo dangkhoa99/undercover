@@ -22,3 +22,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Notes, builds and screenshots of the agent team
+agent/local/

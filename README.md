@@ -17,15 +17,20 @@ Rules, technical options and roadmap (Vietnamese): [agent/PLAN.md](./agent/PLAN.
 
 ## Scripts
 
-| Command             | Purpose                                                             |
-| ------------------- | ------------------------------------------------------------------- |
-| `bun install`       | Install dependencies                                                |
-| `bun dev`           | Run locally                                                         |
-| `bun run build`     | `tsc -b` + `vite build` (outputs `dist/`, service worker, manifest) |
-| `bun run preview`   | Try the production build, including offline mode                    |
-| `bun run test`      | Run Vitest                                                          |
-| `bun run lint`      | Run oxlint                                                          |
-| `bun run pwa:icons` | Regenerate PNG icons from `public/icon.svg`                         |
+Needs Bun 1.5 or newer.
+
+| Command                     | Purpose                                                      |
+| --------------------------- | ------------------------------------------------------------ |
+| `bun install`               | Install dependencies                                         |
+| `bun dev`                   | Run locally                                                  |
+| `bun run build`             | Build to `dist/` (with service worker and manifest)          |
+| `bun run preview`           | Try the production build, including offline mode             |
+| `bun run typecheck`         | Type check with `bun check`                                  |
+| `bun run lint` / `lint:fix` | Lint with `bun lint` (`.configs/linters/`)                   |
+| `bun run fmt` / `fmt:check` | Format with `bun fmt` (`.configs/formatters/`)               |
+| `bun run test`              | Run all tests (`test:unit`, then `test:dom`)                 |
+| `bun run verify`            | Format, lint, types, tests and build; run it before a commit |
+| `bun run pwa:icons`         | Regenerate PNG icons from `public/icon.svg`                  |
 
 ## Branches and deploy
 
@@ -34,7 +39,7 @@ Rules, technical options and roadmap (Vietnamese): [agent/PLAN.md](./agent/PLAN.
 | `develop` | Day-to-day work. Every push gets a Vercel **preview** deployment.                            |
 | `main`    | Production only, protected. Updated by merging a pull request from `develop` when releasing. |
 
-CI (`.github/workflows/ci.yml`, job `ci`) runs format check, lint, tests and build on pull requests to `main`/`develop` and on pushes to `develop`.
+CI (`.github/workflows/ci.yml`, job `ci`) runs `bun run verify` on pull requests to `main`/`develop` and on pushes to `develop`.
 
 ### One-time GitHub setup
 

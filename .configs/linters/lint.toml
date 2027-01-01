@@ -1,0 +1,33 @@
+[lint]
+config = ".configs/linters/oxlint.config.ts"
+# The second half is code from before the shared rules. Take a path out when it is migrated; the
+# list ends empty.
+ignorePatterns = [
+  "**/*.d.ts",
+  "dist/**",
+  "dev-dist/**",
+  "public/**",
+  "agent/local/**",
+
+  "src/const/**",
+  "src/store/**",
+  "src/pages/**",
+  "src/components/**",
+  "src/helpers/**",
+  "src/hooks/**",
+  "src/i18n/index.ts",
+  "src/data/words/index.ts",
+  "src/game/engine.ts",
+  "src/game/groups.ts",
+  "src/game/names.ts",
+  "src/game/roles.ts",
+  "src/game/types.ts",
+  "src/game/words.ts",
+  "src/App.tsx",
+  "src/main.tsx",
+  "src/__tests__/unit/engine.test.ts",
+  "src/__tests__/unit/groups.test.ts",
+  "src/__tests__/unit/names.test.ts",
+  "src/__tests__/unit/roles.test.ts",
+  "src/__tests__/unit/words.test.ts",
+]

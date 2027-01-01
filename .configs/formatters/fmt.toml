@@ -1,0 +1,34 @@
+[fmt]
+printWidth = 100
+singleQuote = true
+arrowParens = "always"
+flavor = "oxfmt"
+ignorePatterns = ["**/*.md", "agent/local/**"]
+
+[fmt.sortTailwindcss]
+stylesheet = "./src/index.css"
+
+[fmt.sortImports]
+newlinesBetween = false
+groups = [
+  "react",
+  { newlinesBetween = true },
+  [
+    "subpath",
+    "internal",
+  ],
+  [
+    "builtin",
+    "external",
+  ],
+  [
+    "parent",
+    "sibling",
+    "index",
+  ],
+  "unknown",
+]
+
+[[fmt.sortImports.customGroups]]
+groupName = "react"
+elementNamePattern = ["react"]
